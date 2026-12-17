@@ -5,6 +5,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-output-emitter',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['outputs', 'components'],
     scenario:
       'A presentational list must notify the parent when a row is selected without coupling to a service. API?',
@@ -21,6 +22,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-model-input-pair',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['two-way-binding', 'signals'],
     scenario:
       'You want banana-in-a-box `[(value)]` with signal-based APIs. Modern pairing?',
@@ -37,6 +39,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-computed-filter',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['signals', 'computed'],
     scenario:
       '`query` and `items` signals drive a filtered list. Where should filtering live for efficiency?',
@@ -53,6 +56,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-effect-cleanup',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['signals', 'effects'],
     scenario:
       'An `effect` registers a DOM listener when a signal changes. How do you avoid leaking listeners?',
@@ -69,6 +73,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-route-params-signal',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['routing', 'signals'],
     scenario:
       'You need reactive access to `:id` from the route in a modern component. Comfortable approach?',
@@ -85,6 +90,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-canactivate-fn',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['routing', 'guards'],
     scenario:
       'Only authenticated users may open `/billing`. Preferred modern guard style?',
@@ -101,6 +107,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-http-resource',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['http', 'signals'],
     scenario:
       'You want request state as signals (value/error/loading) with less RxJS boilerplate for a simple GET. Direction in recent Angular?',
@@ -117,6 +124,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-interceptors-order',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['http', 'interceptors'],
     scenario:
       'Auth interceptor must run before a logging interceptor that should see the Authorization header. What matters?',
@@ -133,6 +141,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-form-array',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['forms'],
     scenario:
       'A dynamic “add passenger” form grows fields at runtime. Which reactive forms structure?',
@@ -149,6 +158,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-validators-async',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['forms', 'validation'],
     scenario:
       'Username uniqueness must hit an API while typing. Form feature?',
@@ -165,6 +175,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-pipe-pure',
     track: 'angular',
+    difficulty: 'junior',
     topics: ['pipes', 'performance'],
     scenario:
       'A pipe formats large arrays and runs too often. Default pipe purity implication?',
@@ -181,6 +192,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-structural-dir',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['directives'],
     scenario:
       'You need a custom `*appUnless` opposite of `*ngIf`. What kind of directive?',
@@ -197,6 +209,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-host-directives',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['directives', 'composition'],
     scenario:
       'Several components share the same host class binding behavior. Angular 15+ composition tool?',
@@ -213,6 +226,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-di-optional',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['dependency-injection'],
     scenario:
       'A service dependency may be absent in some embeddings. How do you inject optionally?',
@@ -229,6 +243,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-di-skipself',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['dependency-injection'],
     scenario:
       'A component provides `Logger` but a child should use the parent injector’s Logger, not its own. Flag?',
@@ -245,6 +260,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-control-value-accessor',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['forms', 'cva'],
     scenario:
       'A custom date picker must work with reactive forms `formControlName`. Interface to implement?',
@@ -261,6 +277,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-router-outlet',
     track: 'angular',
+    difficulty: 'junior',
     topics: ['routing'],
     scenario:
       'Secondary routes should open a side panel without replacing the primary page. Feature?',
@@ -277,6 +294,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-preloading',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['routing', 'performance'],
     scenario:
       'Lazy routes should download in the background after initial navigation. Router feature?',
@@ -293,6 +311,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-title-strategy',
     track: 'angular',
+    difficulty: 'junior',
     topics: ['routing'],
     scenario:
       'Each route should set a document title from route data. Modern hook?',
@@ -309,6 +328,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-animation-trigger',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['animations'],
     scenario:
       'List rows should animate when entering/leaving. Angular approach?',
@@ -325,6 +345,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-ssr-hydration',
     track: 'angular',
+    difficulty: 'junior',
     topics: ['ssr', 'hydration'],
     scenario:
       'SSR HTML flickers when the client rebuilds the DOM from scratch. What client step reuses server DOM?',
@@ -341,6 +362,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-transfer-state',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['ssr', 'http'],
     scenario:
       'SSR fetched products; the browser refetches the same API on bootstrap. What helps reuse server data?',
@@ -357,6 +379,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-ng-template-outlet',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['templates'],
     scenario:
       'You reuse the same template block in multiple places with different context objects. Directive?',
@@ -373,6 +396,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-content-select',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['content-projection'],
     scenario:
       'A card projects header and body into different slots. How?',
@@ -389,6 +413,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-view-encapsulation',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['styles', 'encapsulation'],
     scenario:
       'Component CSS accidentally styles global tables. Default Angular behavior you may have disabled?',
@@ -405,6 +430,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-change-detector-ref',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['change-detection'],
     scenario:
       'You run work outside Angular then need one view update. API?',
@@ -421,6 +447,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-destroy-ref-effect',
     track: 'angular',
+    difficulty: 'junior',
     topics: ['lifecycle', 'di'],
     scenario:
       'Outside a component constructor, you still want cleanup on destroy using DI. Token?',
@@ -437,6 +464,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-provider-use-factory',
     track: 'angular',
+    difficulty: 'junior',
     topics: ['dependency-injection'],
     scenario:
       'A config service needs runtime construction from an injected `APP_BASE_HREF` and env token. Provider style?',
@@ -453,6 +481,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-multi-provider',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['dependency-injection'],
     scenario:
       'Several plugins contribute validators to one token. DI feature?',
@@ -469,6 +498,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-testing-tesbed',
     track: 'angular',
+    difficulty: 'junior',
     topics: ['testing'],
     scenario:
       'Unit testing a standalone component with a mocked service. Typical harness?',
@@ -485,6 +515,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-harness-cdk',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['testing'],
     scenario:
       'Component DOM tests are brittle with CSS selectors. Angular Material-style approach?',
@@ -501,6 +532,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-localize',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['i18n'],
     scenario:
       'You need compile-time i18n message extraction for multiple locales. Angular tooling path?',
@@ -517,6 +549,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-security-bypass',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['security'],
     scenario:
       'Binding user HTML with `[innerHTML]` still sanitizes. You intentionally trust CMS HTML. What must you do carefully?',
@@ -533,6 +566,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-router-link-active',
     track: 'angular',
+    difficulty: 'junior',
     topics: ['routing', 'templates'],
     scenario:
       'Nav links should get an `active` class when their route matches. Directive?',
@@ -549,6 +583,7 @@ export const angularExtra: Question[] = [
   {
     id: 'ng-app-initializer',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['bootstrap', 'di'],
     scenario:
       'Feature flags must load before any route renders. Bootstrap hook?',

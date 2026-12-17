@@ -5,6 +5,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-xss-def',
     track: 'security',
+    difficulty: 'junior',
     topics: ['xss'],
     scenario:
       'What is Cross-Site Scripting (XSS) from a frontend perspective?',
@@ -21,6 +22,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-xss-stored',
     track: 'security',
+    difficulty: 'mid',
     topics: ['xss'],
     scenario:
       'A comment field saves raw HTML that later renders for all viewers. Classic type?',
@@ -37,6 +39,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-xss-reflected',
     track: 'security',
+    difficulty: 'mid',
     topics: ['xss'],
     scenario:
       'Search results echo `?q=` into the page unsafely. Typical XSS class?',
@@ -53,6 +56,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-dom-xss',
     track: 'security',
+    difficulty: 'senior',
     topics: ['xss', 'dom'],
     scenario:
       '`innerHTML = location.hash.slice(1)` without sanitization is mainly…',
@@ -69,6 +73,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-escape-html',
     track: 'security',
+    difficulty: 'junior',
     topics: ['xss', 'encoding'],
     scenario:
       'Best default when interpolating untrusted text into HTML?',
@@ -85,6 +90,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-angular-bypass',
     track: 'security',
+    difficulty: 'mid',
     topics: ['xss', 'angular'],
     scenario:
       'In Angular, when is `bypassSecurityTrustHtml` dangerous?',
@@ -101,6 +107,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-react-dangerously',
     track: 'security',
+    difficulty: 'mid',
     topics: ['xss', 'react'],
     scenario:
       '`dangerouslySetInnerHTML` is safe only if…',
@@ -117,6 +124,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-sanitize',
     track: 'security',
+    difficulty: 'junior',
     topics: ['xss', 'sanitization'],
     scenario:
       'You must allow limited rich text. Safer approach?',
@@ -133,6 +141,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-csrf-def',
     track: 'security',
+    difficulty: 'junior',
     topics: ['csrf'],
     scenario:
       'Cross-Site Request Forgery (CSRF) exploits…',
@@ -149,6 +158,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-csrf-token',
     track: 'security',
+    difficulty: 'senior',
     topics: ['csrf'],
     scenario:
       'Common CSRF defense for cookie sessions?',
@@ -165,6 +175,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-samesite',
     track: 'security',
+    difficulty: 'junior',
     topics: ['cookies', 'csrf'],
     scenario:
       '`SameSite=Lax` cookies roughly…',
@@ -181,6 +192,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-httponly',
     track: 'security',
+    difficulty: 'junior',
     topics: ['cookies', 'xss'],
     scenario:
       'Why mark session cookies `HttpOnly`?',
@@ -197,6 +209,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-secure-cookie',
     track: 'security',
+    difficulty: 'mid',
     topics: ['cookies'],
     scenario:
       '`Secure` on a cookie means…',
@@ -213,6 +226,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-bearer-xss',
     track: 'security',
+    difficulty: 'mid',
     topics: ['auth', 'xss'],
     scenario:
       'Access tokens in `localStorage` are risky mainly because…',
@@ -229,6 +243,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-csp-def',
     track: 'security',
+    difficulty: 'mid',
     topics: ['csp'],
     scenario:
       'Content Security Policy (CSP) primarily helps by…',
@@ -245,6 +260,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-csp-nonce',
     track: 'security',
+    difficulty: 'senior',
     topics: ['csp'],
     scenario:
       'Modern CSP often prefers nonces/hashes over…',
@@ -261,6 +277,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-csp-eval',
     track: 'security',
+    difficulty: 'mid',
     topics: ['csp', 'xss'],
     scenario:
       'Why is `unsafe-eval` in CSP discouraged?',
@@ -277,6 +294,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-clickjacking',
     track: 'security',
+    difficulty: 'mid',
     topics: ['clickjacking'],
     scenario:
       'Clickjacking typically…',
@@ -293,6 +311,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-frame-ancestors',
     track: 'security',
+    difficulty: 'senior',
     topics: ['clickjacking', 'csp'],
     scenario:
       'To prevent others embedding your app in an iframe, prefer…',
@@ -309,6 +328,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-open-redirect',
     track: 'security',
+    difficulty: 'mid',
     topics: ['open-redirect'],
     scenario:
       '`/login?next=` redirects to an attacker site after auth. Issue?',
@@ -325,6 +345,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-postmessage',
     track: 'security',
+    difficulty: 'mid',
     topics: ['postmessage', 'xss'],
     scenario:
       'Safe `postMessage` usage requires…',
@@ -341,6 +362,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-cors-star',
     track: 'security',
+    difficulty: 'mid',
     topics: ['cors', 'auth'],
     scenario:
       'Why is `Access-Control-Allow-Origin: *` with credentialed requests invalid/dangerous as a pattern?',
@@ -357,6 +379,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-secrets-bundle',
     track: 'security',
+    difficulty: 'mid',
     topics: ['secrets'],
     scenario:
       'API secret keys in frontend env vars bundled into the SPA are…',
@@ -373,6 +396,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-dependency',
     track: 'security',
+    difficulty: 'mid',
     topics: ['supply-chain'],
     scenario:
       'Frontend supply-chain risk example?',
@@ -389,6 +413,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-sri',
     track: 'security',
+    difficulty: 'junior',
     topics: ['sri', 'cdn'],
     scenario:
       'Subresource Integrity (SRI) on a CDN script tag…',
@@ -405,6 +430,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-mixed-content',
     track: 'security',
+    difficulty: 'junior',
     topics: ['https', 'mixed-content'],
     scenario:
       'HTTPS page loading active `http://` scripts is typically…',
@@ -421,6 +447,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-prototype-pollution',
     track: 'security',
+    difficulty: 'junior',
     topics: ['prototype-pollution'],
     scenario:
       'Unsafe recursive merge of JSON into objects can lead to…',
@@ -437,6 +464,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-jquery-html',
     track: 'security',
+    difficulty: 'mid',
     topics: ['xss'],
     scenario:
       'Passing untrusted strings to APIs that interpret HTML/selectors unsafely is risky because…',
@@ -453,6 +481,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-javascript-uri',
     track: 'security',
+    difficulty: 'senior',
     topics: ['xss', 'urls'],
     scenario:
       'Allowing user-controlled `href` without scheme allowlisting risks…',
@@ -469,6 +498,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-target-blank',
     track: 'security',
+    difficulty: 'junior',
     topics: ['tabnabbing'],
     scenario:
       '`target="_blank"` without `rel="noopener"` (older browsers) risk?',
@@ -485,6 +515,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-oauth-implicit',
     track: 'security',
+    difficulty: 'junior',
     topics: ['oauth', 'auth'],
     scenario:
       'Why did SPA guidance move away from the OAuth implicit flow?',
@@ -501,6 +532,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-pkce',
     track: 'security',
+    difficulty: 'mid',
     topics: ['oauth', 'pkce'],
     scenario:
       'PKCE helps public clients by…',
@@ -517,6 +549,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-xss-csrf-combo',
     track: 'security',
+    difficulty: 'senior',
     topics: ['xss', 'csrf'],
     scenario:
       'If attacker has XSS on your origin, CSRF tokens often…',
@@ -533,6 +566,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-innertext-vs-html',
     track: 'security',
+    difficulty: 'senior',
     topics: ['xss', 'dom'],
     scenario:
       'Assigning untrusted data with `textContent` / text bindings is safer than `innerHTML` because…',
@@ -549,6 +583,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-json-as-html',
     track: 'security',
+    difficulty: 'mid',
     topics: ['xss', 'mime'],
     scenario:
       'Serving user JSON as `text/html` can enable…',
@@ -565,6 +600,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-nosniff',
     track: 'security',
+    difficulty: 'junior',
     topics: ['headers'],
     scenario:
       '`X-Content-Type-Options: nosniff` tells browsers to…',
@@ -581,6 +617,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-hsts',
     track: 'security',
+    difficulty: 'senior',
     topics: ['https', 'hsts'],
     scenario:
       'HSTS helps by…',
@@ -597,6 +634,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-third-party-scripts',
     track: 'security',
+    difficulty: 'mid',
     topics: ['supply-chain', 'xss'],
     scenario:
       'Third-party analytics/chat widgets on your origin…',
@@ -613,6 +651,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-iframe-sandbox',
     track: 'security',
+    difficulty: 'junior',
     topics: ['iframe', 'isolation'],
     scenario:
       '`iframe sandbox` helps when embedding untrusted HTML by…',
@@ -629,6 +668,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-permission-policy',
     track: 'security',
+    difficulty: 'mid',
     topics: ['permissions'],
     scenario:
       'Permissions-Policy (Feature-Policy) is used to…',
@@ -645,6 +685,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-websocket-origin',
     track: 'security',
+    difficulty: 'mid',
     topics: ['websockets', 'auth'],
     scenario:
       'WebSocket security footgun?',
@@ -661,6 +702,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-jwt-storage',
     track: 'security',
+    difficulty: 'mid',
     topics: ['jwt', 'auth'],
     scenario:
       'Storing long-lived refresh tokens in XSS-readable storage is dangerous because…',
@@ -677,6 +719,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-log-sensitive',
     track: 'security',
+    difficulty: 'mid',
     topics: ['privacy'],
     scenario:
       'Frontend logging/analytics should avoid…',
@@ -693,6 +736,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-autocomplete-cc',
     track: 'security',
+    difficulty: 'mid',
     topics: ['privacy', 'forms'],
     scenario:
       'For sensitive fields, useful HTML hygiene includes…',
@@ -709,6 +753,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-path-traversal-link',
     track: 'security',
+    difficulty: 'mid',
     topics: ['injection'],
     scenario:
       'Building `src`/`href` from user input like `../../../etc/passwd` without allowlisting can cause…',
@@ -725,6 +770,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-dompurify',
     track: 'security',
+    difficulty: 'junior',
     topics: ['sanitization'],
     scenario:
       'Client-side sanitizer libraries help, but you should still…',
@@ -741,6 +787,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-trusted-types',
     track: 'security',
+    difficulty: 'mid',
     topics: ['trusted-types', 'xss'],
     scenario:
       'Trusted Types aim to…',
@@ -757,6 +804,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-subdomain-cookie',
     track: 'security',
+    difficulty: 'mid',
     topics: ['cookies'],
     scenario:
       'Setting `Domain=.example.com` on cookies means…',
@@ -773,6 +821,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-csp-report',
     track: 'security',
+    difficulty: 'junior',
     topics: ['csp'],
     scenario:
       'CSP report-only mode is useful to…',
@@ -789,6 +838,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-html-injection-attr',
     track: 'security',
+    difficulty: 'mid',
     topics: ['xss'],
     scenario:
       'Untrusted input inside an HTML attribute quoted poorly can…',
@@ -805,6 +855,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-react-href',
     track: 'security',
+    difficulty: 'mid',
     topics: ['xss', 'react'],
     scenario:
       'Even with React text escaping, `href={userInput}` can still be dangerous due to…',
@@ -821,6 +872,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-service-worker',
     track: 'security',
+    difficulty: 'senior',
     topics: ['service-worker'],
     scenario:
       'A malicious or buggy Service Worker is high impact because…',
@@ -837,6 +889,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-least-privilege-fe',
     track: 'security',
+    difficulty: 'mid',
     topics: ['architecture'],
     scenario:
       'Frontend security architecture principle?',
@@ -853,6 +906,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-security-headers-set',
     track: 'security',
+    difficulty: 'mid',
     topics: ['headers'],
     scenario:
       'A solid baseline set of browser security headers often includes…',
@@ -869,6 +923,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-referrer-policy',
     track: 'security',
+    difficulty: 'mid',
     topics: ['privacy', 'headers'],
     scenario:
       'Strict Referrer-Policy helps by…',
@@ -885,6 +940,7 @@ export const securityQuestions: Question[] = [
   {
     id: 'sec-summary',
     track: 'security',
+    difficulty: 'mid',
     topics: ['principles'],
     scenario:
       'If you only remember three frontend security priorities for interviews…',

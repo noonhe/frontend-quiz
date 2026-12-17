@@ -5,6 +5,7 @@ export const javascriptExtra: Question[] = [
   {
     id: 'js-queue-microtask',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['event-loop', 'microtasks'],
     scenario:
       'You need to flush DOM reads after the current JS stack but before the next paint/macrotask. Which scheduling primitive is the lightest fit?',
@@ -21,6 +22,7 @@ export const javascriptExtra: Question[] = [
   {
     id: 'js-mutation-observer',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['dom', 'observers'],
     scenario:
       'A third-party widget injects nodes into a panel and you must react when those nodes appear without polling. Which API fits?',
@@ -37,6 +39,7 @@ export const javascriptExtra: Question[] = [
   {
     id: 'js-intersection-lazy',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['dom', 'performance'],
     scenario:
       'Below-the-fold images should load only when near the viewport. Native pattern?',
@@ -53,6 +56,7 @@ export const javascriptExtra: Question[] = [
   {
     id: 'js-custom-elements',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['web-components', 'dom'],
     scenario:
       'Design system needs a reusable `<app-avatar>` that works across frameworks. Which platform feature?',
@@ -69,6 +73,7 @@ export const javascriptExtra: Question[] = [
   {
     id: 'js-shadow-dom',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['web-components', 'css'],
     scenario:
       'A widget’s internal CSS keeps leaking into the host page and vice versa. What encapsulation helps?',
@@ -85,6 +90,7 @@ export const javascriptExtra: Question[] = [
   {
     id: 'js-formdata-upload',
     track: 'javascript',
+    difficulty: 'junior',
     topics: ['fetch', 'forms'],
     scenario:
       'You must POST a file plus fields as `multipart/form-data` without manually building boundaries. Approach?',
@@ -101,6 +107,7 @@ export const javascriptExtra: Question[] = [
   {
     id: 'js-history-spa',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['routing', 'history'],
     scenario:
       'A client-side router should change the URL on navigate without full reload and handle Back. APIs?',
@@ -117,6 +124,7 @@ export const javascriptExtra: Question[] = [
   {
     id: 'js-broadcast-channel',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['messaging', 'tabs'],
     scenario:
       'Logout in one browser tab should notify other tabs of the same origin to clear session UI. Lightweight API?',
@@ -133,6 +141,7 @@ export const javascriptExtra: Question[] = [
   {
     id: 'js-trusted-types',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['security', 'xss'],
     scenario:
       'Security wants to ban assigning unsanitized strings to `innerHTML`. Which browser policy/API direction helps?',
@@ -149,6 +158,7 @@ export const javascriptExtra: Question[] = [
   {
     id: 'js-modulepreload',
     track: 'javascript',
+    difficulty: 'junior',
     topics: ['performance', 'modules'],
     scenario:
       'A critical dynamic import should start downloading earlier than the click that needs it. Hint to the browser?',

@@ -5,6 +5,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-map-vs-switchmap',
     track: 'rxjs',
+    difficulty: 'junior',
     topics: ['operators', 'map'],
     scenario:
       'You transform emission values synchronously from `n` to `n * 2` without inner subscriptions. Operator?',
@@ -21,6 +22,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-filter-guard',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['operators', 'filter'],
     scenario:
       'A stream of form events should ignore empty queries before HTTP. Operator?',
@@ -37,6 +39,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-tap-debug',
     track: 'rxjs',
+    difficulty: 'junior',
     topics: ['operators', 'tap'],
     scenario:
       'You need to log emissions for debugging without changing values. Operator?',
@@ -53,6 +56,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-finalize',
     track: 'rxjs',
+    difficulty: 'junior',
     topics: ['operators', 'finalize'],
     scenario:
       'A loading spinner must stop on success, error, or unsubscribe. Operator?',
@@ -69,6 +73,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-retry-backoff',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['operators', 'retry'],
     scenario:
       'Transient HTTP 503s should retry a few times with backoff. Typical approach?',
@@ -85,6 +90,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-timeout',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['operators', 'timeout'],
     scenario:
       'If an API does not respond within 5s, fail the stream. Operator?',
@@ -101,6 +107,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-race',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['operators', 'race'],
     scenario:
       'You query two redundant endpoints and want whichever responds first. Operator?',
@@ -117,6 +124,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-zip',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['operators', 'zip'],
     scenario:
       'Pair clicks with index positions pairwise waiting for both sides. Operator?',
@@ -133,6 +141,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-iif',
     track: 'rxjs',
+    difficulty: 'senior',
     topics: ['operators', 'conditional'],
     scenario:
       'At subscription time, choose cached$ vs network$ based on a flag. Helper?',
@@ -149,6 +158,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-partition',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['operators'],
     scenario:
       'Split a number stream into even$ and odd$ without duplicating side-effectful upstream work carelessly. Approach?',
@@ -165,6 +175,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-scan',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['operators', 'scan'],
     scenario:
       'You accumulate cart totals over a stream of add/remove events, emitting after each. Operator?',
@@ -181,6 +192,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-reduce',
     track: 'rxjs',
+    difficulty: 'junior',
     topics: ['operators', 'reduce'],
     scenario:
       'Sum all numbers and emit once when the source completes. Operator?',
@@ -197,6 +209,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-buffer-time',
     track: 'rxjs',
+    difficulty: 'junior',
     topics: ['operators', 'buffering'],
     scenario:
       'Batch analytics events every 2 seconds into arrays. Operator family?',
@@ -213,6 +226,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-window-toggle',
     track: 'rxjs',
+    difficulty: 'senior',
     topics: ['operators', 'window'],
     scenario:
       'You need nested observables of events between open/close signals rather than arrays. Family?',
@@ -229,6 +243,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-group-by',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['operators', 'groupBy'],
     scenario:
       'Partition a stream of orders by `customerId` into per-customer streams. Operator?',
@@ -245,6 +260,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-pluck-deprecated',
     track: 'rxjs',
+    difficulty: 'senior',
     topics: ['operators', 'map'],
     scenario:
       'Older code uses `pluck("user", "id")`. Modern replacement?',
@@ -261,6 +277,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-first-value-from',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['interop', 'promises'],
     scenario:
       'In an async function you need the first emission as a Promise. Helper?',
@@ -277,6 +294,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-from-event',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['creation', 'dom'],
     scenario:
       'Turn button clicks into a stream with automatic teardown on unsubscribe. Creation fn?',
@@ -293,6 +311,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-defer',
     track: 'rxjs',
+    difficulty: 'junior',
     topics: ['creation', 'defer'],
     scenario:
       'Each subscription should call `Date.now()` fresh for a timestamp cold stream. Why `defer`?',
@@ -309,6 +328,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-interval-timer',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['creation', 'time'],
     scenario:
       'Emit 0,1,2… every second until unsubscribed. Creation?',
@@ -325,6 +345,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-ajax-vs-fetch',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['http', 'creation'],
     scenario:
       'In Angular apps, which HTTP approach is idiomatic vs raw RxJS ajax?',
@@ -341,6 +362,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-subject-asobservable',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['subjects', 'encapsulation'],
     scenario:
       'A service exposes a stream but must prevent consumers from `.next`ing. Pattern?',
@@ -357,6 +379,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-asyncsubject',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['subjects'],
     scenario:
       'You only care about the final result of a computation when it completes. Subject kind?',
@@ -373,6 +396,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-multicast-connect',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['multicasting'],
     scenario:
       'Older code uses `multicast(() => new Subject())` + `connect()`. Modern preference?',
@@ -389,6 +413,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-share-config',
     track: 'rxjs',
+    difficulty: 'junior',
     topics: ['multicasting', 'share'],
     scenario:
       'You need share that resets when subscribers drop to zero and errors are not sticky forever. Think about?',
@@ -405,6 +430,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-catch-rethrow',
     track: 'rxjs',
+    difficulty: 'senior',
     topics: ['error-handling'],
     scenario:
       'You log an error then let it continue failing downstream. Pattern?',
@@ -421,6 +447,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-empty-never-of',
     track: 'rxjs',
+    difficulty: 'junior',
     topics: ['creation'],
     scenario:
       'Which source completes immediately without emissions vs never emits/completes?',
@@ -437,6 +464,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-defaultifempty',
     track: 'rxjs',
+    difficulty: 'junior',
     topics: ['operators'],
     scenario:
       'A search may complete with no results; UI should get a fallback value. Operator?',
@@ -453,6 +481,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-throwifempty',
     track: 'rxjs',
+    difficulty: 'senior',
     topics: ['operators'],
     scenario:
       'A required lookup completing with no emission should error. Operator?',
@@ -469,6 +498,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-pairwise',
     track: 'rxjs',
+    difficulty: 'senior',
     topics: ['operators'],
     scenario:
       'Detect whether scroll position increased vs previous emission. Handy operator?',
@@ -485,6 +515,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-distinct-key',
     track: 'rxjs',
+    difficulty: 'senior',
     topics: ['operators', 'distinct'],
     scenario:
       'Skip consecutive duplicate user ids but allow the same id later after others. Operator?',
@@ -501,6 +532,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-sample-time',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['operators', 'time'],
     scenario:
       'Mousemove is noisy; you want the latest position every 100ms while moving. Operator?',
@@ -517,6 +549,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-concat-vs-merge',
     track: 'rxjs',
+    difficulty: 'junior',
     topics: ['operators', 'combination'],
     scenario:
       '`concat(a$, b$)` vs `merge(a$, b$)` — key difference?',
@@ -533,6 +566,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-startwith-loading',
     track: 'rxjs',
+    difficulty: 'senior',
     topics: ['operators', 'ux'],
     scenario:
       'UI state stream should emit `{loading:true}` immediately then data. Pattern?',
@@ -549,6 +583,7 @@ export const rxjsExtra: Question[] = [
   {
     id: 'rx-higher-order-flatten',
     track: 'rxjs',
+    difficulty: 'senior',
     topics: ['higher-order', 'fundamentals'],
     scenario:
       '`map(() => http.get())` produces `Observable<Observable<T>>`. What do you need?',

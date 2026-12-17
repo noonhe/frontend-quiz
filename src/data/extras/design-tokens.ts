@@ -5,6 +5,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-what-are-tokens',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['basics'],
     scenario:
       'What are design tokens in a design system?',
@@ -21,6 +22,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-why-tokens',
     track: 'design-tokens',
+    difficulty: 'senior',
     topics: ['basics'],
     scenario:
       'Primary benefit of tokens over hard-coded values in components?',
@@ -37,6 +39,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-primitive-vs-semantic',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['tiers'],
     scenario:
       '`color.blue.600` vs `color.text.primary` — best labels?',
@@ -53,6 +56,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-component-tokens',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['tiers'],
     scenario:
       '`button.bg.primary` that aliases `color.action.primary` is typically a…',
@@ -69,6 +73,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-aliasing',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['aliasing'],
     scenario:
       'Why alias semantic tokens to primitives instead of duplicating hex values?',
@@ -85,6 +90,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-css-variables',
     track: 'design-tokens',
+    difficulty: 'junior',
     topics: ['css'],
     scenario:
       'Common web delivery format for tokens at runtime?',
@@ -101,6 +107,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-theme-scope',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['theming'],
     scenario:
       'How do you theme a subtree differently from the page?',
@@ -117,6 +124,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-dark-mode',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['theming', 'modes'],
     scenario:
       'Sensible dark-mode token strategy?',
@@ -133,6 +141,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-prefers-color-scheme',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['theming', 'a11y'],
     scenario:
       '`prefers-color-scheme` is useful to…',
@@ -149,6 +158,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-multi-brand',
     track: 'design-tokens',
+    difficulty: 'junior',
     topics: ['theming', 'brands'],
     scenario:
       'Multi-brand white-label UI with one component set works when…',
@@ -165,6 +175,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-dtcg',
     track: 'design-tokens',
+    difficulty: 'junior',
     topics: ['format', 'tooling'],
     scenario:
       'Design Tokens Community Group (DTCG) format aims to…',
@@ -181,6 +192,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-style-dictionary',
     track: 'design-tokens',
+    difficulty: 'senior',
     topics: ['tooling'],
     scenario:
       'Style Dictionary (and similar) typically…',
@@ -197,6 +209,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-spacing-scale',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['spacing'],
     scenario:
       'A spacing scale like 4/8/12/16… exists to…',
@@ -213,6 +226,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-type-tokens',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['typography'],
     scenario:
       'Typography tokens often include…',
@@ -229,6 +243,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-elevation',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['elevation'],
     scenario:
       'Elevation/shadow tokens help theming because…',
@@ -245,6 +260,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-radius-motion',
     track: 'design-tokens',
+    difficulty: 'junior',
     topics: ['shape', 'motion'],
     scenario:
       'Besides color/space/type, mature token sets often include…',
@@ -261,6 +277,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-contrast',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['a11y'],
     scenario:
       'Theming pitfall with brand colors?',
@@ -277,6 +294,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-oklch',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['color'],
     scenario:
       'Why teams move brand ramps toward `oklch()` (or similar)?',
@@ -293,6 +311,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-color-mix',
     track: 'design-tokens',
+    difficulty: 'junior',
     topics: ['color', 'css'],
     scenario:
       '`color-mix(in oklch, var(--brand) 80%, white)` is useful to…',
@@ -309,6 +328,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-hardcode-smell',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['process'],
     scenario:
       'A PR hard-codes `#3B82F6` inside a Button. Review feedback?',
@@ -325,6 +345,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-breaking-semantic',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['api-design'],
     scenario:
       'Renaming `color.text.primary` → `color.text.main` across a DS is…',
@@ -341,6 +362,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-density',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['density'],
     scenario:
       'Compact/comfortable density modes usually remap…',
@@ -357,6 +379,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-core-vs-alias-files',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['architecture'],
     scenario:
       'Sensible file split in token source?',
@@ -373,6 +396,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-runtime-vs-build',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['delivery'],
     scenario:
       'Build-time token CSS vs runtime JS theme objects — trade-off?',
@@ -389,6 +413,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-typed-tokens',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['typescript'],
     scenario:
       'Generating TypeScript types from token names helps…',
@@ -405,6 +430,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-figma-sync',
     track: 'design-tokens',
+    difficulty: 'junior',
     topics: ['design-ops'],
     scenario:
       'Design ↔ code drift is reduced when…',
@@ -421,6 +447,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-semantic-not-component',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['tiers'],
     scenario:
       'When should you avoid jumping straight to component tokens?',
@@ -437,6 +464,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-state-tokens',
     track: 'design-tokens',
+    difficulty: 'senior',
     topics: ['states'],
     scenario:
       'Hover/focus/disabled colors are best expressed as…',
@@ -453,6 +481,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-focus-ring',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['a11y', 'states'],
     scenario:
       'Focus rings in a token system should…',
@@ -469,6 +498,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-z-index-scale',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['z-index'],
     scenario:
       'A z-index token scale prevents…',
@@ -485,6 +515,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-breakpoint-tokens',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['layout'],
     scenario:
       'Breakpoint tokens are valuable when…',
@@ -501,6 +532,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-theme-toggle-flash',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['theming', 'ux'],
     scenario:
       'Avoiding light-mode flash before dark theme applies usually needs…',
@@ -517,6 +549,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-css-layers-tokens',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['css'],
     scenario:
       'In modern CSS architecture, token files often sit in a low cascade layer so…',
@@ -533,6 +566,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-shadow-dom-tokens',
     track: 'design-tokens',
+    difficulty: 'senior',
     topics: ['web-components'],
     scenario:
       'Theming Web Components with Shadow DOM typically uses…',
@@ -549,6 +583,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-part-theme',
     track: 'design-tokens',
+    difficulty: 'senior',
     topics: ['web-components'],
     scenario:
       '`::part` complements tokens by…',
@@ -565,6 +600,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-semantic-feedback',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['semantics'],
     scenario:
       '`color.feedback.danger` should mean…',
@@ -581,6 +617,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-chart-tokens',
     track: 'design-tokens',
+    difficulty: 'senior',
     topics: ['data-viz'],
     scenario:
       'Data-viz palettes in token systems should consider…',
@@ -597,6 +634,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-motion-reduce',
     track: 'design-tokens',
+    difficulty: 'junior',
     topics: ['motion', 'a11y'],
     scenario:
       '`prefers-reduced-motion` should connect to tokens by…',
@@ -613,6 +651,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-theme-contract-test',
     track: 'design-tokens',
+    difficulty: 'senior',
     topics: ['testing'],
     scenario:
       'How do teams regression-test themes?',
@@ -629,6 +668,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-token-lint',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['process'],
     scenario:
       'Stylelint rules that forbid hex in component CSS exist to…',
@@ -645,6 +685,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-fallback-vars',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['css'],
     scenario:
       '`color: var(--text-primary, #111)` provides…',
@@ -661,6 +702,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-relative-color',
     track: 'design-tokens',
+    difficulty: 'junior',
     topics: ['color', 'css'],
     scenario:
       'Relative color syntax can help token systems by…',
@@ -677,6 +719,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-brand-on-semantic',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['brands'],
     scenario:
       'Partner brand needs a different primary action color. Correct layer to change?',
@@ -693,6 +736,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-primitive-refactor',
     track: 'design-tokens',
+    difficulty: 'junior',
     topics: ['primitives'],
     scenario:
       'Changing a primitive used by many semantics requires…',
@@ -709,6 +753,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-surface-hierarchy',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['semantics'],
     scenario:
       '`surface.default`, `surface.subtle`, `surface.raised` encode…',
@@ -725,6 +770,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-border-subtle',
     track: 'design-tokens',
+    difficulty: 'senior',
     topics: ['semantics'],
     scenario:
       'Why have `border.subtle` instead of reusing `text.muted` for borders?',
@@ -741,6 +787,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-theme-provider',
     track: 'design-tokens',
+    difficulty: 'junior',
     topics: ['react', 'architecture'],
     scenario:
       'In React-like trees, a ThemeProvider usually…',
@@ -757,6 +804,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-angular-theme',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['angular'],
     scenario:
       'Angular Material theming historically emphasized…',
@@ -773,6 +821,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-documentation',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['design-ops'],
     scenario:
       'Token docs should show…',
@@ -789,6 +838,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-deprecation',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['api-design'],
     scenario:
       'Deprecating a token cleanly involves…',
@@ -805,6 +855,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-rtl-spacing',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['i18n'],
     scenario:
       'Logical properties (`margin-inline-start`) relate to tokens how?',
@@ -821,6 +872,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-high-contrast',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['a11y', 'modes'],
     scenario:
       'Forced colors / high-contrast modes imply…',
@@ -837,6 +889,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-performance',
     track: 'design-tokens',
+    difficulty: 'mid',
     topics: ['performance'],
     scenario:
       'Huge inline theme objects mutated every render can…',
@@ -853,6 +906,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-ssr-theme',
     track: 'design-tokens',
+    difficulty: 'junior',
     topics: ['ssr', 'theming'],
     scenario:
       'SSR + user theme preference requires care to…',
@@ -869,6 +923,7 @@ export const designTokensQuestions: Question[] = [
   {
     id: 'dt-summary',
     track: 'design-tokens',
+    difficulty: 'junior',
     topics: ['principles'],
     scenario:
       'Best one-line summary of tokens + theming?',

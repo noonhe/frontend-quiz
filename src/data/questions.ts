@@ -21,6 +21,7 @@ const jsTsQuestions: Question[] = [
   {
     id: 'js-closure-cart',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['closures', 'scope'],
     scenario:
       'You build a shopping-cart helper. Each “Add” button should remember its own product id when clicked later. After the loop finishes, every button logs the last product id. What is the root cause?',
@@ -49,6 +50,7 @@ buttons[0].onclick(); // expected 'sku-1'`,
   {
     id: 'js-this-dashboard',
     track: 'javascript',
+    difficulty: 'junior',
     topics: ['this', 'binding'],
     scenario:
       'A dashboard class refreshes metrics on an interval. After wiring `setInterval(this.refresh, 5000)`, `this.metrics` throws inside `refresh`. Why?',
@@ -74,6 +76,7 @@ buttons[0].onclick(); // expected 'sku-1'`,
   {
     id: 'js-async-race',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['async', 'promises'],
     scenario:
       'A search box fires a request on every keystroke. Slow responses sometimes overwrite newer results. Which approach best fixes the race without a library?',
@@ -97,6 +100,7 @@ async function onSearch(query) {
   {
     id: 'js-promise-error-ui',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['async', 'promises', 'error-handling'],
     scenario:
       'Your profile page loads user data then preferences. If preferences fail, the whole screen goes blank even though user data succeeded. Looking at the code, what happens?',
@@ -120,6 +124,7 @@ loadProfile(42).then(renderProfile);`,
   {
     id: 'js-event-delegation',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['dom', 'events'],
     scenario:
       'A infinite-scroll feed appends hundreds of “Like” buttons. Attaching a listener to each button makes scrolling janky and leaks memory when rows are removed. What is the better pattern?',
@@ -136,6 +141,7 @@ loadProfile(42).then(renderProfile);`,
   {
     id: 'js-prototype-extend',
     track: 'javascript',
+    difficulty: 'junior',
     topics: ['prototypes', 'classes'],
     scenario:
       'A legacy analytics SDK monkey-patches `Array.prototype.includes` for old browsers. After your app bundles a modern polyfill, some feature checks behave oddly. What risk does mutating built-in prototypes introduce in a real codebase?',
@@ -152,6 +158,7 @@ loadProfile(42).then(renderProfile);`,
   {
     id: 'js-closure-private',
     track: 'javascript',
+    difficulty: 'junior',
     topics: ['closures', 'modules'],
     scenario:
       'You need a rate limiter that keeps an internal counter callers cannot reset. Without classes or `#private` fields, which approach correctly encapsulates the counter?',
@@ -169,6 +176,7 @@ loadProfile(42).then(renderProfile);`,
   {
     id: 'js-this-extract',
     track: 'javascript',
+    difficulty: 'junior',
     topics: ['this', 'binding'],
     scenario:
       'In a React-like UI (or vanilla), you extract `const { save } = formController` and call `save()` from a submit handler. Inside `save`, `this.model` is wrong. What went wrong?',
@@ -194,6 +202,7 @@ save();`,
   {
     id: 'js-microtask-order',
     track: 'javascript',
+    difficulty: 'junior',
     topics: ['async', 'event-loop'],
     scenario:
       'A payment form must show “Processing…” before awaiting the charge API, then show success. A teammate logs unexpected order. What does this print?',
@@ -214,6 +223,7 @@ console.log('D');`,
   {
     id: 'js-dom-batch',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['dom', 'performance'],
     scenario:
       'A report page inserts 2,000 table rows one by one with `table.appendChild(row)` in a loop and the UI freezes. What is the most practical first fix?',
@@ -230,6 +240,7 @@ console.log('D');`,
   {
     id: 'js-equality-api',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['coercion', 'equality'],
     scenario:
       'An API returns numeric ids as strings. A filter uses `userId == selectedId` and sometimes matches the wrong row when `selectedId` is `0` or empty. What is the safer production approach?',
@@ -246,6 +257,7 @@ console.log('D');`,
   {
     id: 'js-module-state',
     track: 'javascript',
+    difficulty: 'junior',
     topics: ['modules', 'state'],
     scenario:
       'Two feature modules both `import { cache } from "./sessionCache.js"`. Module A clears the cache on logout; Module B still sees stale entries until refresh. Why can that happen with ES modules?',
@@ -262,6 +274,7 @@ console.log('D');`,
   {
     id: 'js-class-super',
     track: 'javascript',
+    difficulty: 'junior',
     topics: ['classes', 'prototypes'],
     scenario:
       'You extend a base `HttpClient` and override `request`. In the subclass constructor you read `this.baseUrl` before `super(...)`. What happens?',
@@ -284,6 +297,7 @@ console.log('D');`,
   {
     id: 'js-debounce-search',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['async', 'closures'],
     scenario:
       'Product search should wait until the user pauses typing for 300ms. A naive `setTimeout` on every keypress still fires many requests. What is missing?',
@@ -300,6 +314,7 @@ console.log('D');`,
   {
     id: 'ts-narrow-api',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['narrowing', 'unions'],
     scenario:
       'A webhook payload is `Success | Failure`. Inside `if (payload.status === "ok")` you still get a type error reading `payload.data`. The types look correct. What is the usual cause?',
@@ -324,6 +339,7 @@ function handle(payload: Success | Failure) {
   {
     id: 'ts-unknown-json',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['unknown', 'any', 'narrowing'],
     scenario:
       'You parse untrusted JSON from localStorage for feature flags. A teammate types it as `any` so the app compiles. What is the safer TypeScript approach?',
@@ -340,6 +356,7 @@ function handle(payload: Success | Failure) {
   {
     id: 'ts-generics-repo',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['generics'],
     scenario:
       'You write a repository helper `getById(id)` used for `User`, `Order`, and `Product`. Returning `any` loses autocomplete. What is the right generic design?',
@@ -357,6 +374,7 @@ function handle(payload: Success | Failure) {
   {
     id: 'ts-utility-partial',
     track: 'typescript',
+    difficulty: 'junior',
     topics: ['utility-types'],
     scenario:
       'A settings form submits only changed fields to `PATCH /settings`. The full `Settings` type requires every key. Which utility type models the request body?',
@@ -373,6 +391,7 @@ function handle(payload: Success | Failure) {
   {
     id: 'ts-utility-pick',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['utility-types'],
     scenario:
       'A public user card UI should only receive `id`, `name`, and `avatarUrl` from `User`, which also contains email and tokens. Best type for the props?',
@@ -389,6 +408,7 @@ function handle(payload: Success | Failure) {
   {
     id: 'ts-excess-props',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['object-types', 'excess-property'],
     scenario:
       'A chart component accepts `Options`. Passing an object literal with a typo’d option is a TypeScript error, but the same object assigned to a variable first is allowed. Why does this matter in UI code?',
@@ -409,6 +429,7 @@ renderChart({ responsive: true, animaion: true }); // error`,
   {
     id: 'ts-readonly-mutation',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['utility-types', 'immutability'],
     scenario:
       'A shared feature-flag config is typed `Readonly<Flags>` but a function still mutates `flags.beta = true` at runtime and other pages flicker. What did TypeScript not guarantee?',
@@ -425,6 +446,7 @@ renderChart({ responsive: true, animaion: true }); // error`,
   {
     id: 'ts-module-types',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['modules', 'types'],
     scenario:
       'You need a type-only import of `User` for annotations, but the bundler still includes a runtime import and pulls a heavy module into the client. What should you do?',
@@ -441,6 +463,7 @@ renderChart({ responsive: true, animaion: true }); // error`,
   {
     id: 'ts-generic-constraints',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['generics'],
     scenario:
       'You write `function pluck<T>(items: T[], key: string)` but callers can pass keys that do not exist on `T`. How do you tighten it?',
@@ -457,6 +480,7 @@ renderChart({ responsive: true, animaion: true }); // error`,
   {
     id: 'ts-narrow-in',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['narrowing'],
     scenario:
       'A node in a UI tree is `TextNode | ElementNode`. You need to read `children` only on elements. Which narrowing is idiomatic?',
@@ -475,6 +499,7 @@ type ElementNode = { type: 'element'; children: Node[] };`,
   {
     id: 'ts-any-escape',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['any', 'unknown'],
     scenario:
       'A legacy `// @ts-nocheck` module exports helpers typed as `any`. After importing one into a strict file, your careful types start failing quietly. Why is `any` contagious?',
@@ -491,6 +516,7 @@ type ElementNode = { type: 'element'; children: Node[] };`,
   {
     id: 'ts-satisfies',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['object-types', 'inference'],
     scenario:
       'You configure routes as a const object and want both key autocomplete and literal value types, without widening to `string`. Which pattern helps?',
@@ -511,6 +537,7 @@ type ElementNode = { type: 'element'; children: Node[] };`,
   {
     id: 'js-optional-chain',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['nullish', 'api-boundaries'],
     scenario:
       'A checkout summary reads `order.customer.address.city`. Sometimes `customer` is missing for guest carts and the page crashes. Which expression is the safest defaulting approach?',
@@ -527,6 +554,7 @@ type ElementNode = { type: 'element'; children: Node[] };`,
   {
     id: 'js-array-mutation',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['immutability', 'state'],
     scenario:
       'In a UI state update you do `state.items.push(newItem)` and wonder why memoized child lists do not update. What is the issue?',
@@ -543,6 +571,7 @@ type ElementNode = { type: 'element'; children: Node[] };`,
   {
     id: 'js-map-vs-object',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['collections', 'data-structures'],
     scenario:
       'You cache API responses keyed by arbitrary user-entered strings, including keys like `"__proto__"`. Using a plain object caused surprising prototype pollution symptoms. What should you use instead?',
@@ -559,6 +588,7 @@ type ElementNode = { type: 'element'; children: Node[] };`,
   {
     id: 'js-weakmap-cache',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['collections', 'memory'],
     scenario:
       'You attach per-DOM-node metadata without preventing garbage collection when nodes are removed. Which structure fits?',
@@ -575,6 +605,7 @@ type ElementNode = { type: 'element'; children: Node[] };`,
   {
     id: 'js-structured-clone',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['cloning', 'data'],
     scenario:
       'You need a deep copy of a state tree that includes `Date`, `Map`, and nested objects before an undo snapshot. `JSON.parse(JSON.stringify(state))` drops or breaks some values. Better built-in?',
@@ -591,6 +622,7 @@ type ElementNode = { type: 'element'; children: Node[] };`,
   {
     id: 'js-abort-fetch',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['async', 'fetch', 'abort'],
     scenario:
       'A route change should cancel an in-flight product detail request. You already gate on `latestId`, but the network work still completes. What API cancels the request itself?',
@@ -611,6 +643,7 @@ controller.abort();`,
   {
     id: 'js-dynamic-import',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['modules', 'performance'],
     scenario:
       'An admin settings panel is rarely opened. Shipping its chart library on first paint hurts LCP. What module pattern loads it on demand?',
@@ -627,6 +660,7 @@ controller.abort();`,
   {
     id: 'js-top-level-await',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['modules', 'async'],
     scenario:
       'A config module does `export const config = await loadConfig()`. Consumers that static-import it notice startup order changes. What is a real implication of top-level await?',
@@ -643,6 +677,7 @@ controller.abort();`,
   {
     id: 'js-generator-lazy',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['generators', 'iteration'],
     scenario:
       'You process a huge log file line-by-line without loading everything into an array. Which approach fits best?',
@@ -659,6 +694,7 @@ controller.abort();`,
   {
     id: 'js-proxy-validation',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['proxy', 'metaprogramming'],
     scenario:
       'A form model should throw if code assigns a negative `quantity`. Without rewriting every setter, which feature can intercept assignments?',
@@ -675,6 +711,7 @@ controller.abort();`,
   {
     id: 'js-event-loop-raf',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['event-loop', 'rendering'],
     scenario:
       'You animate a progress bar. Using `setTimeout(fn, 16)` drifts and looks janky versus the display refresh. What is the better browser API for visual frames?',
@@ -691,6 +728,7 @@ controller.abort();`,
   {
     id: 'js-json-stringify-undefined',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['json', 'serialization'],
     scenario:
       'You POST a settings object; optional fields set to `undefined` disappear from the JSON body, but `null` fields remain. Why?',
@@ -709,6 +747,7 @@ controller.abort();`,
   {
     id: 'js-number-precision',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['numbers', 'money'],
     scenario:
       'A cart totals money with `0.1 + 0.2` and shows `0.30000000000000004`. What is the practical fix for currency?',
@@ -725,6 +764,7 @@ controller.abort();`,
   {
     id: 'js-bigint-id',
     track: 'javascript',
+    difficulty: 'junior',
     topics: ['numbers', 'bigint'],
     scenario:
       'Snowflake IDs from an API exceed `Number.MAX_SAFE_INTEGER`. Parsing them with `JSON.parse` then using as numbers corrupts ids. What should you do?',
@@ -741,6 +781,7 @@ controller.abort();`,
   {
     id: 'js-set-unique',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['collections'],
     scenario:
       'You need unique tags from a user input list while preserving first-seen order. Which one-liner-level approach is idiomatic?',
@@ -757,6 +798,7 @@ controller.abort();`,
   {
     id: 'js-error-cause',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['error-handling'],
     scenario:
       'A service wrapper catches a low-level network error and throws `new Error("Checkout failed")`, losing the original stack/context. What modern pattern preserves the underlying error?',
@@ -773,6 +815,7 @@ controller.abort();`,
   {
     id: 'js-private-fields',
     track: 'javascript',
+    difficulty: 'junior',
     topics: ['classes', 'encapsulation'],
     scenario:
       'A payment client must hide an API key from casual inspection of instances. You tried `this._apiKey` but callers still read it. What language feature enforces harder privacy?',
@@ -793,6 +836,7 @@ controller.abort();`,
   {
     id: 'js-url-search-params',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['url', 'web-apis'],
     scenario:
       'You need to update `?page=` in the current URL without manual string hacks or breaking other query params. Best API?',
@@ -809,6 +853,7 @@ controller.abort();`,
   {
     id: 'js-cors-cred',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['fetch', 'security', 'cors'],
     scenario:
       'Your SPA on `app.example.com` calls `api.example.com` with cookies. Requests work without cookies but authenticated calls fail in the browser. What is commonly missing?',
@@ -825,6 +870,7 @@ controller.abort();`,
   {
     id: 'js-debounce-throttle',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['performance', 'events'],
     scenario:
       'A window `resize` handler redraws a canvas. Debouncing waits until resizing stops (feels laggy). What related pattern updates during the gesture at a limited rate?',
@@ -841,6 +887,7 @@ controller.abort();`,
   {
     id: 'js-array-holes',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['arrays'],
     scenario:
       'A teammate uses `Array(3).map(() => 0)` expecting `[0,0,0]` but gets empty holes and a broken UI list. Why?',
@@ -857,6 +904,7 @@ controller.abort();`,
   {
     id: 'js-object-freeze',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['immutability'],
     scenario:
       'You `Object.freeze(config)` but nested `config.featureFlags.beta = true` still works. What limitation did you hit?',
@@ -873,6 +921,7 @@ controller.abort();`,
   {
     id: 'js-module-circular',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['modules'],
     scenario:
       'Two ES modules import each other. One export is `undefined` during initialization and a feature crashes on boot. What is going on?',
@@ -889,6 +938,7 @@ controller.abort();`,
   {
     id: 'js-typeof-null',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['types', 'quirks'],
     scenario:
       'A null-check helper uses `typeof value === "object"` to mean “plain object”, and null user profiles slip through as objects. Why?',
@@ -905,6 +955,7 @@ controller.abort();`,
   {
     id: 'js-float-sort',
     track: 'javascript',
+    difficulty: 'junior',
     topics: ['arrays', 'numbers'],
     scenario:
       'Sorting prices with `prices.sort()` puts `10` before `2`. What did you forget?',
@@ -921,6 +972,7 @@ controller.abort();`,
   {
     id: 'js-closure-loop-let',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['closures', 'scope'],
     scenario:
       'Replacing `var i` with `let i` in a button-wiring loop fixed wrong index bugs. What language rule made that work?',
@@ -937,6 +989,7 @@ controller.abort();`,
   {
     id: 'js-promise-all-fail',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['promises', 'async'],
     scenario:
       'A dashboard loads widgets with `Promise.all`. One widget 404s and the whole page errors even though others succeeded. What alternative fits “show what you can”?',
@@ -953,6 +1006,7 @@ controller.abort();`,
   {
     id: 'js-optional-catch',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['error-handling'],
     scenario:
       'You must swallow a non-critical analytics failure without using the error value. Which syntax is valid modern JS?',
@@ -969,6 +1023,7 @@ controller.abort();`,
   {
     id: 'js-nullish-assign',
     track: 'javascript',
+    difficulty: 'mid',
     topics: ['nullish'],
     scenario:
       'You want to default `options.timeout` only when it is `null` or `undefined`, but keep `0` as a valid timeout. Which operator?',
@@ -986,6 +1041,7 @@ controller.abort();`,
   {
     id: 'js-intl-dates',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['intl', 'i18n'],
     scenario:
       'Users in different locales report dates showing in the wrong format. Manual string pads are brittle. What built-in helps?',
@@ -1002,6 +1058,7 @@ controller.abort();`,
   {
     id: 'js-worker-offload',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['workers', 'performance'],
     scenario:
       'A CPU-heavy client-side CSV parse freezes UI interactions. Where should that work move?',
@@ -1018,6 +1075,7 @@ controller.abort();`,
   {
     id: 'js-clipboard',
     track: 'javascript',
+    difficulty: 'senior',
     topics: ['web-apis', 'security'],
     scenario:
       'A “Copy invite link” button must work in modern browsers with a user gesture. Which API is appropriate?',
@@ -1034,6 +1092,7 @@ controller.abort();`,
   {
     id: 'ts-exhaustive-switch',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['never', 'unions', 'narrowing'],
     scenario:
       'You switch on a union of route kinds. When a new kind is added, you want compile errors in the `default` branch. What pattern uses `never`?',
@@ -1053,6 +1112,7 @@ controller.abort();`,
   {
     id: 'ts-conditional-types',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['conditional-types', 'generics'],
     scenario:
       'You need a type that unwraps `Promise<T>` to `T` but leaves non-promises alone. Which feature expresses that?',
@@ -1069,6 +1129,7 @@ controller.abort();`,
   {
     id: 'ts-infer-return',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['conditional-types', 'infer'],
     scenario:
       'A library exports many functions. You want the return type of `createStore` without importing a separate type. Best tool?',
@@ -1085,6 +1146,7 @@ controller.abort();`,
   {
     id: 'ts-mapped-readonly',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['mapped-types', 'immutability'],
     scenario:
       'You need a recursive readonly view of a nested state type for a selector API. What approach is common?',
@@ -1101,6 +1163,7 @@ controller.abort();`,
   {
     id: 'ts-template-literal',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['template-literal-types'],
     scenario:
       'Event names must look like `user:created` | `user:updated` | `order:created` | … from unions of entities and actions. How can TS express that?',
@@ -1117,6 +1180,7 @@ controller.abort();`,
   {
     id: 'ts-branded-ids',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['branded-types'],
     scenario:
       'Functions accidentally accept `OrderId` where `UserId` was required because both are aliases of `string`. How do you make them incompatible?',
@@ -1133,6 +1197,7 @@ controller.abort();`,
   {
     id: 'ts-assertion-fn',
     track: 'typescript',
+    difficulty: 'junior',
     topics: ['narrowing', 'assertions'],
     scenario:
       'A shared `assert(condition, msg)` helper should narrow types after the call like Node’s assert. What signature enables that?',
@@ -1149,6 +1214,7 @@ controller.abort();`,
   {
     id: 'ts-overloads-api',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['overloads', 'functions'],
     scenario:
       '`get(id: string)` returns `User`, but `get(id: string, opts: { raw: true })` should return `RawUser`. One implementation body exists. How do you type this?',
@@ -1165,6 +1231,7 @@ controller.abort();`,
   {
     id: 'ts-enum-vs-union',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['enums', 'unions'],
     scenario:
       'A public library ships a string `enum` for status codes and bundlers struggle with extra runtime objects / tree-shaking. What alternative do many TS style guides prefer?',
@@ -1181,6 +1248,7 @@ controller.abort();`,
   {
     id: 'ts-extract-exclude',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['utility-types'],
     scenario:
       'From `type Event = "click" | "scroll" | "mousemove"`, you need only pointerish events for a handler map. Which utilities help?',
@@ -1197,6 +1265,7 @@ controller.abort();`,
   {
     id: 'ts-params-utility',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['utility-types'],
     scenario:
       'You wrap `fetchUser` and want the wrapper’s args to stay in sync if the original signature changes. Which type?',
@@ -1213,6 +1282,7 @@ controller.abort();`,
   {
     id: 'ts-nonnullable',
     track: 'typescript',
+    difficulty: 'junior',
     topics: ['utility-types', 'nullish'],
     scenario:
       'After validation, an array is `(User | null)[]` but you want `User[]` for the next function. Idiomatic type-level helper?',
@@ -1229,6 +1299,7 @@ controller.abort();`,
   {
     id: 'ts-strict-null',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['strict', 'nullish'],
     scenario:
       'With `strictNullChecks`, `element` from `document.getElementById` cannot be used as `HTMLElement` directly. Why is that valuable?',
@@ -1245,6 +1316,7 @@ controller.abort();`,
   {
     id: 'ts-this-parameter',
     track: 'typescript',
+    difficulty: 'junior',
     topics: ['this', 'functions'],
     scenario:
       'You type a callback that must run as a method of `FormView`. How do you declare the expected `this`?',
@@ -1261,6 +1333,7 @@ controller.abort();`,
   {
     id: 'ts-declaration-merging',
     track: 'typescript',
+    difficulty: 'junior',
     topics: ['modules', 'declarations'],
     scenario:
       'You extend Express’s `Request` with `user?: AuthUser` via a `.d.ts` interface merge. What concept enables that?',
@@ -1277,6 +1350,7 @@ controller.abort();`,
   {
     id: 'ts-satisfies-config',
     track: 'typescript',
+    difficulty: 'junior',
     topics: ['satisfies', 'inference'],
     scenario:
       'A theme map must match `Record<string, Color>` but you still want literal key autocomplete from `theme.primary`. Which keyword helps?',
@@ -1293,6 +1367,7 @@ controller.abort();`,
   {
     id: 'ts-unknown-error',
     track: 'typescript',
+    difficulty: 'junior',
     topics: ['unknown', 'error-handling'],
     scenario:
       'In `catch (err)`, under `useUnknownInCatchVariables`, `err` is `unknown`. What should you do before using `.message`?',
@@ -1309,6 +1384,7 @@ controller.abort();`,
   {
     id: 'ts-const-type-params',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['generics', 'inference'],
     scenario:
       'A `tuple` helper should infer `["a","b"]` as that literal tuple, not `string[]`. What TS feature improves this?',
@@ -1325,6 +1401,7 @@ controller.abort();`,
   {
     id: 'ts-variance-readonly',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['variance', 'arrays'],
     scenario:
       'Why does TypeScript allow `string[]` where `readonly string[]` is expected, but not the reverse for mutable arrays with object types in some APIs?',
@@ -1341,6 +1418,7 @@ controller.abort();`,
   {
     id: 'ts-discriminated-forms',
     track: 'typescript',
+    difficulty: 'junior',
     topics: ['unions', 'narrowing'],
     scenario:
       'A form state is `{ status: "idle" } | { status: "error"; message: string } | { status: "ok"; data: Result }`. Reading `state.message` without a check fails. What should you do?',
@@ -1357,6 +1435,7 @@ controller.abort();`,
   {
     id: 'ts-module-resolution',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['modules', 'tooling'],
     scenario:
       'Path alias `@/utils` works in Vite but `tsc` fails to resolve it in CI. What is usually missing?',
@@ -1373,6 +1452,7 @@ controller.abort();`,
   {
     id: 'ts-exact-optional',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['object-types', 'optional'],
     scenario:
       'You want to distinguish “property missing” from “property present as undefined” for a precise API type. Which compiler option tightens optional properties?',
@@ -1389,6 +1469,7 @@ controller.abort();`,
   {
     id: 'ts-json-module',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['modules', 'json'],
     scenario:
       'You `import config from "./config.json"` and want typed keys. What enables JSON modules?',
@@ -1405,6 +1486,7 @@ controller.abort();`,
   {
     id: 'ts-omit-vs-exclude',
     track: 'typescript',
+    difficulty: 'junior',
     topics: ['utility-types'],
     scenario:
       'You need a `User` type without `passwordHash` for API responses. Correct utility?',

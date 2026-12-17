@@ -1,4 +1,5 @@
 import './styles.css';
+import { initPwa } from './pwa';
 import { render } from './ui/render';
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -8,3 +9,4 @@ if (!app) {
 }
 
 render(app);
+initPwa();

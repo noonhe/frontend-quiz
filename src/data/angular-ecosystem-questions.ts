@@ -5,6 +5,7 @@ export const angularEcosystemQuestions: Question[] = [
   {
     id: 'ng-inject-fn',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['dependency-injection', 'inject'],
     scenario:
       'A standalone component needs `HttpClient` and a custom `AuthService`. The team prefers less constructor boilerplate. What is the modern Angular approach?',
@@ -21,6 +22,7 @@ export const angularEcosystemQuestions: Question[] = [
   {
     id: 'ng-signals-state',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['signals', 'change-detection'],
     scenario:
       'A filter panel updates often. Using a mutable class field + `markForCheck` feels noisy. How do signals help the template stay in sync efficiently?',
@@ -39,6 +41,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-onchange-vs-signal',
     track: 'angular',
+    difficulty: 'junior',
     topics: ['inputs', 'lifecycle'],
     scenario:
       'A presentational component reacts to `@Input() userId` changes by refetching. `ngOnChanges` is verbose. What newer input style simplifies this?',
@@ -55,6 +58,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-onpush-mutation',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['change-detection', 'onpush'],
     scenario:
       'A list uses `ChangeDetectionStrategy.OnPush`. The parent does `this.items.push(newItem)` and the view does not update. Why?',
@@ -71,6 +75,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-async-pipe',
     track: 'angular',
+    difficulty: 'junior',
     topics: ['rxjs', 'templates', 'memory'],
     scenario:
       'A component subscribes to `user$` in `ngOnInit` and forgets to unsubscribe; navigating away leaks. What template approach manages the subscription for you?',
@@ -87,6 +92,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-trackby',
     track: 'angular',
+    difficulty: 'junior',
     topics: ['performance', 'lists'],
     scenario:
       'An `@for` / `*ngFor` list re-renders painfully when the array is replaced with equivalent items. What reduces DOM churn?',
@@ -103,6 +109,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-standalone-route',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['routing', 'standalone'],
     scenario:
       'You add a lazy route for a settings page in a standalone app. Which route config pattern loads the feature without an NgModule?',
@@ -119,6 +126,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-functional-interceptor',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['http', 'interceptors'],
     scenario:
       'Every API call must attach a Bearer token. In a modern standalone bootstrap, what is the preferred registration style?',
@@ -135,6 +143,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-reactive-forms',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['forms', 'validation'],
     scenario:
       'A multi-field checkout form needs cross-field validation (expiry vs today) and typed values. Which forms API fits better than a nest of template refs?',
@@ -151,6 +160,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-defer',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['defer', 'performance'],
     scenario:
       'Below-the-fold charts slow first contentful paint. Angular 17+ offers what template feature to delay that block?',
@@ -167,6 +177,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-optimized-image',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['images', 'performance'],
     scenario:
       'Marketing heroes cause layout shift and oversized downloads. Which Angular directive helps with sizing/priority/ngSrc?',
@@ -183,6 +194,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-providedin-vs-providers',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['dependency-injection', 'scope'],
     scenario:
       'A wizard should get a fresh `WizardStateService` per wizard instance, not a singleton for the whole app. Where do you provide it?',
@@ -199,6 +211,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-content-projection',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['components', 'content-projection'],
     scenario:
       'A card shell must render caller-provided header/body markup. What API projects that content?',
@@ -215,6 +228,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-host-binding',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['directives', 'host'],
     scenario:
       'A directive should toggle a class on the host when an input is true. Preferable modern approach?',
@@ -231,6 +245,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-resolver-guard',
     track: 'angular',
+    difficulty: 'mid',
     topics: ['routing', 'guards'],
     scenario:
       'Users open `/orders/:id` before data exists; the page flickers empty. Besides resolving in the component, what router feature can block activation until data is ready?',
@@ -247,6 +262,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-destroy-ref',
     track: 'angular',
+    difficulty: 'junior',
     topics: ['lifecycle', 'rxjs'],
     scenario:
       'You subscribe to a non-`async`-piped observable in a component. What Angular 16+ helper ties teardown to destroy without a `Subject` boilerplate?',
@@ -263,6 +279,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-zone-perf',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['zone', 'performance'],
     scenario:
       'A high-frequency mousemove listener runs inside Angular and causes constant change detection. How do you listen without triggering CD every event?',
@@ -279,6 +296,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ng-viewchild-signal',
     track: 'angular',
+    difficulty: 'senior',
     topics: ['queries', 'signals'],
     scenario:
       'You need a reference to a child canvas component after render. What is the newer query style alongside classic `@ViewChild`?',
@@ -297,6 +315,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-switchmap-search',
     track: 'rxjs',
+    difficulty: 'senior',
     topics: ['operators', 'switchMap', 'http'],
     scenario:
       'Typeahead search fires overlapping HTTP calls; slower old responses overwrite new UI state. Which flattening operator cancels the previous inner observable when a new term arrives?',
@@ -313,6 +332,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-exhaustmap-submit',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['operators', 'exhaustMap'],
     scenario:
       'A Pay button can be double-clicked, causing duplicate charges. Which operator ignores new clicks while a payment request is in flight?',
@@ -329,6 +349,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-concatmap-order',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['operators', 'concatMap'],
     scenario:
       'You must upload files one after another, preserving order, never parallel. Which operator?',
@@ -345,6 +366,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-mergemap-parallel',
     track: 'rxjs',
+    difficulty: 'senior',
     topics: ['operators', 'mergeMap'],
     scenario:
       'Hydrating 20 avatar URLs can run in parallel with a concurrency limit of 4. Which pattern fits?',
@@ -361,6 +383,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-sharereplay',
     track: 'rxjs',
+    difficulty: 'junior',
     topics: ['multicasting', 'shareReplay'],
     scenario:
       'Multiple components subscribe to `currentUser$` and each triggers a duplicate `/me` HTTP call. How do you multicast the cold HTTP observable?',
@@ -377,6 +400,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-behaviorsubject',
     track: 'rxjs',
+    difficulty: 'junior',
     topics: ['subjects', 'state'],
     scenario:
       'A service holds the latest sidebar open/closed flag; late subscribers must get the current value immediately. Which subject variant?',
@@ -393,6 +417,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-replaysubject',
     track: 'rxjs',
+    difficulty: 'senior',
     topics: ['subjects'],
     scenario:
       'A debug panel needs the last 50 WebSocket messages when it opens. Which subject?',
@@ -409,6 +434,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-combinelatest',
     track: 'rxjs',
+    difficulty: 'junior',
     topics: ['operators', 'combineLatest'],
     scenario:
       'A price label depends on both `selectedSku$` and `currency$`. Emit whenever either changes, using the latest of each. Operator?',
@@ -425,6 +451,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-withlatestfrom',
     track: 'rxjs',
+    difficulty: 'senior',
     topics: ['operators', 'withLatestFrom'],
     scenario:
       'On each “Save” click you need the latest form value, but you should not save when the form value stream emits. Pattern?',
@@ -441,6 +468,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-catcherror',
     track: 'rxjs',
+    difficulty: 'senior',
     topics: ['error-handling', 'operators'],
     scenario:
       'An HTTP stream errors once and kills a long-lived UI subscription. How do you recover and keep listening for future actions?',
@@ -462,6 +490,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-debounce-distinct',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['operators', 'debounceTime'],
     scenario:
       'Search input emits on every keypress. You want 300ms quiet time and skip duplicate terms. Pipeline?',
@@ -478,6 +507,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-cold-vs-hot',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['cold-hot', 'fundamentals'],
     scenario:
       'Two subscribers to `http.get` each cause a network call. Why?',
@@ -494,6 +524,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-forkjoin',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['operators', 'forkJoin'],
     scenario:
       'A page needs user, permissions, and feature flags; render once when all three HTTP calls complete. Operator?',
@@ -510,6 +541,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-startwith',
     track: 'rxjs',
+    difficulty: 'mid',
     topics: ['operators'],
     scenario:
       'A loading flag should be `true` immediately when a refresh starts, before the HTTP response. Handy operator?',
@@ -526,6 +558,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'rx-takeuntil-destroyed',
     track: 'rxjs',
+    difficulty: 'junior',
     topics: ['subscription', 'memory'],
     scenario:
       'In Angular, you must stop a WebSocket stream when the component is destroyed. Idiomatic RxJS+Angular approach?',
@@ -544,6 +577,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-action-reducer',
     track: 'ngrx',
+    difficulty: 'senior',
     topics: ['store', 'reducers'],
     scenario:
       'A “Add to cart” click must update cart state predictably for time-travel debugging. Where should the pure state transition live?',
@@ -560,6 +594,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-effects-http',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['effects', 'side-effects'],
     scenario:
       'After `ProductsPageOpened`, you need to call an API and then dispatch success/failure. Where do side effects belong in NgRx?',
@@ -576,6 +611,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-selectors',
     track: 'ngrx',
+    difficulty: 'senior',
     topics: ['selectors', 'performance'],
     scenario:
       'Many components need the filtered, sorted list derived from store entities + UI filter state. What avoids repeating that logic and recomputing carelessly?',
@@ -592,6 +628,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-entity-adapter',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['entity', 'collections'],
     scenario:
       'You store thousands of products keyed by id and need efficient upsert/remove. What NgRx helper models normalized collections?',
@@ -608,6 +645,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-facade',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['architecture', 'facade'],
     scenario:
       'Smart components are littered with `store.dispatch` and `store.select` details, hard to refactor. Common Angular pattern?',
@@ -624,6 +662,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-createaction',
     track: 'ngrx',
+    difficulty: 'senior',
     topics: ['actions'],
     scenario:
       'You want typed actions with a consistent `[Source] Event` style name. Modern NgRx creator?',
@@ -644,6 +683,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-effect-dispatch-false',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['effects'],
     scenario:
       'An effect should navigate via the Router after login success and should not dispatch another action. How?',
@@ -660,6 +700,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-signal-store',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['signal-store', 'state'],
     scenario:
       'A localized feature needs lighter state than a full global StoreModule setup, with signals-first APIs. Which NgRx direction fits?',
@@ -676,6 +717,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-when-not',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['architecture'],
     scenario:
       'A presentational toggle with purely local UI state is being forced through global NgRx, adding noise. What is the sensible guideline?',
@@ -692,6 +734,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-reducer-immutability',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['reducers', 'immutability'],
     scenario:
       'A reducer does `state.items.push(action.item); return state;` and the UI misses updates / DevTools break. What went wrong?',
@@ -708,6 +751,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-createfeature',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['store', 'features'],
     scenario:
       'You register a lazy products feature with reducers/selectors in one cohesive API. Modern helper?',
@@ -724,6 +768,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-effect-race',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['effects', 'rxjs'],
     scenario:
       'A search effect uses `mergeMap` to HTTP and shows stale results. Which RxJS fix inside the effect is typical?',
@@ -740,6 +785,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-meta-devtools',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['devtools', 'tooling'],
     scenario:
       'During debugging you want to inspect action order and state diffs. What do teams typically enable in non-prod?',
@@ -756,6 +802,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-selector-props',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['selectors'],
     scenario:
       'You need `selectProduct(id)` for many ids without creating infinite selector factories carelessly. Common approach?',
@@ -772,6 +819,7 @@ readonly results = computed(() => this.search(this.query()));`,
   {
     id: 'ngrx-action-hygiene',
     track: 'ngrx',
+    difficulty: 'senior',
     topics: ['actions', 'architecture'],
     scenario:
       'Components dispatch `setUser(user)` deep into unrelated features, making flows hard to follow. What action design is preferred?',

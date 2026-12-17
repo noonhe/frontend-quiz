@@ -5,6 +5,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-lcp',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['web-vitals', 'lcp'],
     scenario:
       'A landing page’s Largest Contentful Paint is a hero image that loads late. Which change most directly targets LCP?',
@@ -21,6 +22,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-cls',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['web-vitals', 'cls'],
     scenario:
       'Ads and late-loading webfonts shove content down after first paint. Which Core Web Vital is hurt?',
@@ -37,6 +39,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-inp',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['web-vitals', 'inp'],
     scenario:
       'Clicking “Add to cart” feels laggy because a long JS task blocks the main thread before paint. Which metric captures interaction delay?',
@@ -53,6 +56,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-ttfb',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['web-vitals', 'ttfb', 'network'],
     scenario:
       'HTML takes 1.5s to start arriving from the origin on a fast network. First place to investigate?',
@@ -69,6 +73,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-fcp',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['web-vitals', 'fcp'],
     scenario:
       'Users see a blank white screen for too long before any text appears. Which early paint metric is that?',
@@ -85,6 +90,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-code-split',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['javascript', 'bundling'],
     scenario:
       'The initial JS bundle includes admin charts never used on the home route. Best fix?',
@@ -101,6 +107,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-tree-shaking',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['bundling', 'javascript'],
     scenario:
       'Importing one icon from a barrel file pulls the entire icon set into the bundle. Likely cause?',
@@ -117,6 +124,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-defer-async',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['loading', 'javascript'],
     scenario:
       'A classic multi-page app loads analytics with a blocking `<script src>` in `<head>`. Safer default?',
@@ -133,6 +141,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-critical-css',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['css', 'loading'],
     scenario:
       'A huge CSS file blocks first paint though most rules are for rare pages. Strategy?',
@@ -149,6 +158,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-font-display',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['fonts', 'cls'],
     scenario:
       'Custom fonts swap late and cause text to jump. Which CSS helps control FOIT/FOUT tradeoffs?',
@@ -165,6 +175,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-preconnect',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['resource-hints', 'network'],
     scenario:
       'Hero images and APIs come from `cdn.example.com`. You want to warm connections early. Hint?',
@@ -181,6 +192,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-preload-vs-prefetch',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['resource-hints'],
     scenario:
       'You know the LCP image URL at HTML time. Which hint has higher priority for the current navigation?',
@@ -197,6 +209,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-images-responsive',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['images'],
     scenario:
       'Mobile users download a 4000px desktop hero. Fix?',
@@ -213,6 +226,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-modern-formats',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['images'],
     scenario:
       'Photographic heroes are heavy as JPEG. What usually shrinks bytes with quality parity?',
@@ -229,6 +243,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-lazy-images',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['images', 'loading'],
     scenario:
       'Below-the-fold product thumbnails compete with the LCP image. Approach?',
@@ -245,6 +260,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-layout-thrash',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['rendering', 'javascript'],
     scenario:
       'A loop reads `offsetHeight` then writes `style.height` repeatedly, causing jank. What’s wrong?',
@@ -261,6 +277,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-composite',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['rendering', 'css'],
     scenario:
       'Animating `left`/`top`/`width` causes sticky jank vs transforming. Why prefer `transform`/`opacity`?',
@@ -277,6 +294,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-will-change',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['rendering', 'css'],
     scenario:
       'A teammate sets `will-change: transform` on hundreds of static cards “for speed.” Risk?',
@@ -293,6 +311,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-long-tasks',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['javascript', 'main-thread'],
     scenario:
       'A 400ms synchronous JSON parse blocks clicks. Techniques?',
@@ -309,6 +328,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-web-worker',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['javascript', 'workers'],
     scenario:
       'Client-side CSV parsing freezes scrolling. Where should CPU-heavy pure work go?',
@@ -325,6 +345,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-virtualize',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['rendering', 'lists'],
     scenario:
       'Rendering 10,000 DOM rows at once makes scroll unusable. Common UI strategy?',
@@ -341,6 +362,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-debounce-input',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['javascript', 'events'],
     scenario:
       'Each keypress triggers a heavy filter over a large in-memory list. UX-friendly optimization?',
@@ -357,6 +379,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-http-cache',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['caching', 'network'],
     scenario:
       'Hashed static assets still revalidate every navigation with 200s. What headers help long-lived caching?',
@@ -373,6 +396,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-cdn',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['network', 'cdn'],
     scenario:
       'Global users wait on a single-region origin for static JS/CSS. Improvement?',
@@ -389,6 +413,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-compression',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['network'],
     scenario:
       'Text assets (HTML/CSS/JS/JSON/SVG) are large on the wire. Server-side win?',
@@ -405,6 +430,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-http2',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['network'],
     scenario:
       'HTTP/1.1 forced domain sharding and sprite sheets. Why is that less necessary on HTTP/2/3?',
@@ -421,6 +447,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-third-party',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['third-party', 'main-thread'],
     scenario:
       'Tag managers and widgets regress INP/LCP in field data. Mitigation?',
@@ -437,6 +464,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-service-worker-cache',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['caching', 'pwa'],
     scenario:
       'Repeat visits should show shell UI instantly offline-capable. Technology?',
@@ -453,6 +481,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-critical-request-chain',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['loading', 'network'],
     scenario:
       'HTML discovers CSS, which `@import`s more CSS, which references a font — deep chain. Problem?',
@@ -469,6 +498,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-preload-font',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['fonts', 'resource-hints'],
     scenario:
       'LCP text uses a webfont discovered late from CSS. Helpful hint?',
@@ -485,6 +515,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-measure-api',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['measurement'],
     scenario:
       'You want custom marks around cart checkout in production RUM. Browser API?',
@@ -501,6 +532,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-lighthouse-lab',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['measurement'],
     scenario:
       'Lighthouse looks great but field CrUX INP is poor. Lesson?',
@@ -517,6 +549,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-bundle-budget',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['bundling', 'process'],
     scenario:
       'Perf keeps regressing each sprint. Process control?',
@@ -533,6 +566,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-hydration',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['javascript', 'ssr'],
     scenario:
       'SSR HTML appears quickly then the page janks during client hydration of a huge tree. Directions?',
@@ -549,6 +583,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-css-contain',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['css', 'rendering'],
     scenario:
       'Independent widgets invalidate layout of the whole document. CSS feature to isolate?',
@@ -565,6 +600,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-content-visibility',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['css', 'rendering'],
     scenario:
       'A long article has many offscreen sections. Modern CSS skip-rendering hint?',
@@ -581,6 +617,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-memory-leaks',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['memory', 'javascript'],
     scenario:
       'SPA navigations grow memory until tabs crash; detached nodes remain. Debugging approach?',
@@ -597,6 +634,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-event-delegation',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['javascript', 'dom'],
     scenario:
       'Thousands of rows each have their own click listener. Lighter pattern?',
@@ -613,6 +651,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-passive-listeners',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['javascript', 'scrolling'],
     scenario:
       'Touch/wheel handlers call `preventDefault` optionally and delay scrolling. Improvement when you won’t cancel?',
@@ -629,6 +668,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-request-idle',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['scheduling', 'javascript'],
     scenario:
       'Non-critical analytics beacons should wait until the browser is idle. API?',
@@ -645,6 +685,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-priority-hints',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['loading', 'images'],
     scenario:
       'The LCP image competes with below-fold images. HTML priority hint?',
@@ -661,6 +702,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-early-hints',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['network', 'loading'],
     scenario:
       'Servers can suggest critical CSS/font fetches before HTML finishes. HTTP feature?',
@@ -677,6 +719,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-minify',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['bundling'],
     scenario:
       'Production still ships pretty-printed JS with comments. Must-have build step?',
@@ -693,6 +736,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-module-preload',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['javascript', 'resource-hints'],
     scenario:
       'An ES module graph critical to startup should download parallel sooner. Hint?',
@@ -709,6 +753,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-cache-partition',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['caching', 'privacy'],
     scenario:
       'Shared CDN URLs for libraries no longer guarantee cross-site cache hits like the old days. Why design assuming less sharing?',
@@ -725,6 +770,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-img-dimensions',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['images', 'cls'],
     scenario:
       'Images without width/height attributes cause layout jumps when they load. Fix?',
@@ -741,6 +787,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-connection-aware',
     track: 'performance',
+    difficulty: 'junior',
     topics: ['network', 'adaptive'],
     scenario:
       'On slow networks you want fewer autoplaying videos. Browser signal?',
@@ -757,6 +804,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-bfcache',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['navigation', 'caching'],
     scenario:
       'Back/forward navigations are slow because the page is ineligible for back-forward cache. Common disqualifiers?',
@@ -773,6 +821,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-preload-response',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['loading'],
     scenario:
       'You preload a resource with wrong `as` type. Risk?',
@@ -789,6 +838,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-main-thread-css',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['css', 'javascript'],
     scenario:
       'Complex selectors + large DOM make style recalculation show up in profiles after JS toggles one class. Direction?',
@@ -805,6 +855,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-split-heavy-route',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['bundling', 'loading'],
     scenario:
       'A WYSIWYG editor is needed on one settings route but shipped to every visitor. Fix?',
@@ -821,6 +872,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-compression-brotli',
     track: 'performance',
+    difficulty: 'mid',
     topics: ['network'],
     scenario:
       'Your CDN offers gzip and Brotli for static assets. Typical choice for modern browsers?',
@@ -837,6 +889,7 @@ export const performanceQuestions: Question[] = [
   {
     id: 'perf-accessibility-perf',
     track: 'performance',
+    difficulty: 'senior',
     topics: ['main-thread', 'a11y'],
     scenario:
       'A page with poor INP also frustrates keyboard/screen-reader users waiting on focus changes. Relationship?',

@@ -5,6 +5,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-get-safe',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['http-methods', 'semantics'],
     scenario:
       'Which statement about HTTP GET is most accurate for API design interviews?',
@@ -21,6 +22,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-post-vs-put',
     track: 'networking',
+    difficulty: 'senior',
     topics: ['http-methods'],
     scenario:
       'You need to create a resource when the client does not know the final URL/id. Usual method?',
@@ -37,6 +39,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-put-idempotent',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['idempotency', 'http-methods'],
     scenario:
       'Why do interviewers care that PUT/DELETE are idempotent?',
@@ -53,6 +56,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-patch',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['http-methods'],
     scenario:
       'When is PATCH preferred over PUT?',
@@ -69,6 +73,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-status-2xx',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['status-codes'],
     scenario:
       'A create succeeded and a new resource URI exists. Best status?',
@@ -85,6 +90,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-204',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['status-codes'],
     scenario:
       'Successful DELETE with nothing useful to return. Common status?',
@@ -101,6 +107,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-401-vs-403',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['status-codes', 'auth'],
     scenario:
       '401 Unauthorized vs 403 Forbidden — practical distinction?',
@@ -117,6 +124,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-404-vs-410',
     track: 'networking',
+    difficulty: 'senior',
     topics: ['status-codes'],
     scenario:
       'A resource is gone and will not return. More precise than 404?',
@@ -133,6 +141,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-429',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['rate-limiting', 'status-codes'],
     scenario:
       'API returns 429 Too Many Requests. Sensible client behavior?',
@@ -149,6 +158,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-304',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['caching', 'status-codes'],
     scenario:
       'What does 304 Not Modified mean?',
@@ -165,6 +175,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-cache-control',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['caching'],
     scenario:
       '`Cache-Control: no-store` on an API response primarily tells caches to…',
@@ -181,6 +192,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-etag',
     track: 'networking',
+    difficulty: 'senior',
     topics: ['caching', 'concurrency'],
     scenario:
       'How do ETags help frontend ↔ API flows?',
@@ -197,6 +209,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-cors-simple',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['cors'],
     scenario:
       'A browser SPA on `app.example` calls `api.example`. Why might the browser block the response?',
@@ -213,6 +226,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-cors-preflight',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['cors'],
     scenario:
       'When does the browser send an OPTIONS preflight?',
@@ -229,6 +243,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-credentials-cors',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['cors', 'cookies'],
     scenario:
       'Cookie-authenticated cross-origin XHR/fetch needs what?',
@@ -245,6 +260,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-bearer-token',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['auth', 'headers'],
     scenario:
       'Common way to send an access token on API calls from an SPA?',
@@ -261,6 +277,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-token-storage',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['auth', 'security'],
     scenario:
       'Interview trade-off: localStorage access tokens vs httpOnly cookies?',
@@ -277,6 +294,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-csrf',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['csrf', 'security'],
     scenario:
       'Cookie-based session APIs are vulnerable to CSRF when…',
@@ -293,6 +311,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-idempotency-key',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['idempotency', 'payments'],
     scenario:
       'Payment POST may be retried after a timeout. Robust API pattern?',
@@ -309,6 +328,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-retry-policy',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['retries', 'reliability'],
     scenario:
       'Which failures are generally safer to retry automatically?',
@@ -325,6 +345,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-timeout-abort',
     track: 'networking',
+    difficulty: 'senior',
     topics: ['fetch', 'cancellation'],
     scenario:
       'How do you cancel an in-flight `fetch` when the user navigates away?',
@@ -341,6 +362,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-race-stale',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['concurrency', 'fetch'],
     scenario:
       'Search fires many requests; a slow older response overwrites newer UI. Fix?',
@@ -357,6 +379,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-rest-constraints',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['rest'],
     scenario:
       'A “REST API” that uses verbs in paths like `/getUser` and sessions in URLs is often criticized because…',
@@ -373,6 +396,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-graphql-vs-rest',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['graphql', 'rest'],
     scenario:
       'When is GraphQL often attractive for frontend teams?',
@@ -389,6 +413,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-overfetch',
     track: 'networking',
+    difficulty: 'senior',
     topics: ['api-design', 'performance'],
     scenario:
       'Mobile SPA downloads huge user objects for a name avatar. Problem name?',
@@ -405,6 +430,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-underfetch-waterfall',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['waterfalls', 'api-design'],
     scenario:
       'UI needs user → then orders → then items, each waiting on the previous. Issue?',
@@ -421,6 +447,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-bff',
     track: 'networking',
+    difficulty: 'senior',
     topics: ['bff'],
     scenario:
       'SPA talks to 12 microservices for one screen. Frontend-aligned pattern?',
@@ -437,6 +464,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-pagination-offset',
     track: 'networking',
+    difficulty: 'senior',
     topics: ['pagination'],
     scenario:
       'Offset/limit pagination weakness under heavy writes?',
@@ -453,6 +481,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-pagination-cursor',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['pagination'],
     scenario:
       'Cursor-based pagination typically returns…',
@@ -469,6 +498,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-content-type',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['headers', 'content-negotiation'],
     scenario:
       'Sending JSON with fetch — what should you set?',
@@ -485,6 +515,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-accept',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['content-negotiation'],
     scenario:
       'Role of the `Accept` header?',
@@ -501,6 +532,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-gzip',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['compression', 'headers'],
     scenario:
       'How does a client typically request compressed responses?',
@@ -517,6 +549,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-http2-multiplex',
     track: 'networking',
+    difficulty: 'senior',
     topics: ['http2', 'performance'],
     scenario:
       'HTTP/2 multiplexing helps SPAs because…',
@@ -533,6 +566,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-https-mixed',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['https', 'security'],
     scenario:
       'HTTPS page calling `http://api` XHR/fetch is typically…',
@@ -549,6 +583,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-websocket-vs-http',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['websockets'],
     scenario:
       'When prefer WebSockets over request/response HTTP?',
@@ -565,6 +600,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-sse',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['sse', 'streaming'],
     scenario:
       'Server-Sent Events (SSE) are a good fit when…',
@@ -581,6 +617,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-rest-hateoas',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['rest', 'hypermedia'],
     scenario:
       'HATEOAS / hypermedia APIs emphasize…',
@@ -597,6 +634,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-versioning',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['versioning'],
     scenario:
       'Common API versioning approaches?',
@@ -613,6 +651,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-backward-compat',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['versioning', 'compatibility'],
     scenario:
       'Safest additive change for a JSON REST API used by old apps?',
@@ -629,6 +668,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-error-body',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['errors', 'api-design'],
     scenario:
       'Good practice for API error responses consumed by SPAs?',
@@ -645,6 +685,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-optimistic-ui',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['ux', 'consistency'],
     scenario:
       'Optimistic UI update then API fails. Networking-aware UX?',
@@ -661,6 +702,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-409-conflict',
     track: 'networking',
+    difficulty: 'senior',
     topics: ['status-codes', 'concurrency'],
     scenario:
       'Two editors save the same record; server rejects stale write. Typical status?',
@@ -677,6 +719,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-upload-multipart',
     track: 'networking',
+    difficulty: 'senior',
     topics: ['uploads'],
     scenario:
       'Uploading a file + fields from the browser commonly uses…',
@@ -693,6 +736,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-download-disposition',
     track: 'networking',
+    difficulty: 'senior',
     topics: ['headers', 'downloads'],
     scenario:
       '`Content-Disposition: attachment; filename="report.pdf"` tells the browser to…',
@@ -709,6 +753,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-same-origin',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['same-origin', 'security'],
     scenario:
       'Same-origin policy compares which parts of a URL?',
@@ -725,6 +770,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-cookies-attrs',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['cookies', 'security'],
     scenario:
       'Which cookie attributes matter for SPA security discussions?',
@@ -741,6 +787,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-keepalive',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['fetch', 'unload'],
     scenario:
       '`fetch(url, { keepalive: true })` is useful for…',
@@ -757,6 +804,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-http-cache-private',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['caching'],
     scenario:
       '`Cache-Control: private` means…',
@@ -773,6 +821,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-authorization-cache',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['caching', 'auth'],
     scenario:
       'Why are authenticated API responses often `private` / carefully varied?',
@@ -789,6 +838,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-grpc-web',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['grpc', 'apis'],
     scenario:
       'Browser clients talking to gRPC backends typically need…',
@@ -805,6 +855,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-health-ready',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['ops', 'status-codes'],
     scenario:
       'Frontend calls a gateway that returns 503 during deploy. Sensible UX?',
@@ -821,6 +872,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-redirect-opaqueredirect',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['fetch', 'redirects'],
     scenario:
       '`fetch` with `redirect: "manual"` can yield an opaque redirect response. Implication?',
@@ -837,6 +889,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-range-requests',
     track: 'networking',
+    difficulty: 'senior',
     topics: ['headers', 'media'],
     scenario:
       'Video players often send `Range` headers to…',
@@ -853,6 +906,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-connection-coalesce',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['performance', 'http2'],
     scenario:
       'Why did HTTP/1.1 encourage domain sharding, and why is it less helpful on HTTP/2/3?',
@@ -869,6 +923,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-api-gateway',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['gateway', 'security'],
     scenario:
       'API gateways in front of SPAs commonly provide…',
@@ -885,6 +940,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-contract-testing',
     track: 'networking',
+    difficulty: 'senior',
     topics: ['contracts', 'testing'],
     scenario:
       'Frontend and backend evolve separately. Practice that catches breaking API changes early?',
@@ -901,6 +957,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-debounce-throttle',
     track: 'networking',
+    difficulty: 'junior',
     topics: ['client-patterns'],
     scenario:
       'Typeahead search hammering the API on every keypress. Client-side mitigation?',
@@ -917,6 +974,7 @@ export const networkingQuestions: Question[] = [
   {
     id: 'net-offline-queue',
     track: 'networking',
+    difficulty: 'mid',
     topics: ['offline', 'reliability'],
     scenario:
       'PWA must record “like” actions offline then sync. Pattern?',

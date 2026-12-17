@@ -5,6 +5,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-csr-def',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['csr'],
     scenario:
       'What is Client-Side Rendering (CSR) in a typical SPA?',
@@ -21,6 +22,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-ssr-def',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['ssr'],
     scenario:
       'What is Server-Side Rendering (SSR) for a web app?',
@@ -37,6 +39,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-ssg-def',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['ssg'],
     scenario:
       'Static Site Generation (SSG) means…',
@@ -53,6 +56,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-csr-pros',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['csr', 'tradeoffs'],
     scenario:
       'When is CSR often a good fit?',
@@ -69,6 +73,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-ssr-seo',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['ssr', 'seo'],
     scenario:
       'Why do content sites often choose SSR or SSG over pure CSR?',
@@ -85,6 +90,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-ttfb-ssr',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['ssr', 'performance'],
     scenario:
       'A downside risk of naive SSR?',
@@ -101,6 +107,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-hydration',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['hydration'],
     scenario:
       'What is hydration?',
@@ -117,6 +124,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-hydration-mismatch',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['hydration', 'bugs'],
     scenario:
       'Server HTML says “Good morning” but the client first render says “Good evening” (timezone). Risk?',
@@ -133,6 +141,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-ssg-vs-ssr',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['ssg', 'ssr'],
     scenario:
       'Product pages change rarely; blog posts are editorial. Prefer SSG when…',
@@ -149,6 +158,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-isr',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['isr', 'ssg'],
     scenario:
       'Incremental Static Regeneration / on-demand revalidation is about…',
@@ -165,6 +175,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-streaming-ssr',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['streaming', 'ssr'],
     scenario:
       'Streaming SSR helps by…',
@@ -181,6 +192,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-islands',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['islands', 'partial-hydration'],
     scenario:
       'Islands architecture / partial hydration means…',
@@ -197,6 +209,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-resumability',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['resumability'],
     scenario:
       'Resumability (e.g. Qwik-style) aims to…',
@@ -213,6 +226,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-prerender',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['prerender', 'ssg'],
     scenario:
       'Prerendering a SPA route at build time is closest to…',
@@ -229,6 +243,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-angular-universal',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['angular', 'ssr'],
     scenario:
       'Angular Universal / Angular SSR primarily provides…',
@@ -245,6 +260,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-transfer-state',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['ssr', 'data'],
     scenario:
       'Why do SSR apps use transfer state / dehydrated data?',
@@ -261,6 +277,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-personalization',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['ssr', 'caching'],
     scenario:
       'Highly personalized homepage per user — caching static HTML at the CDN is hard because…',
@@ -277,6 +294,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-edge-render',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['edge', 'ssr'],
     scenario:
       'Edge rendering means…',
@@ -293,6 +311,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-mixed-strategy',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['strategy'],
     scenario:
       'Marketing site + authenticated app in one product. Sensible split?',
@@ -309,6 +328,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-lcp-js',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['performance', 'csr'],
     scenario:
       'Pure CSR often hurts LCP when…',
@@ -325,6 +345,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-progressive-enhancement',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['progressive-enhancement'],
     scenario:
       'Progressive enhancement mindset for rendering?',
@@ -341,6 +362,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-spa-seo-workarounds',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['csr', 'seo'],
     scenario:
       'CSR-only SPAs historically struggled with SEO because…',
@@ -357,6 +379,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-on-demand-isr',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['isr'],
     scenario:
       'Editor publishes a CMS update. On-demand revalidation should…',
@@ -373,6 +396,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-partial-prerender',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['ppr', 'streaming'],
     scenario:
       'Partial Prerendering / static shell + dynamic holes aims to…',
@@ -389,6 +413,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-rsc-high-level',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['rsc', 'react'],
     scenario:
       'At a high level, React Server Components emphasize…',
@@ -405,6 +430,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-client-bundle',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['performance', 'hydration'],
     scenario:
       'Why can SSR still feel slow after first paint?',
@@ -421,6 +447,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-selectives-hydration',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['hydration', 'priority'],
     scenario:
       'Selective / prioritized hydration helps by…',
@@ -437,6 +464,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-ssr-caching',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['ssr', 'caching'],
     scenario:
       'Full SSR HTML for a mostly public product page can still be cached if…',
@@ -453,6 +481,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-bot-vs-user',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['ssr', 'seo'],
     scenario:
       'Dynamic rendering (bot-only SSR) is controversial because…',
@@ -469,6 +498,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-meta-tags',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['seo', 'ssr'],
     scenario:
       'Open Graph / Twitter cards for link previews work best when…',
@@ -485,6 +515,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-auth-ssr',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['ssr', 'auth'],
     scenario:
       'SSR of private dashboards requires care because…',
@@ -501,6 +532,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-cdn-ssg',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['ssg', 'cdn'],
     scenario:
       'SSG + CDN is powerful because…',
@@ -517,6 +549,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-build-time-data',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['ssg'],
     scenario:
       'SSG that fetches CMS data at build time goes stale when…',
@@ -533,6 +566,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-client-only',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['csr', 'ssr'],
     scenario:
       'A chart library crashes under SSR (no `window`). Practical approach?',
@@ -549,6 +583,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-mpa-vs-spa',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['mpa', 'spa'],
     scenario:
       'Traditional MPA multi-page apps vs SPA rendering?',
@@ -565,6 +600,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-soft-nav',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['spa', 'ssr'],
     scenario:
       'After SSR first load, client-side routers often…',
@@ -581,6 +617,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-critical-css',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['ssr', 'css'],
     scenario:
       'SSR/SSG pages still care about critical CSS because…',
@@ -597,6 +634,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-streaming-suspense',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['streaming', 'suspense'],
     scenario:
       'Suspense boundaries with streaming SSR let you…',
@@ -613,6 +651,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-workers-ssr',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['ssr', 'runtime'],
     scenario:
       'SSR in serverless/edge runtimes often constrains you to…',
@@ -629,6 +668,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-i18n-ssg',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['ssg', 'i18n'],
     scenario:
       'SSG for many locales typically…',
@@ -645,6 +685,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-a11y-first-html',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['a11y', 'ssr'],
     scenario:
       'SSR/SSG help accessibility when…',
@@ -661,6 +702,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-cost-model',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['tradeoffs'],
     scenario:
       'Choosing SSR vs SSG vs CSR should weigh…',
@@ -677,6 +719,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-double-data',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['ssr', 'data'],
     scenario:
       'SSR fetches products; client fetches them again on mount. Smell?',
@@ -693,6 +736,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-static-export',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['ssg'],
     scenario:
       '`output: export` / static export modes usually imply…',
@@ -709,6 +753,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-amp-contrast',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['strategy'],
     scenario:
       'Compared to AMP-era “special HTML,” modern SSR/SSG strategies usually…',
@@ -725,6 +770,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-bfcache',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['performance', 'spa'],
     scenario:
       'Heavy SPAs can break bfcache restoration when…',
@@ -741,6 +787,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-og-ssg',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['ssg', 'seo'],
     scenario:
       'Thousands of product URLs for SSG — concern?',
@@ -757,6 +804,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-hydrate-root',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['hydration'],
     scenario:
       'Hydrating the full document vs hydrating a subtree…',
@@ -773,6 +821,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-server-actions-concept',
     track: 'rendering',
+    difficulty: 'senior',
     topics: ['mutations', 'ssr'],
     scenario:
       'Server Actions / RPC-from-component patterns exist to…',
@@ -789,6 +838,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-csr-deep-link',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['csr'],
     scenario:
       'CSR deep links must ensure…',
@@ -805,6 +855,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-ttfb-vs-lcp',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['metrics'],
     scenario:
       'SSR can improve LCP yet still show poor TTFB when…',
@@ -821,6 +872,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-framework-agnostic',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['strategy'],
     scenario:
       'CSR/SSR/SSG are…',
@@ -837,6 +889,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-when-csr-enough',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['csr', 'strategy'],
     scenario:
       'Internal admin tool behind login, no SEO — simplest justified choice often?',
@@ -853,6 +906,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-html-first-ads',
     track: 'rendering',
+    difficulty: 'junior',
     topics: ['tradeoffs'],
     scenario:
       'Heavy third-party scripts on an SSR page can still…',
@@ -869,6 +923,7 @@ export const renderingQuestions: Question[] = [
   {
     id: 'rend-summary-matrix',
     track: 'rendering',
+    difficulty: 'mid',
     topics: ['strategy'],
     scenario:
       'Quick match: build-time HTML, request-time HTML, browser-built UI?',

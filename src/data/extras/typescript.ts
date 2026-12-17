@@ -5,6 +5,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-keyof-typeof',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['keyof', 'typeof'],
     scenario:
       'You have `const roles = { admin: 1, user: 2 } as const` and need a type of the keys `"admin" | "user"`. Idiomatic form?',
@@ -21,6 +22,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-as-const-tuple',
     track: 'typescript',
+    difficulty: 'junior',
     topics: ['const-assertions', 'tuples'],
     scenario:
       '`const point = [10, 20]` infers `number[]`, but you need the tuple `[number, number]` or literals. Fix?',
@@ -37,6 +39,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-discriminated-optional',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['unions', 'narrowing'],
     scenario:
       'State is `{mode:"view"} | {mode:"edit"; draft: string}`. Accessing `state.draft` without a check errors. Correct approach?',
@@ -53,6 +56,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-record-dict',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['utility-types', 'index-signatures'],
     scenario:
       'You need a dictionary from locale codes to messages with known string values. Concise type?',
@@ -69,6 +73,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-partial-deep-pitfall',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['utility-types'],
     scenario:
       '`Partial<Settings>` makes top-level keys optional, but nested `Settings.theme.colors` stays required. What does that imply?',
@@ -85,6 +90,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-function-overload-impl',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['overloads'],
     scenario:
       'You declared two overload signatures but the implementation args are too narrow and fail to compile. Rule of thumb?',
@@ -101,6 +107,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-noimplicitany',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['strict', 'tooling'],
     scenario:
       'CI enables `noImplicitAny` and a callback parameter without a type breaks the build. Why is that useful?',
@@ -117,6 +124,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-strict-function-types',
     track: 'typescript',
+    difficulty: 'junior',
     topics: ['variance', 'functions'],
     scenario:
       'Under `strictFunctionTypes`, a function accepting `Animal` is not assignable where `Dog => void` is required for callbacks in many positions. Why?',
@@ -133,6 +141,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-interface-vs-type',
     track: 'typescript',
+    difficulty: 'junior',
     topics: ['interfaces', 'types'],
     scenario:
       'You need declaration merging for a library’s extensible options object. Prefer?',
@@ -149,6 +158,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-index-access',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['indexed-access'],
     scenario:
       '`type User = { id: string; profile: { email: string } }` — type of email alone?',
@@ -165,6 +175,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-awaited-helper',
     track: 'typescript',
+    difficulty: 'junior',
     topics: ['utility-types', 'async'],
     scenario:
       '`fetchUser` returns `Promise<User>`. You need the `User` type for a variable after await. Helper?',
@@ -181,6 +192,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-satisfies-vs-annotation',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['satisfies', 'inference'],
     scenario:
       'Annotating `const routes: Record<string, string> = { home: "/" }` widens keys. You want checking + literal keys. Better?',
@@ -197,6 +209,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-never-empty',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['never', 'unions'],
     scenario:
       'Intersecting `"a" | "b"` with `"c"` yields `never` for a variable. What does `never` mean here?',
@@ -213,6 +226,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-unknown-json-parse',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['unknown', 'narrowing'],
     scenario:
       '`JSON.parse` returns `any` historically; you want safer handling in new code. Pattern?',
@@ -229,6 +243,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-this-type-fluent',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['polymorphic-this', 'classes'],
     scenario:
       'A base builder’s methods should return the subclass type for fluent chaining. Feature?',
@@ -245,6 +260,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-template-exclude',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['template-literal-types', 'utility-types'],
     scenario:
       'From event names `` `on${string}` `` you want to remove `onClick` specifically from a union of handlers. Approach?',
@@ -261,6 +277,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-assert-predicate',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['type-predicates', 'narrowing'],
     scenario:
       '`arr.filter(x => x != null)` still types as `(T | null)[]`. How do you get `T[]`?',
@@ -277,6 +294,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-module-augmentation-jquery',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['modules', 'augmentation'],
     scenario:
       'You add a plugin method on a third-party type (e.g. Express Request). Mechanism?',
@@ -293,6 +311,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-import-type-elision',
     track: 'typescript',
+    difficulty: 'senior',
     topics: ['modules', 'imports'],
     scenario:
       'A value import of a class used only as a type still remains in emit and breaks a type-only package boundary. Fix?',
@@ -309,6 +328,7 @@ export const typescriptExtra: Question[] = [
   {
     id: 'ts-const-enum-pitfall',
     track: 'typescript',
+    difficulty: 'mid',
     topics: ['enums', 'tooling'],
     scenario:
       '`const enum` values inlined across packages sometimes break with isolated modules / bundlers. Safer default for libraries?',

@@ -5,6 +5,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-semantic-button',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['semantics', 'keyboard'],
     scenario:
       'A clickable `<div>` opens a dialog. Keyboard users cannot focus or activate it. What’s the best first fix?',
@@ -21,6 +22,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-alt-text',
     track: 'accessibility',
+    difficulty: 'senior',
     topics: ['images', 'wcag'],
     scenario:
       'A product photo conveys info; a decorative divider SVG does not. Correct `alt` approach?',
@@ -37,6 +39,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-contrast',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['color', 'wcag'],
     scenario:
       'Light gray body text on white fails reviews. Which WCAG idea is at stake?',
@@ -53,6 +56,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-color-only',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['color', 'forms'],
     scenario:
       'Errors are shown only by turning the input border red. Problem?',
@@ -69,6 +73,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-label-input',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['forms', 'labels'],
     scenario:
       'A text field has placeholder “Email” but no `<label>`. Why is that insufficient?',
@@ -85,6 +90,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-aria-labelledby',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['aria', 'names'],
     scenario:
       'A dialog title is visible in an `<h2 id="dlg-title">`. How should the dialog expose its name?',
@@ -101,6 +107,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-aria-describedby',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['aria', 'forms'],
     scenario:
       'Help text and an error sit under a field. How do you associate both with the input?',
@@ -117,6 +124,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-focus-visible',
     track: 'accessibility',
+    difficulty: 'senior',
     topics: ['keyboard', 'focus'],
     scenario:
       'Designers remove `outline: none` on buttons with no replacement. Risk?',
@@ -133,6 +141,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-focus-trap',
     track: 'accessibility',
+    difficulty: 'senior',
     topics: ['dialogs', 'keyboard'],
     scenario:
       'A modal is open but Tab moves into the grayed-out page behind it. What’s missing?',
@@ -149,6 +158,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-escape-dialog',
     track: 'accessibility',
+    difficulty: 'senior',
     topics: ['dialogs', 'keyboard'],
     scenario:
       'Expected keyboard affordance to dismiss a typical modal?',
@@ -165,6 +175,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-skip-link',
     track: 'accessibility',
+    difficulty: 'senior',
     topics: ['navigation', 'keyboard'],
     scenario:
       'Every page has a huge nav; keyboard users Tab 40 times to reach content. Common remedy?',
@@ -181,6 +192,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-landmark',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['semantics', 'navigation'],
     scenario:
       'Screen reader users jump by regions. What HTML helps most for page structure?',
@@ -197,6 +209,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-heading-order',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['semantics', 'headings'],
     scenario:
       'A page jumps from `<h1>` to `<h4>` for visual size. Accessibility concern?',
@@ -213,6 +226,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-live-region',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['aria', 'live-regions'],
     scenario:
       'A toast announces “Saved” visually but SR users hear nothing. Approach?',
@@ -229,6 +243,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-assertive-live',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['aria', 'live-regions'],
     scenario:
       'When is `aria-live="assertive"` (or `role="alert"`) more appropriate than polite?',
@@ -245,6 +260,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-tabindex',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['keyboard', 'focus'],
     scenario:
       'A teammate sprinkles `tabindex="1"`, `2`, `3` across the page to “fix order”. Why is that discouraged?',
@@ -261,6 +277,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-icon-button',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['names', 'buttons'],
     scenario:
       'An icon-only button shows a trash can with no text. What’s required?',
@@ -277,6 +294,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-svg-icon',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['images', 'svg'],
     scenario:
       'Decorative SVG inside a labeled button is announced oddly. Fix?',
@@ -293,6 +311,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-form-error-focus',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['forms', 'focus'],
     scenario:
       'Submit fails validation on several fields. Good focus management?',
@@ -309,6 +328,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-fieldset-legend',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['forms', 'semantics'],
     scenario:
       'A group of related radio buttons needs a group name announced with each option.',
@@ -325,6 +345,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-autocomplete',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['forms', 'autocomplete'],
     scenario:
       'A combobox claims to be accessible but only works with a mouse hover list. Missing pieces typically include?',
@@ -341,6 +362,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-menu-escape',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['keyboard', 'menus'],
     scenario:
       'A dropdown menu opens on click; Arrow keys and Escape do nothing. Issue?',
@@ -357,6 +379,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-reduced-motion',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['motion', 'css'],
     scenario:
       'A parallax hero causes nausea for vestibular-sensitive users. CSS media query to respect?',
@@ -373,6 +396,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-target-size',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['mobile', 'wcag'],
     scenario:
       'Mobile tap targets are 16×16px and frequently mis-tapped. Modern WCAG concern?',
@@ -389,6 +413,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-lang',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['html', 'i18n'],
     scenario:
       'Screen readers mispronounce an entire English page. Frequent root cause?',
@@ -405,6 +430,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-table',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['tables', 'semantics'],
     scenario:
       'A data grid is built from nested `<div>`s with bold first row. SR users can’t navigate by cells. Fix direction?',
@@ -421,6 +447,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-iframe-title',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['frames', 'names'],
     scenario:
       'An embedded payments iframe has no accessible name. What’s needed?',
@@ -437,6 +464,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-timeout',
     track: 'accessibility',
+    difficulty: 'senior',
     topics: ['timing', 'wcag'],
     scenario:
       'A banking session expires in 30 seconds without warning while users fill a long form. Issue?',
@@ -453,6 +481,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-captcha',
     track: 'accessibility',
+    difficulty: 'senior',
     topics: ['forms', 'alternatives'],
     scenario:
       'A visual-only CAPTCHA blocks blind users with no alternative. Direction?',
@@ -469,6 +498,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-aria-hidden-focus',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['aria', 'focus'],
     scenario:
       'A parent has `aria-hidden="true"` but a child button remains focusable. Problem?',
@@ -485,6 +515,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-inert',
     track: 'accessibility',
+    difficulty: 'senior',
     topics: ['dialogs', 'html'],
     scenario:
       'Modern HTML attribute that helps make background content non-interactive while a modal is open?',
@@ -501,6 +532,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-dialog-element',
     track: 'accessibility',
+    difficulty: 'senior',
     topics: ['dialogs', 'html'],
     scenario:
       'Why prefer `<dialog>` (with showModal) over a home-rolled div modal when possible?',
@@ -517,6 +549,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-role-button-span',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['aria', 'keyboard'],
     scenario:
       'Someone adds `role="button"` to a `<span>` but forgets keyboard handlers and tabindex. Result?',
@@ -533,6 +566,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-first-rule',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['aria', 'semantics'],
     scenario:
       '“First rule of ARIA” in practical terms?',
@@ -549,6 +583,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-screen-reader-only',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['css', 'names'],
     scenario:
       'You need visually hidden text for SR users (icon button name) that remains in the accessibility tree.',
@@ -565,6 +600,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-overflow-focus',
     track: 'accessibility',
+    difficulty: 'senior',
     topics: ['keyboard', 'css'],
     scenario:
       'A card uses `overflow: hidden` and a focused link inside is scrolled out of view with no visible focus. Concern?',
@@ -581,6 +617,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-media-captions',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['media', 'wcag'],
     scenario:
       'A training video has audio narration but no captions. Primary WCAG gap?',
@@ -597,6 +634,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-autoplay',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['media', 'motion'],
     scenario:
       'Background video autoplays with sound on page load. Issues?',
@@ -613,6 +651,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-zoom',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['reflow', 'wcag'],
     scenario:
       'At 400% zoom, content requires two-dimensional scrolling in all directions to read a column. Concern?',
@@ -629,6 +668,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-viewport-max',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['mobile', 'html'],
     scenario:
       '`<meta name="viewport" content="width=device-width, maximum-scale=1, user-scalable=no">` — why is this criticized?',
@@ -645,6 +685,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-status-messages',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['aria', 'wcag'],
     scenario:
       'WCAG “Status Messages” is about what?',
@@ -661,6 +702,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-consistent-nav',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['navigation', 'wcag'],
     scenario:
       'Primary nav links reorder on every page of a site. Which usability/a11y principle suffers?',
@@ -677,6 +719,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-link-purpose',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['links', 'wcag'],
     scenario:
       'A list of articles each ends with a link saying “Click here”. Problem?',
@@ -693,6 +736,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-empty-button',
     track: 'accessibility',
+    difficulty: 'senior',
     topics: ['names', 'testing'],
     scenario:
       'Automated axe reports “button has no accessible name”. Typical cause?',
@@ -709,6 +753,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-manual-testing',
     track: 'accessibility',
+    difficulty: 'senior',
     topics: ['testing'],
     scenario:
       'CI axe checks pass but the datepicker is unusable with a keyboard. Lesson?',
@@ -725,6 +770,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-sr-testing',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['testing'],
     scenario:
       'You need to verify a component with a real screen reader on Windows. Common pairing?',
@@ -741,6 +787,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-angular-cdk-a11y',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['angular', 'focus'],
     scenario:
       'In Angular Material/CDK apps, which toolkit helps with focus trap, live announcer, and key managers?',
@@ -757,6 +804,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-spa-routing',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['spa', 'focus'],
     scenario:
       'After client-side route changes, SR users stay on the old context and hear nothing. Common SPA pattern?',
@@ -773,6 +821,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-drag-drop',
     track: 'accessibility',
+    difficulty: 'senior',
     topics: ['keyboard', 'widgets'],
     scenario:
       'Kanban cards are mouse-drag only. Accessible alternative?',
@@ -789,6 +838,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-chart',
     track: 'accessibility',
+    difficulty: 'senior',
     topics: ['graphics', 'alternatives'],
     scenario:
       'A complex chart is canvas-only with no text. How do you provide access?',
@@ -805,6 +855,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-contrast-ui',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['color', 'wcag'],
     scenario:
       'Disabled button text is extremely faint by design. How should you think about contrast?',
@@ -821,6 +872,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-error-identification',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['forms', 'wcag'],
     scenario:
       'WCAG “Error Identification” expects what when validation fails?',
@@ -837,6 +889,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-parse',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['html', 'wcag'],
     scenario:
       'Duplicate `id` attributes break label associations. Which WCAG idea relates to robust markup?',
@@ -853,6 +906,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-keyboard-trap',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['keyboard', 'wcag'],
     scenario:
       'A third-party widget traps Tab forever with no Escape. WCAG failure type?',
@@ -869,6 +923,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-virtualization',
     track: 'accessibility',
+    difficulty: 'mid',
     topics: ['lists', 'aria'],
     scenario:
       'A virtualized list recycles DOM nodes aggressively and SR position announcements are wrong. What must you design carefully?',
@@ -885,6 +940,7 @@ export const accessibilityQuestions: Question[] = [
   {
     id: 'a11y-prefers-contrast',
     track: 'accessibility',
+    difficulty: 'junior',
     topics: ['css', 'color'],
     scenario:
       'Windows high contrast / forced-colors mode washes out your UI. What should you do?',

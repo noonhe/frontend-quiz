@@ -5,6 +5,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-undo-untracked',
     track: 'git',
+    difficulty: 'senior',
     topics: ['basics', 'cleanup'],
     scenario:
       'You created several new files by mistake and have not staged them. You want them gone from the working tree (they are disposable). Safe approach?',
@@ -21,6 +22,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-undo-staged',
     track: 'git',
+    difficulty: 'junior',
     topics: ['staging', 'undo'],
     scenario:
       'You ran `git add .` too early. You want to unstage everything but keep the edits in the files.',
@@ -37,6 +39,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-undo-commit-local',
     track: 'git',
+    difficulty: 'senior',
     topics: ['commits', 'undo'],
     scenario:
       'You just committed locally (not pushed) and want to redo the last commit message and included files.',
@@ -53,6 +56,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-revert-vs-reset',
     track: 'git',
+    difficulty: 'mid',
     topics: ['undo', 'collaboration'],
     scenario:
       'A bad commit is already on `main` and others have pulled. You need to undo its effect safely.',
@@ -69,6 +73,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-detached-head',
     track: 'git',
+    difficulty: 'senior',
     topics: ['branches', 'head'],
     scenario:
       'You checked out a commit SHA to inspect code and made a fix. Git warns about detached HEAD. How do you keep the work?',
@@ -85,6 +90,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-merge-ff',
     track: 'git',
+    difficulty: 'mid',
     topics: ['merge'],
     scenario:
       '`main` has not moved since you branched. Merging your feature into `main` produces a fast-forward. What does that mean?',
@@ -101,6 +107,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-merge-conflict',
     track: 'git',
+    difficulty: 'mid',
     topics: ['merge', 'conflicts'],
     scenario:
       'During merge, conflicts appear. After editing files, what completes the merge?',
@@ -117,6 +124,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-rebase-onto',
     track: 'git',
+    difficulty: 'mid',
     topics: ['rebase'],
     scenario:
       'Your feature branch is behind `main`. You want a linear history before opening a PR. Common approach?',
@@ -133,6 +141,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-rebase-shared',
     track: 'git',
+    difficulty: 'senior',
     topics: ['rebase', 'collaboration'],
     scenario:
       'Why do many teams forbid rebasing commits already pushed to a shared branch others build on?',
@@ -149,6 +158,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-interactive-rebase',
     track: 'git',
+    difficulty: 'junior',
     topics: ['rebase', 'commits'],
     scenario:
       'You want to squash the last 3 local commits into one before push. Command family?',
@@ -165,6 +175,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-cherry-pick',
     track: 'git',
+    difficulty: 'mid',
     topics: ['cherry-pick'],
     scenario:
       'A hotfix commit exists on a release branch and must be applied onto `main` without merging the whole branch.',
@@ -181,6 +192,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-stash-wip',
     track: 'git',
+    difficulty: 'mid',
     topics: ['stash'],
     scenario:
       'You must switch branches quickly but have dirty tracked and untracked files you need later.',
@@ -197,6 +209,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-reflog',
     track: 'git',
+    difficulty: 'mid',
     topics: ['recovery', 'reflog'],
     scenario:
       'You “lost” a commit after a bad reset. It was recent on your machine. First recovery tool?',
@@ -213,6 +226,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-bisect',
     track: 'git',
+    difficulty: 'senior',
     topics: ['debugging', 'bisect'],
     scenario:
       'A bug appeared sometime in the last 200 commits. Efficient way to find the introducing commit?',
@@ -229,6 +243,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-blame',
     track: 'git',
+    difficulty: 'senior',
     topics: ['debugging', 'blame'],
     scenario:
       'You need to know who last changed a suspicious line and in which commit.',
@@ -245,6 +260,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-remote-tracking',
     track: 'git',
+    difficulty: 'junior',
     topics: ['remotes', 'branches'],
     scenario:
       'What does `origin/main` represent compared to local `main`?',
@@ -261,6 +277,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-fetch-vs-pull',
     track: 'git',
+    difficulty: 'senior',
     topics: ['remotes'],
     scenario:
       'You want to see new remote commits without merging them into your current branch yet.',
@@ -277,6 +294,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-upstream',
     track: 'git',
+    difficulty: 'senior',
     topics: ['remotes', 'branches'],
     scenario:
       'After creating `feature/x` locally, `git push` complains about no upstream. Fix?',
@@ -293,6 +311,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-force-with-lease',
     track: 'git',
+    difficulty: 'mid',
     topics: ['remotes', 'safety'],
     scenario:
       'You rebased a feature branch and must update the remote PR branch. Safer than `--force`?',
@@ -309,6 +328,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-ssh-https',
     track: 'git',
+    difficulty: 'junior',
     topics: ['remotes', 'auth'],
     scenario:
       'CI fails authenticating to GitHub over HTTPS with expired tokens. Common durable approach for servers?',
@@ -325,6 +345,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-gitignore',
     track: 'git',
+    difficulty: 'mid',
     topics: ['ignore'],
     scenario:
       '`.env` was committed earlier. Adding it to `.gitignore` alone does not stop tracking. Why?',
@@ -341,6 +362,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-assume-unchanged',
     track: 'git',
+    difficulty: 'junior',
     topics: ['ignore', 'local'],
     scenario:
       'You need local overrides to a tracked config without committing. Teams sometimes use?',
@@ -357,6 +379,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-tags-release',
     track: 'git',
+    difficulty: 'mid',
     topics: ['tags', 'release'],
     scenario:
       'You need an annotated release tag `v1.2.0` and to publish it.',
@@ -373,6 +396,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-hooks-precommit',
     track: 'git',
+    difficulty: 'mid',
     topics: ['hooks', 'tooling'],
     scenario:
       'The team wants lint/tests before each commit locally. Mechanism?',
@@ -389,6 +413,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-submodules',
     track: 'git',
+    difficulty: 'senior',
     topics: ['submodules'],
     scenario:
       'A repo vendors another repo at a pinned SHA. After clone, the directory is empty. What’s missing?',
@@ -405,6 +430,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-subtree-vs-submodule',
     track: 'git',
+    difficulty: 'mid',
     topics: ['submodules', 'subtree'],
     scenario:
       'You want third-party code in-tree with simpler workflows for contributors unfamiliar with submodules. Alternative often discussed?',
@@ -421,6 +447,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-lfs',
     track: 'git',
+    difficulty: 'junior',
     topics: ['lfs', 'assets'],
     scenario:
       'Designers commit 200MB PSD files and clones become huge. Industry approach?',
@@ -437,6 +464,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-sparse-checkout',
     track: 'git',
+    difficulty: 'senior',
     topics: ['sparse-checkout', 'monorepo'],
     scenario:
       'A monorepo is enormous; you only need `apps/web`. Feature that limits working tree paths?',
@@ -453,6 +481,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-shallow-clone',
     track: 'git',
+    difficulty: 'mid',
     topics: ['clone', 'ci'],
     scenario:
       'CI only needs recent history for a build. Faster clone option?',
@@ -469,6 +498,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-three-way-merge',
     track: 'git',
+    difficulty: 'mid',
     topics: ['merge', 'internals'],
     scenario:
       'Git merge uses a merge base. Conceptually what is compared?',
@@ -485,6 +515,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-ours-theirs',
     track: 'git',
+    difficulty: 'mid',
     topics: ['conflicts', 'merge'],
     scenario:
       'During a merge conflict, you want to take the entire file version from the branch being merged in.',
@@ -501,6 +532,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-rebase-ours-theirs',
     track: 'git',
+    difficulty: 'mid',
     topics: ['rebase', 'conflicts'],
     scenario:
       'Why do people say ours/theirs feel “swapped” during rebase conflicts?',
@@ -517,6 +549,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-worktree',
     track: 'git',
+    difficulty: 'junior',
     topics: ['worktree', 'workflow'],
     scenario:
       'You need to hotfix `main` while keeping a long-running feature worktree dirty. Git feature?',
@@ -533,6 +566,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-signing',
     track: 'git',
+    difficulty: 'junior',
     topics: ['security', 'signing'],
     scenario:
       'The org requires verified commits on protected branches. What do developers set up?',
@@ -549,6 +583,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-protected-branch',
     track: 'git',
+    difficulty: 'mid',
     topics: ['collaboration', 'workflow'],
     scenario:
       'Direct pushes to `main` are rejected by the host. Intended workflow?',
@@ -565,6 +600,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-squash-merge',
     track: 'git',
+    difficulty: 'mid',
     topics: ['merge', 'workflow'],
     scenario:
       'GitHub “Squash and merge” does what to feature branch commits?',
@@ -581,6 +617,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-rebase-merge-github',
     track: 'git',
+    difficulty: 'mid',
     topics: ['merge', 'workflow'],
     scenario:
       '“Rebase and merge” on a host typically results in?',
@@ -597,6 +634,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-range-diff',
     track: 'git',
+    difficulty: 'junior',
     topics: ['diff', 'review'],
     scenario:
       'You rebased a PR and reviewers want to see what changed versus the previous force-pushed version.',
@@ -613,6 +651,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-diff-staged',
     track: 'git',
+    difficulty: 'mid',
     topics: ['diff', 'staging'],
     scenario:
       'How do you review only what will be in the next commit?',
@@ -629,6 +668,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-add-patch',
     track: 'git',
+    difficulty: 'mid',
     topics: ['staging'],
     scenario:
       'A file has two unrelated edits; you want two commits. Technique?',
@@ -645,6 +685,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-restore-file',
     track: 'git',
+    difficulty: 'mid',
     topics: ['undo', 'working-tree'],
     scenario:
       'You want to discard local unstaged edits to one tracked file (revert to HEAD).',
@@ -661,6 +702,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-commit-empty',
     track: 'git',
+    difficulty: 'mid',
     topics: ['commits', 'ci'],
     scenario:
       'You need to trigger CI with an empty commit on a branch.',
@@ -677,6 +719,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-rerere',
     track: 'git',
+    difficulty: 'senior',
     topics: ['conflicts', 'rerere'],
     scenario:
       'You resolve the same conflict repeatedly across rebases. Git feature that records resolutions?',
@@ -693,6 +736,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-octopus',
     track: 'git',
+    difficulty: 'mid',
     topics: ['merge'],
     scenario:
       'Merging more than two heads at once is called what kind of merge?',
@@ -709,6 +753,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-orphan-branch',
     track: 'git',
+    difficulty: 'junior',
     topics: ['branches'],
     scenario:
       'You need a branch with unrelated history (e.g., gh-pages style) from scratch.',
@@ -725,6 +770,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-attributes-eol',
     track: 'git',
+    difficulty: 'mid',
     topics: ['attributes', 'line-endings'],
     scenario:
       'Windows and macOS collaborators churn diffs on every line due to CRLF/LF. Mitigation?',
@@ -741,6 +787,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-binary-diff',
     track: 'git',
+    difficulty: 'mid',
     topics: ['diff', 'attributes'],
     scenario:
       'Git shows useless binary diffs for a custom file type. How do you mark it?',
@@ -757,6 +804,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-cherry-pick-abort',
     track: 'git',
+    difficulty: 'senior',
     topics: ['cherry-pick', 'undo'],
     scenario:
       'A cherry-pick hits conflicts; you decide to abandon it entirely.',
@@ -773,6 +821,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-rebase-abort',
     track: 'git',
+    difficulty: 'mid',
     topics: ['rebase', 'undo'],
     scenario:
       'Mid-rebase conflicts look wrong; you want the branch as before the rebase started.',
@@ -789,6 +838,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-skip-rebase-commit',
     track: 'git',
+    difficulty: 'mid',
     topics: ['rebase'],
     scenario:
       'During rebase, a commit is no longer needed and conflicts endlessly. Option to drop that commit?',
@@ -805,6 +855,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-fix-vs-squash',
     track: 'git',
+    difficulty: 'senior',
     topics: ['rebase', 'commits'],
     scenario:
       'In interactive rebase, difference between `fix` and `squash`?',
@@ -821,6 +872,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-head-symbols',
     track: 'git',
+    difficulty: 'mid',
     topics: ['revisions'],
     scenario:
       'What is `HEAD~3` versus `HEAD^2` in a merge commit?',
@@ -837,6 +889,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-dual-remote',
     track: 'git',
+    difficulty: 'mid',
     topics: ['remotes', 'forks'],
     scenario:
       'You have `origin` (fork) and `upstream` (canonical). Update local main from canonical?',
@@ -853,6 +906,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-prune-remotes',
     track: 'git',
+    difficulty: 'junior',
     topics: ['remotes', 'cleanup'],
     scenario:
       'Remote feature branches were deleted but still show under `git branch -r`. Cleanup?',
@@ -869,6 +923,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-describe',
     track: 'git',
+    difficulty: 'senior',
     topics: ['tags', 'versioning'],
     scenario:
       'CI wants a human version string from the nearest tag plus commit distance.',
@@ -885,6 +940,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-bundle',
     track: 'git',
+    difficulty: 'mid',
     topics: ['transfer'],
     scenario:
       'You must sneakernet commits to an air-gapped machine. Git support?',
@@ -901,6 +957,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-format-patch',
     track: 'git',
+    difficulty: 'mid',
     topics: ['patch', 'email'],
     scenario:
       'A project accepts patches by email. Classic Git workflow pair?',
@@ -917,6 +974,7 @@ export const gitQuestions: Question[] = [
   {
     id: 'git-security-forcepush-main',
     track: 'git',
+    difficulty: 'junior',
     topics: ['safety', 'collaboration'],
     scenario:
       'Why do hosts block force-pushes to the default branch by default?',

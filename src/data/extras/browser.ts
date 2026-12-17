@@ -5,6 +5,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-event-loop',
     track: 'browser',
+    difficulty: 'junior',
     topics: ['event-loop'],
     scenario:
       'After the current call stack clears, what runs before the next macrotask?',
@@ -21,6 +22,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-macrotask-examples',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['event-loop'],
     scenario:
       'Which are typically macrotasks (task queue)?',
@@ -37,6 +39,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-raf',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['rendering', 'raf'],
     scenario:
       '`requestAnimationFrame` is best used for…',
@@ -53,6 +56,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-critical-path',
     track: 'browser',
+    difficulty: 'junior',
     topics: ['rendering-path'],
     scenario:
       'Critical rendering path roughly includes…',
@@ -69,6 +73,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-reflow',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['layout'],
     scenario:
       'Reading `offsetHeight` in a loop between style writes often causes…',
@@ -85,6 +90,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-composite',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['rendering-path'],
     scenario:
       'Transform/opacity animations are often cheaper because…',
@@ -101,6 +107,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-script-defer',
     track: 'browser',
+    difficulty: 'junior',
     topics: ['scripts', 'html'],
     scenario:
       'A classic script with `defer`…',
@@ -117,6 +124,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-script-async',
     track: 'browser',
+    difficulty: 'junior',
     topics: ['scripts'],
     scenario:
       '`async` on a classic script means…',
@@ -133,6 +141,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-module-defer',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['modules', 'scripts'],
     scenario:
       'ES modules in browsers (`type="module"`) by default…',
@@ -149,6 +158,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-event-bubbling',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['dom-events'],
     scenario:
       'Click on a button inside a div: default propagation?',
@@ -165,6 +175,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-delegation',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['dom-events'],
     scenario:
       'Event delegation attaches a listener higher in the tree to…',
@@ -181,6 +192,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-prevent-default',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['dom-events'],
     scenario:
       '`event.preventDefault()`…',
@@ -197,6 +209,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-history-push',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['history'],
     scenario:
       '`history.pushState` in an SPA…',
@@ -213,6 +226,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-popstate',
     track: 'browser',
+    difficulty: 'junior',
     topics: ['history'],
     scenario:
       'User hits Back after `pushState`. What fires?',
@@ -229,6 +243,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-localstorage',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['storage'],
     scenario:
       '`localStorage` characteristics?',
@@ -245,6 +260,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-sessionstorage',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['storage'],
     scenario:
       '`sessionStorage` differs from `localStorage` mainly by…',
@@ -261,6 +277,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-indexeddb',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['storage'],
     scenario:
       'Prefer IndexedDB when…',
@@ -277,6 +294,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-cookies-vs-webstorage',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['storage', 'cookies'],
     scenario:
       'Cookies vs `localStorage` for client data?',
@@ -293,6 +311,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-worker',
     track: 'browser',
+    difficulty: 'junior',
     topics: ['workers'],
     scenario:
       'Dedicated Web Workers help by…',
@@ -309,6 +328,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-worker-dom',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['workers'],
     scenario:
       'Can a classic Worker call `document.querySelector`?',
@@ -325,6 +345,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-shared-worker',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['workers'],
     scenario:
       'Shared Workers are designed to…',
@@ -341,6 +362,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-service-worker',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['service-worker', 'pwa'],
     scenario:
       'Service Workers primarily enable…',
@@ -357,6 +379,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-sw-lifecycle',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['service-worker'],
     scenario:
       'After install, a new SW often waits until…',
@@ -373,6 +396,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-intersection-observer',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['observers'],
     scenario:
       'IntersectionObserver is commonly used for…',
@@ -389,6 +413,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-resize-observer',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['observers'],
     scenario:
       'ResizeObserver notifies when…',
@@ -405,6 +430,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-mutation-observer',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['observers'],
     scenario:
       'MutationObserver watches…',
@@ -421,6 +447,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-broadcast-channel',
     track: 'browser',
+    difficulty: 'junior',
     topics: ['comms'],
     scenario:
       '`BroadcastChannel` lets same-origin contexts…',
@@ -437,6 +464,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-matchmedia',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['cssom'],
     scenario:
       '`window.matchMedia("(prefers-color-scheme: dark)")` is for…',
@@ -453,6 +481,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-custom-elements',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['web-components'],
     scenario:
       'Custom Elements API lets you…',
@@ -469,6 +498,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-shadow-dom',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['web-components', 'shadow-dom'],
     scenario:
       'Shadow DOM provides…',
@@ -485,6 +515,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-slots',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['web-components'],
     scenario:
       '`<slot>` in shadow trees enables…',
@@ -501,6 +532,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-clipboard',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['permissions', 'clipboard'],
     scenario:
       'Reading the clipboard via modern APIs usually requires…',
@@ -517,6 +549,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-permissions-api',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['permissions'],
     scenario:
       'Permissions API helps apps…',
@@ -533,6 +566,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-bfcache',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['lifecycle'],
     scenario:
       'Back/forward cache (bfcache) can restore a page instantly unless…',
@@ -549,6 +583,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-pagehide-persisted',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['lifecycle'],
     scenario:
       '`pagehide` with `event.persisted === true` suggests…',
@@ -565,6 +600,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-preconnect',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['resource-hints'],
     scenario:
       '`<link rel="preconnect">` helps by…',
@@ -581,6 +617,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-preload',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['resource-hints'],
     scenario:
       '`rel="preload"` is for…',
@@ -597,6 +634,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-prefetch',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['resource-hints'],
     scenario:
       '`rel="prefetch"` typically…',
@@ -613,6 +651,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-canvas-basic',
     track: 'browser',
+    difficulty: 'junior',
     topics: ['canvas'],
     scenario:
       'Canvas 2D is appropriate when…',
@@ -629,6 +668,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-webgl-highlevel',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['webgl'],
     scenario:
       'WebGL/WebGPU unlock…',
@@ -645,6 +685,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-wasm',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['wasm'],
     scenario:
       'WebAssembly is mainly for…',
@@ -661,6 +702,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-intl',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['intl'],
     scenario:
       '`Intl.DateTimeFormat` / `Intl.NumberFormat` exist to…',
@@ -677,6 +719,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-url-api',
     track: 'browser',
+    difficulty: 'junior',
     topics: ['url'],
     scenario:
       '`URL` and `URLSearchParams` help by…',
@@ -693,6 +736,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-formdata',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['forms'],
     scenario:
       '`FormData` is commonly used to…',
@@ -709,6 +753,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-abort-signal',
     track: 'browser',
+    difficulty: 'junior',
     topics: ['abort'],
     scenario:
       '`AbortSignal` ties together…',
@@ -725,6 +770,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-structured-clone',
     track: 'browser',
+    difficulty: 'junior',
     topics: ['comms'],
     scenario:
       '`postMessage` uses structured clone (or transfer) so that…',
@@ -741,6 +787,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-transferables',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['workers'],
     scenario:
       'Transferring an `ArrayBuffer` to a Worker…',
@@ -757,6 +804,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-passive-listeners',
     track: 'browser',
+    difficulty: 'junior',
     topics: ['dom-events', 'performance'],
     scenario:
       '`passive: true` on touch/wheel listeners helps because…',
@@ -773,6 +821,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-content-visibility',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['rendering-path', 'css'],
     scenario:
       'CSS `content-visibility: auto` can help large pages by…',
@@ -789,6 +838,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-virtual-scroll-platform',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['performance'],
     scenario:
       'Why do apps virtualize huge lists instead of mounting 50k DOM nodes?',
@@ -805,6 +855,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-secure-context',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['secure-context'],
     scenario:
       'Many powerful APIs require a secure context, meaning roughly…',
@@ -821,6 +872,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-visibility-api',
     track: 'browser',
+    difficulty: 'senior',
     topics: ['lifecycle'],
     scenario:
       'Page Visibility API (`document.visibilityState`) is useful to…',
@@ -837,6 +889,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-online-offline',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['network-info'],
     scenario:
       '`window.online` / `offline` events indicate…',
@@ -853,6 +906,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-performance-observer',
     track: 'browser',
+    difficulty: 'junior',
     topics: ['performance'],
     scenario:
       '`PerformanceObserver` lets you…',
@@ -869,6 +923,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-navigation-timing',
     track: 'browser',
+    difficulty: 'junior',
     topics: ['performance'],
     scenario:
       'Navigation Timing / Resource Timing help explain…',
@@ -885,6 +940,7 @@ export const browserQuestions: Question[] = [
   {
     id: 'br-summary',
     track: 'browser',
+    difficulty: 'mid',
     topics: ['principles'],
     scenario:
       'A strong Browser/Web Platform interview answer often ties APIs back to…',

@@ -17,6 +17,7 @@ import {
   availableWeakSpotCount,
   buildQuiz,
   buildWeakSpotQuiz,
+  formatDifficultyLabel,
   formatPercent,
   formatTopicLabel,
   scoreQuiz,
@@ -32,6 +33,7 @@ import {
 } from '../lib/storage';
 import type {
   AttemptSummary,
+  DifficultyFilter,
   Question,
   QuizConfig,
   QuizLength,
@@ -39,7 +41,7 @@ import type {
   QuizTrack,
   WeakSpotEntry,
 } from '../lib/types';
-import { TRACK_LABELS, TRACK_SHORT } from '../lib/types';
+import { DIFFICULTY_LABELS, TRACK_LABELS, TRACK_SHORT } from '../lib/types';
 
 type Screen = 'home' | 'quiz' | 'results' | 'company-list';
 type QuizMode = 'standard' | 'weak-spots';
@@ -65,7 +67,7 @@ interface AppState {
 
 const state: AppState = {
   screen: 'home',
-  config: { track: 'mixed', length: 40 },
+  config: { track: 'mixed', length: 40, difficulty: 'all' },
   quizMode: 'standard',
   practiceTopics: [],
   quiz: [],
@@ -111,7 +113,7 @@ function startWeakSpotQuiz(root: HTMLElement): void {
   if (topics.length === 0) {
     return;
   }
-  const quiz = buildWeakSpotQuiz(topics, 'all');
+  const quiz = buildWeakSpotQuiz(topics, 'all', state.config.difficulty);
   if (quiz.length === 0) {
     return;
   }
@@ -131,6 +133,22 @@ function parseLength(raw: FormDataEntryValue | null): QuizLength {
   return 40;
 }
 
+function parseDifficulty(raw: FormDataEntryValue | null): DifficultyFilter {
+  if (raw === 'junior' || raw === 'mid' || raw === 'senior' || raw === 'all') {
+    return raw;
+  }
+  return 'all';
+}
+
+function updateBankSize(root: HTMLElement): void {
+  const sizeEl = root.querySelector('#bank-size');
+  if (sizeEl) {
+    sizeEl.textContent = String(
+      availableCount(state.config.track, state.config.difficulty),
+    );
+  }
+}
+
 function escapeHtml(value: string): string {
   return value
     .replaceAll('&', '&amp;')
@@ -146,7 +164,7 @@ function trackLabel(track: QuizTrack): string {
 function renderHome(root: HTMLElement): void {
   const attempts = state.attempts;
   const weakSpots = state.weakSpots;
-  const bankSize = availableCount(state.config.track);
+  const bankSize = availableCount(state.config.track, state.config.difficulty);
 
   root.innerHTML = `
     <div class="shell">
@@ -197,9 +215,27 @@ function renderHome(root: HTMLElement): void {
         </fieldset>
 
         <fieldset>
+          <legend>Difficulty</legend>
+          <div class="option-row">
+            ${(['all', 'junior', 'mid', 'senior'] as DifficultyFilter[])
+              .map(
+                (level) => `
+            <label class="chip">
+              <input type="radio" name="difficulty" value="${level}" ${
+                state.config.difficulty === level ? 'checked' : ''
+              } />
+              <span>${DIFFICULTY_LABELS[level]}</span>
+            </label>`,
+              )
+              .join('')}
+          </div>
+        </fieldset>
+
+        <fieldset>
           <legend>Length</legend>
           <p class="muted small length-hint">
-            Bank size for this track: <strong id="bank-size">${bankSize}</strong> questions
+            Bank size for this track/level:
+            <strong id="bank-size">${bankSize}</strong> questions
           </p>
           <div class="option-row">
             <label class="chip">
@@ -252,7 +288,15 @@ function renderHome(root: HTMLElement): void {
           weakSpots.length === 0
             ? '<p class="muted">Miss a question and its subjects land here. Use Practice weak spots to reset the list and drill those topics again.</p>'
             : `<p class="muted small">
-                ${availableWeakSpotCount(weakSpots.map((s) => s.topic))} matching questions in the bank.
+                ${availableWeakSpotCount(
+                  weakSpots.map((s) => s.topic),
+                  state.config.difficulty,
+                )} matching questions in the bank
+                ${
+                  state.config.difficulty === 'all'
+                    ? ''
+                    : ` (${DIFFICULTY_LABELS[state.config.difficulty]})`
+                }.
                 Practice clears this list and rebuilds it from what you still miss.
               </p>
               <ul class="weak-spot-list">
@@ -339,13 +383,16 @@ function renderHome(root: HTMLElement): void {
     const target = event.target as HTMLInputElement;
     if (target.name === 'track') {
       state.config.track = (target.value as QuizTrack) || 'mixed';
-      const sizeEl = root.querySelector('#bank-size');
-      if (sizeEl) {
-        sizeEl.textContent = String(availableCount(state.config.track));
-      }
+      updateBankSize(root);
     }
     if (target.name === 'length') {
       state.config.length = parseLength(target.value);
+    }
+    if (target.name === 'difficulty') {
+      state.config.difficulty = parseDifficulty(target.value);
+      updateBankSize(root);
+      // Refresh weak-spot count copy without a full form rebuild of radios
+      render(root);
     }
   });
 
@@ -354,8 +401,9 @@ function renderHome(root: HTMLElement): void {
     const data = new FormData(event.target as HTMLFormElement);
     const track = (data.get('track') as QuizTrack) || 'mixed';
     const length = parseLength(data.get('length'));
+    const difficulty = parseDifficulty(data.get('difficulty'));
 
-    state.config = { track, length };
+    state.config = { track, length, difficulty };
     startQuiz(root);
   });
 
@@ -570,6 +618,13 @@ function renderCompanyList(root: HTMLElement): void {
   });
 }
 
+let quizKeyboardAbort: AbortController | null = null;
+
+function stopQuizKeyboard(): void {
+  quizKeyboardAbort?.abort();
+  quizKeyboardAbort = null;
+}
+
 function choiceClass(
   index: number,
   selected: number | null,
@@ -591,6 +646,19 @@ function choiceClass(
   return classes.join(' ');
 }
 
+function isTypingTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) {
+    return false;
+  }
+  const tag = target.tagName;
+  return (
+    tag === 'INPUT' ||
+    tag === 'TEXTAREA' ||
+    tag === 'SELECT' ||
+    target.isContentEditable
+  );
+}
+
 function renderQuiz(root: HTMLElement): void {
   const question = state.quiz[state.currentIndex];
   const total = state.quiz.length;
@@ -604,134 +672,49 @@ function renderQuiz(root: HTMLElement): void {
     : state.currentIndex === total - 1
       ? 'See results'
       : 'Next question';
+  const questionId = `quiz-question-${state.currentIndex}`;
+  const shortcutsId = 'quiz-shortcuts';
+  const feedbackId = 'quiz-feedback';
+  const modeLabel =
+    state.quizMode === 'weak-spots'
+      ? 'Weak-spot drill'
+      : trackLabel(state.config.track);
 
-  root.innerHTML = `
-    <div class="shell quiz-shell">
-      <div class="quiz-top">
-        <button type="button" class="btn ghost" id="quit-quiz">Exit</button>
-        <div class="progress-meta">
-          <span>Question ${state.currentIndex + 1} of ${total}</span>
-          <span class="muted">${
-            state.quizMode === 'weak-spots'
-              ? 'Weak-spot drill'
-              : trackLabel(state.config.track)
-          }</span>
-        </div>
-      </div>
-      <div class="progress-track" aria-hidden="true">
-        <div class="progress-fill" style="width: ${progress}%"></div>
-      </div>
-
-      <article class="panel question">
-        <div class="topic-row">
-          ${question.topics
-            .map((t) => `<span class="tag">${escapeHtml(formatTopicLabel(t))}</span>`)
-            .join('')}
-          <span class="tag track">${TRACK_SHORT[question.track]}</span>
-        </div>
-        <p class="scenario">${escapeHtml(question.scenario)}</p>
-        ${
-          question.code
-            ? `<pre class="code"><code>${escapeHtml(question.code)}</code></pre>`
-            : ''
-        }
-        <div
-          class="choices ${revealed ? 'revealed' : ''}"
-          role="listbox"
-          aria-label="Answer choices"
-          aria-disabled="${revealed ? 'true' : 'false'}"
-        >
-          ${question.choices
-            .map(
-              (choice, index) => `
-            <button
-              type="button"
-              class="${choiceClass(index, selected, question.correctIndex, revealed)}"
-              data-index="${index}"
-              ${revealed ? 'disabled' : ''}
-            >
-              <span class="choice-index">${String.fromCharCode(65 + index)}</span>
-              <span>${escapeHtml(choice)}</span>
-            </button>`,
-            )
-            .join('')}
-        </div>
-        ${
-          revealed
-            ? `
-        <div class="feedback ${isCorrect ? 'ok' : 'bad'}" role="status">
-          <p class="feedback-title">
-            ${isCorrect ? 'Correct' : 'Not quite'}
-          </p>
-          ${
-            !isCorrect
-              ? `<p class="muted small">
-                  Correct answer:
-                  <strong>${String.fromCharCode(65 + question.correctIndex)}</strong>
-                </p>`
-              : ''
-          }
-          <p class="explanation">${escapeHtml(question.explanation)}</p>
-        </div>`
-            : ''
-        }
-      </article>
-
-      <div class="quiz-nav">
-        <button
-          type="button"
-          class="btn ghost"
-          id="prev-btn"
-          ${state.currentIndex === 0 ? 'disabled' : ''}
-        >
-          Previous
-        </button>
-        <button
-          type="button"
-          class="btn primary"
-          id="primary-btn"
-          ${!revealed && selected === null ? 'disabled' : ''}
-        >
-          ${primaryLabel}
-        </button>
-      </div>
-    </div>
-  `;
-
-  root.querySelector('#quit-quiz')?.addEventListener('click', () => {
-    state.screen = 'home';
+  const selectChoice = (index: number): void => {
+    if (state.revealed[state.currentIndex]) {
+      return;
+    }
+    if (index < 0 || index >= question.choices.length) {
+      return;
+    }
+    state.answers[state.currentIndex] = index;
     render(root);
-  });
+  };
 
-  root.querySelectorAll('.choice').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (state.revealed[state.currentIndex]) {
-        return;
-      }
-      const index = Number((btn as HTMLElement).dataset.index);
-      state.answers[state.currentIndex] = index;
-      render(root);
-    });
-  });
-
-  root.querySelector('#prev-btn')?.addEventListener('click', () => {
+  const goPrevious = (): void => {
     if (state.currentIndex > 0) {
       state.currentIndex -= 1;
       render(root);
     }
-  });
+  };
 
-  root.querySelector('#primary-btn')?.addEventListener('click', () => {
+  const exitQuiz = (): void => {
+    stopQuizKeyboard();
+    state.screen = 'home';
+    render(root);
+  };
+
+  const runPrimary = (): void => {
     if (state.answers[state.currentIndex] === null) {
       return;
     }
 
     if (!state.revealed[state.currentIndex]) {
-      const question = state.quiz[state.currentIndex];
-      const selected = state.answers[state.currentIndex];
+      const current = state.quiz[state.currentIndex];
+      const picked = state.answers[state.currentIndex];
       state.revealed[state.currentIndex] = true;
-      if (selected !== null && selected !== question.correctIndex) {
-        state.weakSpots = recordWrongTopics(question.topics);
+      if (picked !== null && picked !== current.correctIndex) {
+        state.weakSpots = recordWrongTopics(current.topics);
       }
       render(root);
       root.querySelector('.feedback')?.scrollIntoView({
@@ -752,8 +735,238 @@ function renderQuiz(root: HTMLElement): void {
     state.result = scoreQuiz(state.quiz, state.answers, scoreTrack);
     state.attempts = saveAttempt(state.result);
     state.weakSpots = loadWeakSpots();
+    stopQuizKeyboard();
     state.screen = 'results';
     render(root);
+  };
+
+  root.innerHTML = `
+    <div class="shell quiz-shell" aria-labelledby="${questionId}">
+      <div class="quiz-top">
+        <button type="button" class="btn ghost" id="quit-quiz">Exit</button>
+        <div class="progress-meta">
+          <span id="quiz-progress-label">
+            Question ${state.currentIndex + 1} of ${total}
+          </span>
+          <span class="muted">${escapeHtml(modeLabel)}</span>
+        </div>
+      </div>
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="${Math.round(progress)}"
+        aria-labelledby="quiz-progress-label"
+      >
+        <div class="progress-fill" style="width: ${progress}%"></div>
+      </div>
+
+      <article class="panel question">
+        <div class="topic-row" aria-label="Topics">
+          <span class="tag difficulty ${question.difficulty}">${formatDifficultyLabel(
+            question.difficulty,
+          )}</span>
+          ${question.topics
+            .map((t) => `<span class="tag">${escapeHtml(formatTopicLabel(t))}</span>`)
+            .join('')}
+          <span class="tag track">${TRACK_SHORT[question.track]}</span>
+        </div>
+        <p class="scenario" id="${questionId}">${escapeHtml(question.scenario)}</p>
+        ${
+          question.code
+            ? `<pre class="code" tabindex="0"><code>${escapeHtml(question.code)}</code></pre>`
+            : ''
+        }
+        <div
+          class="choices ${revealed ? 'revealed' : ''}"
+          role="radiogroup"
+          aria-labelledby="${questionId}"
+          aria-describedby="${shortcutsId}"
+          ${revealed ? 'aria-disabled="true"' : ''}
+        >
+          ${question.choices
+            .map((choice, index) => {
+              const letter = String.fromCharCode(65 + index);
+              const isSelected = selected === index;
+              const tabIndex =
+                revealed
+                  ? -1
+                  : selected === null
+                    ? index === 0
+                      ? 0
+                      : -1
+                    : isSelected
+                      ? 0
+                      : -1;
+              return `
+            <button
+              type="button"
+              role="radio"
+              class="${choiceClass(index, selected, question.correctIndex, revealed)}"
+              data-index="${index}"
+              aria-checked="${isSelected ? 'true' : 'false'}"
+              aria-label="${letter}: ${escapeHtml(choice)}"
+              tabindex="${tabIndex}"
+              ${revealed ? 'disabled' : ''}
+            >
+              <span class="choice-index" aria-hidden="true">${letter}</span>
+              <span>${escapeHtml(choice)}</span>
+              <span class="choice-keyhint" aria-hidden="true">${index + 1}</span>
+            </button>`;
+            })
+            .join('')}
+        </div>
+        ${
+          revealed
+            ? `
+        <div
+          class="feedback ${isCorrect ? 'ok' : 'bad'}"
+          id="${feedbackId}"
+          role="status"
+          aria-live="polite"
+          tabindex="-1"
+        >
+          <p class="feedback-title">
+            ${isCorrect ? 'Correct' : 'Not quite'}
+          </p>
+          ${
+            !isCorrect
+              ? `<p class="muted small">
+                  Correct answer:
+                  <strong>${String.fromCharCode(65 + question.correctIndex)}</strong>
+                </p>`
+              : ''
+          }
+          <p class="explanation">${escapeHtml(question.explanation)}</p>
+        </div>`
+            : ''
+        }
+      </article>
+
+      <p class="quiz-keys muted small" id="${shortcutsId}">
+        Keyboard: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> select ·
+        <kbd>Enter</kbd> ${revealed ? 'continue' : 'check'} ·
+        <kbd>←</kbd> previous · <kbd>Esc</kbd> exit
+      </p>
+
+      <div class="quiz-nav">
+        <button
+          type="button"
+          class="btn ghost"
+          id="prev-btn"
+          ${state.currentIndex === 0 ? 'disabled' : ''}
+          aria-keyshortcuts="ArrowLeft"
+        >
+          Previous
+        </button>
+        <button
+          type="button"
+          class="btn primary"
+          id="primary-btn"
+          ${!revealed && selected === null ? 'disabled' : ''}
+          aria-keyshortcuts="Enter"
+        >
+          ${primaryLabel}
+        </button>
+      </div>
+    </div>
+  `;
+
+  root.querySelector('#quit-quiz')?.addEventListener('click', exitQuiz);
+
+  root.querySelectorAll('.choice').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const index = Number((btn as HTMLElement).dataset.index);
+      selectChoice(index);
+    });
+  });
+
+  root.querySelector('#prev-btn')?.addEventListener('click', goPrevious);
+  root.querySelector('#primary-btn')?.addEventListener('click', runPrimary);
+
+  stopQuizKeyboard();
+  quizKeyboardAbort = new AbortController();
+  window.addEventListener(
+    'keydown',
+    (event) => {
+      if (state.screen !== 'quiz' || isTypingTarget(event.target)) {
+        return;
+      }
+
+      const key = event.key;
+      const choiceCount = state.quiz[state.currentIndex]?.choices.length ?? 0;
+      const currentRevealed = state.revealed[state.currentIndex] === true;
+
+      if (key === 'Escape') {
+        event.preventDefault();
+        exitQuiz();
+        return;
+      }
+
+      if (key === 'ArrowLeft' || key === 'p' || key === 'P') {
+        if (state.currentIndex === 0) {
+          return;
+        }
+        event.preventDefault();
+        goPrevious();
+        return;
+      }
+
+      if (key === 'Enter') {
+        if (!currentRevealed && state.answers[state.currentIndex] === null) {
+          return;
+        }
+        event.preventDefault();
+        runPrimary();
+        return;
+      }
+
+      if (currentRevealed) {
+        return;
+      }
+
+      const digit = key >= '1' && key <= '9' ? Number(key) - 1 : -1;
+      const letter =
+        key.length === 1 ? key.toUpperCase().charCodeAt(0) - 65 : -1;
+      const pick = digit >= 0 ? digit : letter;
+      if (pick >= 0 && pick < choiceCount) {
+        event.preventDefault();
+        selectChoice(pick);
+        return;
+      }
+
+      if (key === 'ArrowDown' || key === 'ArrowRight' || key === 'ArrowUp') {
+        event.preventDefault();
+        const focusedIndex = Number(
+          (root.querySelector('.choice:focus') as HTMLElement | null)?.dataset
+            .index,
+        );
+        const current =
+          Number.isFinite(focusedIndex) && focusedIndex >= 0
+            ? focusedIndex
+            : (state.answers[state.currentIndex] ?? 0);
+        const delta = key === 'ArrowUp' ? -1 : 1;
+        const next = (current + delta + choiceCount) % choiceCount;
+        selectChoice(next);
+      }
+    },
+    { signal: quizKeyboardAbort.signal },
+  );
+
+  // Focus management: feedback after check, otherwise selected/first choice.
+  requestAnimationFrame(() => {
+    if (revealed) {
+      const feedback = root.querySelector('#quiz-feedback') as HTMLElement | null;
+      const primary = root.querySelector('#primary-btn') as HTMLElement | null;
+      (feedback ?? primary)?.focus();
+      return;
+    }
+    const focusIndex = selected ?? 0;
+    const choice = root.querySelector(
+      `.choice[data-index="${focusIndex}"]`,
+    ) as HTMLElement | null;
+    choice?.focus();
   });
 }
 
@@ -885,6 +1098,9 @@ function renderResults(root: HTMLElement): void {
 }
 
 export function render(root: HTMLElement): void {
+  if (state.screen !== 'quiz') {
+    stopQuizKeyboard();
+  }
   if (state.screen === 'home') {
     renderHome(root);
     return;

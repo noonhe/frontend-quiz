@@ -6,12 +6,12 @@ Installable as a **PWA** for offline use.
 
 ## Features
 
-- **Track quizzes** — pick a topic (or Mixed) and a length (20 / 40 / 60 / all)
+- **Track quizzes** — pick a topic (or Mixed), difficulty (Junior / Mid / Senior / All), and length (20 / 40 / 60 / all); keyboard-friendly (`1`–`4` / `A`–`D`, `Enter`, `←`, `Esc`) with focus and live feedback for accessibility. “All levels” balances junior/mid/senior when sampling.
 - **Weak-spot scoring** — per-topic accuracy after every run, with missed questions and explanations
 - **Persistent weak spots** — each incorrect answer adds that question’s subjects to a home-screen list (miss counts in `localStorage`). **Practice weak spots** clears the list and runs every matching bank question; misses during the drill refill the list. **Reset list** clears without quizzing.
 - **Attempt history** — recent runs stored in `localStorage`
 - **Company prompts** — large filterable bank (company + topic + search); practice themes, not leaked confidential banks
-- **PWA** — installable app shell + cached assets via `vite-plugin-pwa`
+- **PWA** — installable app shell + cached assets, with install/update toasts via `vite-plugin-pwa`
 
 ## Quiz tracks
 
@@ -75,7 +75,7 @@ npm run build
 npm run preview
 ```
 
-Use a secure context (localhost or HTTPS), then **Install app** from the browser. The service worker caches the app shell and quiz assets (including the large company-prompt pack). Updates apply on a later visit (`registerType: autoUpdate`).
+Use a secure context (localhost or HTTPS). An **Install** toast appears when the browser allows installation; an **Update available** toast appears when a new build is waiting (Reload to apply). The service worker caches the app shell and quiz assets (including the large company-prompt pack) for offline use.
 
 ## Stack
 

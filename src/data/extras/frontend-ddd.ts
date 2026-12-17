@@ -11,6 +11,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-strategic-vs-tactical',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['strategic-design', 'tactical-design'],
     scenario:
       'An interviewer asks what Strategic Design vs Tactical Design means for a large SPA. Best distinction?',
@@ -27,6 +28,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-core-principles',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['principles', 'ubiquitous-language'],
     scenario:
       'What does Eric Evans emphasize as the minimal core of “doing DDD”?',
@@ -43,6 +45,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-wrong-emphasis',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['principles', 'tactical-design'],
     scenario:
       'A teammate thinks DDD “means entities/value objects/repositories.” What’s the common corrective view?',
@@ -59,6 +62,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-subdomain-vs-bc',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['bounded-context', 'subdomain'],
     scenario:
       'How do Subdomain and Bounded Context relate?',
@@ -75,6 +79,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-different-models',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['bounded-context', 'models'],
     scenario:
       'In Booking, “Flight” is a sellable offer (fare, seats). In Boarding, “Flight” is an operational process (gate, security). Frontend implication?',
@@ -91,6 +96,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-product-catalog-approval',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['models', 'bounded-context'],
     scenario:
       'Catalog needs rich product copy; Approval only needs a few key fields. DDD-aligned frontend approach?',
@@ -107,6 +113,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-ubiquitous-language',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['ubiquitous-language'],
     scenario:
       'What is ubiquitous language in a frontend codebase?',
@@ -123,6 +130,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-language-heuristic',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['heuristics', 'bounded-context'],
     scenario:
       '“Luggage” means checked bags in Check-in, but in Booking it means purchasing a baggage allowance. Heuristic signal?',
@@ -139,6 +147,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-pivotal-events',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['heuristics', 'pivotal-events'],
     scenario:
       'What are pivotal events useful for when slicing frontend verticals?',
@@ -155,6 +164,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-org-structure-heuristic',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['heuristics'],
     scenario:
       'Different divisions own different steps of a procurement process. Strategic Design takeaway?',
@@ -171,6 +181,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-heuristics-conflict',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['heuristics', 'architecture'],
     scenario:
       'Language, pivotal events, and responsibilities disagree on where Check-in Luggage belongs. Best architect stance?',
@@ -187,6 +198,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-event-storming',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['event-storming', 'collaborative-modeling'],
     scenario:
       'Why run a Big Picture Event Storming before structuring a large Angular/React monorepo?',
@@ -203,6 +215,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-domain-events-color',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['event-storming'],
     scenario:
       'In classic Event Storming, orange sticky notes typically represent what?',
@@ -219,6 +232,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-context-map',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['context-mapping'],
     scenario:
       'Ordering must use Catalog data but must not break when Catalog internals change. Context-map approach?',
@@ -235,6 +249,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-anti-corruption-layer',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['anti-corruption-layer', 'context-mapping'],
     scenario:
       'Your SPA must talk to a messy legacy ERP that doesn’t follow your contexts. Frontend-friendly DDD move?',
@@ -251,6 +266,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-separate-ways',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['context-mapping', 'coupling'],
     scenario:
       'Two domains both need VAT calculation. Strategic Design may choose Separate Ways. Why might that be OK?',
@@ -267,6 +283,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-verticals-benefits',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['verticals', 'coupling'],
     scenario:
       'Why structure a large frontend into domain verticals?',
@@ -283,6 +300,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-conway',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['conway', 'teams'],
     scenario:
       'How does Conway’s Law / Inverse Conway Maneuver relate to Frontend DDD?',
@@ -299,6 +317,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-team-topologies',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['team-topologies'],
     scenario:
       'Team Topologies’ favored fracture plane for splitting work is…',
@@ -315,6 +334,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-fe-be-slicing',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['verticals', 'bff'],
     scenario:
       'Backend contexts don’t match a workflow-heavy frontend. Sensible approach?',
@@ -331,6 +351,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-architecture-matrix',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['architecture-matrix', 'layers'],
     scenario:
       'In the common feature/ui/data/util architecture matrix, what does a feature library hold?',
@@ -347,6 +368,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-ui-layer',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['architecture-matrix', 'presentational'],
     scenario:
       'A ticket card should look identical across Booking and Boarding features. Where does it belong?',
@@ -363,6 +385,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-data-layer',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['architecture-matrix', 'data'],
     scenario:
       'Multiple features in Ordering share the same client model and API access. Best matrix home?',
@@ -379,6 +402,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-util-layer',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['architecture-matrix', 'util'],
     scenario:
       'Logging and date helpers used across domains belong where?',
@@ -395,6 +419,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-shared-area',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['shared', 'coupling'],
     scenario:
       'What should the shared area primarily contain in a DDD-ish monorepo?',
@@ -411,6 +436,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-access-rules',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['architecture-matrix', 'boundaries'],
     scenario:
       'Two simple rules often enforced on the architecture matrix are…',
@@ -427,6 +453,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-layer-direction',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['layers'],
     scenario:
       'Which dependency direction is correct?',
@@ -443,6 +470,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-sheriff',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['sheriff', 'enforcement'],
     scenario:
       'How do teams keep DDD folder rules from rotting in an Angular monorepo?',
@@ -459,6 +487,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-smart-dumb',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['smart-dumb'],
     scenario:
       'A presentational list starts injecting the Ordering facade and HttpClient. What’s wrong?',
@@ -475,6 +504,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-facade',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['facades', 'application'],
     scenario:
       'Why introduce a facade (or feature service) in a frontend vertical?',
@@ -491,6 +521,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-feature-service-stores',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['facades', 'state'],
     scenario:
       'Two lightweight stores must collaborate for one screen. Preferred pattern?',
@@ -507,6 +538,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-view-model',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['view-model', 'data'],
     scenario:
       'Domain entities aren’t screen-shaped. DDD-friendly frontend move?',
@@ -523,6 +555,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-entity-vs-vo',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['entities', 'value-objects'],
     scenario:
       'On the client, Money(amount, currency) should compare by value; Customer by id. Classification?',
@@ -539,6 +572,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-aggregate',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['aggregates'],
     scenario:
       'Order + OrderLines must stay consistent when editing a cart client-side. Aggregate idea?',
@@ -555,6 +589,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-repository-client',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['repositories'],
     scenario:
       'What is a sensible client-side “repository” role?',
@@ -571,6 +606,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-domain-events-fe',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['domain-events'],
     scenario:
       'Booking publishes TicketCancelled; Boarding must update its passenger list. Coupling style?',
@@ -587,6 +623,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-core-domain-priority',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['core-domain'],
     scenario:
       'You have limited UI capacity. Evans-aligned prioritization?',
@@ -603,6 +640,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-not-cookbook',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['principles'],
     scenario:
       'A lead wants a rigid checklist that “guarantees DDD.” Better mindset?',
@@ -619,6 +657,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-fp-adaption',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['tactical-design', 'fp'],
     scenario:
       'Can Frontend DDD use immutable data + pure functions instead of classic mutable entities?',
@@ -635,6 +674,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-microfrontends',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['micro-frontends', 'strategic-design'],
     scenario:
       'How does Strategic Design relate to micro-frontends?',
@@ -651,6 +691,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-modulith-first',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['modulith', 'micro-frontends'],
     scenario:
       'Before jumping to micro-frontends, a DDD-aligned step is often…',
@@ -667,6 +708,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-public-api',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['boundaries', 'api'],
     scenario:
       'Domain A needs a tiny bit of Domain B. Safest monorepo practice?',
@@ -683,6 +725,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-nx-tags',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['nx', 'boundaries'],
     scenario:
       'Nx tags like `scope:ordering` + `type:feature` primarily help…',
@@ -699,6 +742,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-overshare-util',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['shared', 'coupling'],
     scenario:
       'Most “domain” logic drifts into shared/util. Consequence?',
@@ -715,6 +759,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-client-model-not-dto',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['models', 'acl'],
     scenario:
       'API returns nested ERP DTOs with foreign naming. Frontend DDD preference?',
@@ -731,6 +776,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-invariants-ui',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['aggregates', 'validation'],
     scenario:
       'Business rule: an order cannot check out with zero lines. Where should the invariant live?',
@@ -747,6 +793,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-collaborative-modeling',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['collaborative-modeling'],
     scenario:
       'Besides Event Storming, Collaborative Modeling also includes formats like…',
@@ -763,6 +810,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-swimlanes',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['event-storming', 'heuristics'],
     scenario:
       'On an Event Storming board, swimlanes often help because…',
@@ -779,6 +827,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-cognitive-load',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['teams', 'verticals'],
     scenario:
       'A team owns Booking + Boarding + Catalog + ERP ACL + design system. Risk?',
@@ -795,6 +844,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-legacy-overlap',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['bounded-context', 'legacy'],
     scenario:
       'A legacy system overlaps several subdomains. Strategic Design note?',
@@ -811,6 +861,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-stable-api-versioning',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['context-mapping', 'api'],
     scenario:
       'Catalog’s public API for Ordering should be…',
@@ -827,6 +878,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-feature-not-reusable',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['feature', 'smart-dumb'],
     scenario:
       'Why aren’t smart feature components expected to be highly reusable?',
@@ -843,6 +895,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-state-in-data',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['state', 'data'],
     scenario:
       'When is putting state management in the data layer especially useful?',
@@ -859,6 +912,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-not-one-model',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['models'],
     scenario:
       'What’s wrong with one enterprise-wide frontend model “of the whole world”?',
@@ -875,6 +929,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-id-correlation',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['models', 'identity'],
     scenario:
       'CatalogProduct and ApprovalProduct differ but refer to the same item. How relate them?',
@@ -891,6 +946,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-bff-ownership',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['bff'],
     scenario:
       'Where does a BFF logically belong in a Frontend DDD setup?',
@@ -907,6 +963,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-communication-means',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['bounded-context', 'integration'],
     scenario:
       'Preferred communication between bounded contexts?',
@@ -923,6 +980,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-architect-role',
     track: 'frontend-ddd',
+    difficulty: 'senior',
     topics: ['process'],
     scenario:
       'In modern DDD-informed frontend architecture, the architect’s role is best described as…',
@@ -939,6 +997,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-refactor-boundaries',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['evolution'],
     scenario:
       'Initial context cuts feel wrong after three sprints. DDD-aligned response?',
@@ -955,6 +1014,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-cqrs-optional',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['cqrs', 'tactical-design'],
     scenario:
       'Are CQRS and event sourcing required to claim Frontend DDD?',
@@ -971,6 +1031,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-ui-no-backend',
     track: 'frontend-ddd',
+    difficulty: 'mid',
     topics: ['presentational', 'boundaries'],
     scenario:
       'Why block ui libraries from accessing the backend?',
@@ -987,6 +1048,7 @@ export const frontendDddQuestions: Question[] = [
   {
     id: 'fddd-matrix-tailoring',
     track: 'frontend-ddd',
+    difficulty: 'junior',
     topics: ['architecture-matrix'],
     scenario:
       'Must every project keep feature/ui/data/util exactly as published?',

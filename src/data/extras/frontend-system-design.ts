@@ -5,6 +5,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-clarify-scope',
     track: 'frontend-system-design',
+    difficulty: 'senior',
     topics: ['process', 'requirements'],
     scenario:
       'In a frontend system design interview you are asked to “design Instagram.” Best first move?',
@@ -21,6 +22,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-mvp-feed',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['feeds', 'mvp'],
     scenario:
       'Designing a social feed: which client concern is most central for v1 UX?',
@@ -37,6 +39,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-csr-ssr',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['rendering', 'ssr'],
     scenario:
       'A content-heavy marketing site needs SEO and fast first paint; an authenticated app shell is highly interactive. Rendering strategy?',
@@ -53,6 +56,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-bff',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['api', 'bff'],
     scenario:
       'The SPA must call 12 microservices to render one screen, causing waterfalls and overfetch. Common frontend-aligned pattern?',
@@ -69,6 +73,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-rest-graphql',
     track: 'frontend-system-design',
+    difficulty: 'senior',
     topics: ['api'],
     scenario:
       'When is GraphQL often attractive for frontend teams versus REST?',
@@ -85,6 +90,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-pagination',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['data-loading', 'feeds'],
     scenario:
       'Infinite scroll feed: offset pagination breaks when new items insert at the top. Prefer?',
@@ -101,6 +107,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-cache-layers',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['caching'],
     scenario:
       'Name client caching layers you might combine in a large SPA.',
@@ -117,6 +124,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-stale-while-revalidate',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['caching', 'ux'],
     scenario:
       'Profile page should feel instant on repeat visits but still update. UX/data pattern?',
@@ -133,6 +141,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-optimistic-ui',
     track: 'frontend-system-design',
+    difficulty: 'senior',
     topics: ['ux', 'consistency'],
     scenario:
       'Like button should feel instant. Design risk to plan for?',
@@ -149,6 +158,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-realtime',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['realtime'],
     scenario:
       'Collaborative presence and live comments: transport options and a practical default discussion point?',
@@ -165,6 +175,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-offline',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['offline', 'sync'],
     scenario:
       'Field app must create records offline then sync. Core client design pieces?',
@@ -181,6 +192,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-auth-tokens',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['security', 'auth'],
     scenario:
       'SPA auth token storage debate: localStorage XSS vs cookie CSRF. Balanced approach often discussed?',
@@ -197,6 +209,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-rbac-ui',
     track: 'frontend-system-design',
+    difficulty: 'senior',
     topics: ['security', 'authorization'],
     scenario:
       'Admin UI hides buttons via CSS for non-admins. Why is that insufficient?',
@@ -213,6 +226,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-feature-flags',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['experimentation', 'release'],
     scenario:
       'How do feature flags change frontend architecture?',
@@ -229,6 +243,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-design-system',
     track: 'frontend-system-design',
+    difficulty: 'senior',
     topics: ['design-system', 'architecture'],
     scenario:
       'Many product teams share UI. Design-system distribution concerns?',
@@ -245,6 +260,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-microfrontends',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['architecture', 'mfe'],
     scenario:
       'When might micro-frontends help — and what’s a key risk?',
@@ -261,6 +277,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-monorepo',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['architecture', 'tooling'],
     scenario:
       'Why do large frontend orgs use monorepos (Nx/Turborepo/etc.)?',
@@ -277,6 +294,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-code-splitting',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['performance', 'loading'],
     scenario:
       'Large SPA initial load is slow. Architectural loading technique?',
@@ -293,6 +311,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-perf-budgets',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['performance', 'process'],
     scenario:
       'How do you keep frontend performance from regressing across teams?',
@@ -309,6 +328,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-error-reporting',
     track: 'frontend-system-design',
+    difficulty: 'senior',
     topics: ['observability'],
     scenario:
       'Production SPA fails silently for some users. What client observability baseline?',
@@ -325,6 +345,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-i18n',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['i18n'],
     scenario:
       'Global product: i18n architecture discussion points?',
@@ -341,6 +362,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-a11y-architecture',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['accessibility', 'architecture'],
     scenario:
       'How does accessibility show up in frontend system design (not just components)?',
@@ -357,6 +379,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-image-platform',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['media', 'performance'],
     scenario:
       'Marketplace with millions of images: client/platform design?',
@@ -373,6 +396,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-search-typeahead',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['search', 'ux'],
     scenario:
       'Design typeahead search at scale. Key client behaviors?',
@@ -389,6 +413,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-form-wizard',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['forms', 'state'],
     scenario:
       'Multi-step checkout wizard design concerns?',
@@ -405,6 +430,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-upload',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['uploads', 'reliability'],
     scenario:
       'Large video uploads on flaky mobile networks. Client design?',
@@ -421,6 +447,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-notifications',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['notifications', 'realtime'],
     scenario:
       'In-app notification center design?',
@@ -437,6 +464,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-editor',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['editors', 'collaboration'],
     scenario:
       'Design a collaborative document editor client (high level). Topics to cover?',
@@ -453,6 +481,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-dashboard',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['dashboards', 'data'],
     scenario:
       'Ops dashboard with many widgets and partial failures. Architecture approach?',
@@ -469,6 +498,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-map',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['maps', 'performance'],
     scenario:
       'Map with tens of thousands of points. Client strategy?',
@@ -485,6 +515,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-chat',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['chat', 'realtime'],
     scenario:
       'Chat app client: message list virtualization matters because?',
@@ -501,6 +532,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-state-ownership',
     track: 'frontend-system-design',
+    difficulty: 'senior',
     topics: ['state'],
     scenario:
       'How do you decide local UI state vs global/shared store?',
@@ -517,6 +549,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-normalization',
     track: 'frontend-system-design',
+    difficulty: 'senior',
     topics: ['state', 'data'],
     scenario:
       'Nested API entities duplicate across screens. Client data modeling approach?',
@@ -533,6 +566,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-idempotency',
     track: 'frontend-system-design',
+    difficulty: 'senior',
     topics: ['reliability', 'api'],
     scenario:
       'Pay button retries after a timeout — user might be charged twice. Frontend/backend contract?',
@@ -549,6 +583,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-rate-limit-ux',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['ux', 'api'],
     scenario:
       'API returns 429. Good client behavior?',
@@ -565,6 +600,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-multi-tab',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['sync', 'browser'],
     scenario:
       'Logout in one tab should affect others. Mechanism options?',
@@ -581,6 +617,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-seo-spa',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['seo', 'ssr'],
     scenario:
       'Public SPA product pages need link previews and SEO. Design lever?',
@@ -597,6 +634,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-cdn-static',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['delivery', 'caching'],
     scenario:
       'Static assets deploy strategy for global users?',
@@ -613,6 +651,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-env-config',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['config', 'security'],
     scenario:
       'Frontend needs environment-specific API bases. Safe approach?',
@@ -629,6 +668,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-testing-strategy',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['testing', 'architecture'],
     scenario:
       'Test strategy for a large frontend system?',
@@ -645,6 +685,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-ci-cd',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['delivery'],
     scenario:
       'Frontend delivery pipeline essentials?',
@@ -661,6 +702,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-module-boundaries',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['architecture'],
     scenario:
       'How do you prevent a frontend monolith from rotting?',
@@ -677,6 +719,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-accessibility-nav',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['accessibility', 'spa'],
     scenario:
       'SPA route transitions must be designed for screen reader users. Include what?',
@@ -693,6 +736,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-degraded-mode',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['resilience', 'ux'],
     scenario:
       'A third-party recommendations widget is down. System design expectation?',
@@ -709,6 +753,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-ab-testing',
     track: 'frontend-system-design',
+    difficulty: 'senior',
     topics: ['experimentation'],
     scenario:
       'A/B testing architecture on the client should consider?',
@@ -725,6 +770,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-localization-format',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['i18n'],
     scenario:
       'Currency/date formatting across locales belongs where in the design?',
@@ -741,6 +787,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-security-xss',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['security'],
     scenario:
       'Rich text rendering from users: safe design?',
@@ -757,6 +804,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-performance-mobile',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['performance', 'mobile'],
     scenario:
       'Design for mid-tier Android + flaky networks. What changes in your plan?',
@@ -773,6 +821,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-capacity-client',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['scale'],
     scenario:
       '“Scale” in frontend system design often means what (beyond servers)?',
@@ -789,6 +838,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-tradeoff-talk',
     track: 'frontend-system-design',
+    difficulty: 'senior',
     topics: ['process'],
     scenario:
       'Interviewers reward what in frontend system design answers?',
@@ -805,6 +855,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-edge-rendering',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['rendering', 'edge'],
     scenario:
       'When might edge rendering/SSR help a frontend architecture?',
@@ -821,6 +872,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-web-workers',
     track: 'frontend-system-design',
+    difficulty: 'mid',
     topics: ['performance', 'architecture'],
     scenario:
       'Heavy client-side parsing blocks UI. Architectural offload?',
@@ -837,6 +889,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-plugin-sandbox',
     track: 'frontend-system-design',
+    difficulty: 'junior',
     topics: ['extensibility', 'security'],
     scenario:
       'Third-party plugins render UI inside your product. Design priority?',
@@ -853,6 +906,7 @@ export const frontendSystemDesignQuestions: Question[] = [
   {
     id: 'fsd-migration',
     track: 'frontend-system-design',
+    difficulty: 'senior',
     topics: ['architecture', 'migration'],
     scenario:
       'Migrating a legacy jQuery app to a modern SPA framework — sensible strategy?',

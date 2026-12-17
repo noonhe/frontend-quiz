@@ -5,6 +5,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-store-select',
     track: 'ngrx',
+    difficulty: 'senior',
     topics: ['store', 'selectors'],
     scenario:
       'A component needs a slice of state reactively. Idiomatic read API?',
@@ -21,6 +22,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-dispatch-component',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['actions', 'components'],
     scenario:
       'User clicks Refresh. Who should create and dispatch the action?',
@@ -37,6 +39,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-reducer-map',
     track: 'ngrx',
+    difficulty: 'senior',
     topics: ['reducers'],
     scenario:
       'Modern reducers use `createReducer` + `on(action, (state, props) => ...)`. Why prefer that over switch statements?',
@@ -53,6 +56,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-action-group',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['actions'],
     scenario:
       'A feature has many related actions sharing a source category. Helper?',
@@ -69,6 +73,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-effect-of-type',
     track: 'ngrx',
+    difficulty: 'senior',
     topics: ['effects'],
     scenario:
       'An effect should handle only `loadProducts` actions from `actions$`. Operator?',
@@ -85,6 +90,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-effect-concatlatest',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['effects', 'rxjs'],
     scenario:
       'An effect needs the latest token from the store when an action arrives. Pattern?',
@@ -101,6 +107,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-provide-effects',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['effects', 'di'],
     scenario:
       'Standalone app registers feature effects. API?',
@@ -117,6 +124,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-entity-selectors',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['entity', 'selectors'],
     scenario:
       'After `createEntityAdapter`, you want `selectAll` and `selectEntities`. Source?',
@@ -133,6 +141,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-entity-upsert',
     track: 'ngrx',
+    difficulty: 'senior',
     topics: ['entity'],
     scenario:
       'HTTP returns products that may be new or existing. Adapter method?',
@@ -149,6 +158,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-router-store',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['router-store'],
     scenario:
       'You want navigation actions/state in the Store for serialization and effects. Package?',
@@ -165,6 +175,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-component-store',
     track: 'ngrx',
+    difficulty: 'senior',
     topics: ['component-store'],
     scenario:
       'A complex widget needs local reactive state with effects but not global Store. Option?',
@@ -181,6 +192,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-component-store-updater',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['component-store'],
     scenario:
       'In ComponentStore, immutable updates are typically done via?',
@@ -197,6 +209,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-signal-store-with-state',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['signal-store'],
     scenario:
       'SignalStore feature state declaration helper?',
@@ -213,6 +226,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-signal-store-rx-method',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['signal-store', 'rxjs'],
     scenario:
       'SignalStore needs to react to a stream of search terms with switchMap HTTP. API style?',
@@ -229,6 +243,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-meta-reducers',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['meta-reducers'],
     scenario:
       'You want a cross-cutting logger around every action/state transition. Mechanism?',
@@ -245,6 +260,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-runtime-checks',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['immutability', 'tooling'],
     scenario:
       'Dev builds freeze state/actions to catch mutations early. Feature?',
@@ -261,6 +277,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-select-signal',
     track: 'ngrx',
+    difficulty: 'senior',
     topics: ['signals', 'store'],
     scenario:
       'You prefer signals in the template over async pipe for a store slice. API?',
@@ -277,6 +294,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-eager-vs-lazy-state',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['features'],
     scenario:
       'Feature state should load with a lazy route, not at app start. Approach?',
@@ -293,6 +311,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-action-creators-props',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['actions', 'typing'],
     scenario:
       'An action carries `error: unknown`. How to type the payload?',
@@ -309,6 +328,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-empty-props',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['actions'],
     scenario:
       'A logout action has no payload. Creator helper?',
@@ -325,6 +345,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-effect-error-handling',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['effects', 'error-handling'],
     scenario:
       'Inner HTTP fails and the effect dies forever after one error. Fix?',
@@ -341,6 +362,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-optimistic-update',
     track: 'ngrx',
+    difficulty: 'senior',
     topics: ['architecture', 'ux'],
     scenario:
       'UI updates the list before the server confirms, then reverts on failure. Pattern name?',
@@ -357,6 +379,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-normalization',
     track: 'ngrx',
+    difficulty: 'senior',
     topics: ['entity', 'architecture'],
     scenario:
       'Nested API `{users:[{id, posts:[{id,...}]}]}` duplicates posts in state. Prefer?',
@@ -373,6 +396,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-selector-composition',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['selectors'],
     scenario:
       '`selectVisibleTodos` depends on `selectTodos` and `selectFilter`. How?',
@@ -389,6 +413,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-devtools-instrument',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['devtools'],
     scenario:
       'Time-travel debugging stopped working after production config reused in local. Likely cause?',
@@ -405,6 +430,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-action-sanity',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['actions', 'architecture'],
     scenario:
       'An action is named `SetState` with the entire store snapshot as payload from a component. Why is that a smell?',
@@ -421,6 +447,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-feature-selector',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['selectors'],
     scenario:
       'You need a typed selector for the `products` feature slice root. Helper?',
@@ -437,6 +464,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-onload-dispatch',
     track: 'ngrx',
+    difficulty: 'senior',
     topics: ['components', 'lifecycle'],
     scenario:
       'Where should `loadProducts` be dispatched when opening a page?',
@@ -453,6 +481,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-testing-mockstore',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['testing'],
     scenario:
       'Unit testing a component that selects from Store. Common utility?',
@@ -469,6 +498,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-testing-effects',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['testing', 'effects'],
     scenario:
       'Effect unit tests often use marble diagrams / `provideMockActions`. Why?',
@@ -485,6 +515,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-live-vs-snapshot',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['store'],
     scenario:
       'You need a one-time snapshot of state in a guard vs ongoing updates in a container. APIs?',
@@ -501,6 +532,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-slice-ownership',
     track: 'ngrx',
+    difficulty: 'mid',
     topics: ['architecture'],
     scenario:
       'Two features keep rewriting the same `user` slice ad hoc. Design guidance?',
@@ -517,6 +549,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-effect-non-dispatch',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['effects'],
     scenario:
       'Analytics effect should run on every `pageView` without returning actions. Config?',
@@ -533,6 +566,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-serializer',
     track: 'ngrx',
+    difficulty: 'junior',
     topics: ['router-store'],
     scenario:
       'Router-store dumps huge route objects into state. What helps keep state serializable/small?',
@@ -549,6 +583,7 @@ export const ngrxExtra: Question[] = [
   {
     id: 'ngrx-seed-initial',
     track: 'ngrx',
+    difficulty: 'senior',
     topics: ['reducers'],
     scenario:
       'Feature reducer needs a typed initial state. Where is it defined?',

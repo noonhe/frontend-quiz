@@ -1,5 +1,7 @@
 import { questions } from '../data/questions';
 import type {
+  Difficulty,
+  DifficultyFilter,
   MissedQuestion,
   Question,
   QuizConfig,
@@ -7,6 +9,7 @@ import type {
   QuizTrack,
   TopicScore,
 } from './types';
+import { DIFFICULTY_LABELS } from './types';
 
 function shuffle<T>(items: T[]): T[] {
   const copy = [...items];
@@ -17,48 +20,130 @@ function shuffle<T>(items: T[]): T[] {
   return copy;
 }
 
-export function filterQuestions(track: QuizTrack): Question[] {
-  if (track === 'mixed') {
-    return [...questions];
+export function filterQuestions(
+  track: QuizTrack,
+  difficulty: DifficultyFilter = 'all',
+): Question[] {
+  let pool =
+    track === 'mixed' ? [...questions] : questions.filter((q) => q.track === track);
+  if (difficulty !== 'all') {
+    pool = pool.filter((q) => q.difficulty === difficulty);
   }
-  return questions.filter((q) => q.track === track);
+  return pool;
 }
 
-export function availableCount(track: QuizTrack): number {
-  return filterQuestions(track).length;
+export function availableCount(
+  track: QuizTrack,
+  difficulty: DifficultyFilter = 'all',
+): number {
+  return filterQuestions(track, difficulty).length;
+}
+
+/** Prefer a balanced junior/mid/senior mix when difficulty filter is "all". */
+function takeBalanced(pool: Question[], size: number): Question[] {
+  if (size >= pool.length) {
+    return shuffle(pool);
+  }
+
+  const buckets: Record<Difficulty, Question[]> = {
+    junior: shuffle(pool.filter((q) => q.difficulty === 'junior')),
+    mid: shuffle(pool.filter((q) => q.difficulty === 'mid')),
+    senior: shuffle(pool.filter((q) => q.difficulty === 'senior')),
+  };
+
+  const order: Difficulty[] = ['junior', 'mid', 'senior'];
+  const picked: Question[] = [];
+  const indexes: Record<Difficulty, number> = {
+    junior: 0,
+    mid: 0,
+    senior: 0,
+  };
+
+  let guard = 0;
+  while (picked.length < size && guard < size * 4) {
+    guard += 1;
+    let progressed = false;
+    for (const level of order) {
+      if (picked.length >= size) {
+        break;
+      }
+      const bucket = buckets[level];
+      const i = indexes[level];
+      if (i < bucket.length) {
+        picked.push(bucket[i]);
+        indexes[level] = i + 1;
+        progressed = true;
+      }
+    }
+    if (!progressed) {
+      break;
+    }
+  }
+
+  if (picked.length < size) {
+    const used = new Set(picked.map((q) => q.id));
+    for (const question of shuffle(pool)) {
+      if (picked.length >= size) {
+        break;
+      }
+      if (!used.has(question.id)) {
+        picked.push(question);
+      }
+    }
+  }
+
+  return shuffle(picked);
 }
 
 export function buildQuiz(config: QuizConfig): Question[] {
-  const pool = filterQuestions(config.track);
-  const shuffled = shuffle(pool);
+  const pool = filterQuestions(config.track, config.difficulty);
   const length =
     config.length === 'all'
-      ? shuffled.length
-      : Math.min(config.length, shuffled.length);
-  return shuffled.slice(0, length);
+      ? pool.length
+      : Math.min(config.length, pool.length);
+
+  if (config.difficulty === 'all') {
+    return takeBalanced(pool, length);
+  }
+  return shuffle(pool).slice(0, length);
 }
 
 /** Questions that touch any of the given subject tags (weak-spot drill). */
-export function questionsForTopics(topics: string[]): Question[] {
+export function questionsForTopics(
+  topics: string[],
+  difficulty: DifficultyFilter = 'all',
+): Question[] {
   const topicSet = new Set(topics);
   if (topicSet.size === 0) {
     return [];
   }
-  return questions.filter((q) => q.topics.some((topic) => topicSet.has(topic)));
+  return questions.filter((q) => {
+    if (!q.topics.some((topic) => topicSet.has(topic))) {
+      return false;
+    }
+    return difficulty === 'all' || q.difficulty === difficulty;
+  });
 }
 
-export function availableWeakSpotCount(topics: string[]): number {
-  return questionsForTopics(topics).length;
+export function availableWeakSpotCount(
+  topics: string[],
+  difficulty: DifficultyFilter = 'all',
+): number {
+  return questionsForTopics(topics, difficulty).length;
 }
 
 export function buildWeakSpotQuiz(
   topics: string[],
   length: QuizConfig['length'] = 'all',
+  difficulty: DifficultyFilter = 'all',
 ): Question[] {
-  const shuffled = shuffle(questionsForTopics(topics));
+  const pool = questionsForTopics(topics, difficulty);
   const size =
-    length === 'all' ? shuffled.length : Math.min(length, shuffled.length);
-  return shuffled.slice(0, size);
+    length === 'all' ? pool.length : Math.min(length, pool.length);
+  if (difficulty === 'all') {
+    return takeBalanced(pool, size);
+  }
+  return shuffle(pool).slice(0, size);
 }
 
 export function scoreQuiz(
@@ -123,4 +208,8 @@ export function formatTopicLabel(topic: string): string {
     .split('-')
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(' ');
+}
+
+export function formatDifficultyLabel(difficulty: Difficulty): string {
+  return DIFFICULTY_LABELS[difficulty];
 }

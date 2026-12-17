@@ -6,6 +6,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-box-content-border',
     track: 'css',
+    difficulty: 'senior',
     topics: ['box-model'],
     scenario:
       'A card is `width: 300px` with `padding: 20px` and `border: 2px solid`. With default `content-box`, what is the total outer width?',
@@ -22,6 +23,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-box-border-box',
     track: 'css',
+    difficulty: 'senior',
     topics: ['box-model'],
     scenario:
       'Why do many codebases set `*, *::before, *::after { box-sizing: border-box; }`?',
@@ -38,6 +40,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-box-margin-collapse',
     track: 'css',
+    difficulty: 'mid',
     topics: ['box-model', 'margins'],
     scenario:
       'Two stacked block paragraphs have `margin-bottom: 24px` and `margin-top: 24px`. The gap looks like 24px, not 48px. Why?',
@@ -54,6 +57,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-box-margin-collapse-fix',
     track: 'css',
+    difficulty: 'senior',
     topics: ['box-model', 'margins'],
     scenario:
       'You need a reliable gap between stacked cards without collapse surprises. Practical approaches?',
@@ -70,6 +74,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-box-min-height-auto',
     track: 'css',
+    difficulty: 'mid',
     topics: ['box-model', 'sizing'],
     scenario:
       'A flex child with long content won’t shrink below its content size. Which property is often involved?',
@@ -86,6 +91,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-box-overflow',
     track: 'css',
+    difficulty: 'mid',
     topics: ['box-model', 'overflow'],
     scenario:
       'Content spills out of a fixed-height panel. Which property clips or scrolls it?',
@@ -102,6 +108,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-box-replaced',
     track: 'css',
+    difficulty: 'junior',
     topics: ['box-model', 'images'],
     scenario:
       'Why can sizing an `<img>` feel different from sizing a `<div>`?',
@@ -118,6 +125,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-box-outline-vs-border',
     track: 'css',
+    difficulty: 'junior',
     topics: ['box-model', 'focus'],
     scenario:
       'Focus rings often use `outline` instead of `border`. Key layout difference?',
@@ -136,6 +144,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-spec-id-vs-class',
     track: 'css',
+    difficulty: 'mid',
     topics: ['specificity', 'cascade'],
     scenario:
       '`#app .btn { color: red }` vs `.btn { color: blue }`. Which color wins (same importance/origin)?',
@@ -152,6 +161,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-spec-important',
     track: 'css',
+    difficulty: 'mid',
     topics: ['specificity', 'cascade'],
     scenario:
       'A teammate “fixes” overrides with `!important` everywhere. Main cascade risk?',
@@ -168,6 +178,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-cascade-layers',
     track: 'css',
+    difficulty: 'senior',
     topics: ['cascade', 'new-features'],
     scenario:
       'You want third-party CSS to lose to your utilities without endless specificity wars. Modern feature?',
@@ -184,6 +195,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-cascade-order',
     track: 'css',
+    difficulty: 'mid',
     topics: ['cascade'],
     scenario:
       'Two rules have identical specificity and importance. Which wins?',
@@ -200,6 +212,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-inheritance',
     track: 'css',
+    difficulty: 'junior',
     topics: ['cascade', 'inheritance'],
     scenario:
       '`color` inherits; `margin` does not. How do you force inheritance for a non-inherited property?',
@@ -216,6 +229,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-unset-revert',
     track: 'css',
+    difficulty: 'senior',
     topics: ['cascade', 'new-features'],
     scenario:
       'Difference between `unset` and `revert` at a high level?',
@@ -232,6 +246,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-specificity-attribute',
     track: 'css',
+    difficulty: 'senior',
     topics: ['specificity'],
     scenario:
       'Does `[type="text"]` count like a class or like an element for specificity?',
@@ -248,6 +263,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-specificity-pseudo-element',
     track: 'css',
+    difficulty: 'junior',
     topics: ['specificity'],
     scenario:
       '`div::before` — `::before` contributes to which specificity bucket?',
@@ -264,6 +280,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-where-specificity',
     track: 'css',
+    difficulty: 'junior',
     topics: ['specificity', 'new-features'],
     scenario:
       'Why use `:where(.btn)` in a design system?',
@@ -280,6 +297,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-is-specificity',
     track: 'css',
+    difficulty: 'mid',
     topics: ['specificity', 'new-features'],
     scenario:
       '`:is(h1, #title)` specificity equals what?',
@@ -298,6 +316,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-flex-1',
     track: 'css',
+    difficulty: 'mid',
     topics: ['layout', 'flexbox'],
     scenario:
       '`flex: 1` on a child is commonly understood as?',
@@ -314,6 +333,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-flex-wrap',
     track: 'css',
+    difficulty: 'senior',
     topics: ['layout', 'flexbox'],
     scenario:
       'Flex items overflow the row instead of wrapping. Likely missing?',
@@ -330,6 +350,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-flex-gap',
     track: 'css',
+    difficulty: 'mid',
     topics: ['layout', 'flexbox'],
     scenario:
       'Preferable modern way to space flex children evenly without margin hacks?',
@@ -346,6 +367,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-grid-template',
     track: 'css',
+    difficulty: 'junior',
     topics: ['layout', 'grid'],
     scenario:
       'Two columns: sidebar 240px, main fills the rest. Idiomatic grid?',
@@ -362,6 +384,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-grid-minmax',
     track: 'css',
+    difficulty: 'mid',
     topics: ['layout', 'grid'],
     scenario:
       'Responsive card grid without media queries — common pattern?',
@@ -378,6 +401,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-grid-vs-flex',
     track: 'css',
+    difficulty: 'mid',
     topics: ['layout'],
     scenario:
       'When is Grid usually a better fit than Flexbox?',
@@ -394,6 +418,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-layout-bfc',
     track: 'css',
+    difficulty: 'mid',
     topics: ['layout', 'box-model'],
     scenario:
       'A parent collapses around floated children (height 0). Classic fix creating a BFC?',
@@ -410,6 +435,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-layout-center',
     track: 'css',
+    difficulty: 'senior',
     topics: ['layout', 'flexbox'],
     scenario:
       'Center a single child both horizontally and vertically in a full viewport section?',
@@ -426,6 +452,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-layout-holy-grail',
     track: 'css',
+    difficulty: 'mid',
     topics: ['layout', 'grid'],
     scenario:
       'Header/footer + two sidebars + main (“holy grail”) is most straightforward today with?',
@@ -442,6 +469,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-subgrid',
     track: 'css',
+    difficulty: 'mid',
     topics: ['layout', 'grid', 'new-features'],
     scenario:
       'Nested cards should align to the parent grid’s columns. Feature?',
@@ -460,6 +488,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-pos-relative-absolute',
     track: 'css',
+    difficulty: 'senior',
     topics: ['positioning'],
     scenario:
       'An absolutely positioned badge is placed relative to a card. What must the card establish?',
@@ -476,6 +505,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-pos-fixed',
     track: 'css',
+    difficulty: 'junior',
     topics: ['positioning'],
     scenario:
       '`position: fixed` sticks to the viewport unless what transforms the containing block?',
@@ -492,6 +522,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-pos-sticky',
     track: 'css',
+    difficulty: 'mid',
     topics: ['positioning'],
     scenario:
       '`position: sticky` header doesn’t stick. Common causes?',
@@ -508,6 +539,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-pos-static',
     track: 'css',
+    difficulty: 'senior',
     topics: ['positioning'],
     scenario:
       '`top`/`left` on a `position: static` element do what?',
@@ -524,6 +556,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-pos-inset',
     track: 'css',
+    difficulty: 'mid',
     topics: ['positioning', 'new-features'],
     scenario:
       'Shorthand for `top/right/bottom/left`?',
@@ -540,6 +573,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-pos-absolute-fill',
     track: 'css',
+    difficulty: 'senior',
     topics: ['positioning'],
     scenario:
       'Stretch an absolute overlay to cover a relative parent?',
@@ -558,6 +592,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-z-stacking-context',
     track: 'css',
+    difficulty: 'junior',
     topics: ['z-index', 'positioning'],
     scenario:
       'A child with `z-index: 9999` still paints under a sibling parent’s descendant. Likely reason?',
@@ -574,6 +609,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-z-creates-context',
     track: 'css',
+    difficulty: 'senior',
     topics: ['z-index'],
     scenario:
       'Which commonly creates a new stacking context?',
@@ -590,6 +626,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-z-auto',
     track: 'css',
+    difficulty: 'mid',
     topics: ['z-index'],
     scenario:
       '`z-index` on a non-positioned flex item — can it apply?',
@@ -606,6 +643,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-z-isolation',
     track: 'css',
+    difficulty: 'senior',
     topics: ['z-index', 'new-features'],
     scenario:
       'You want a component root to form a stacking context without opacity tricks. Property?',
@@ -622,6 +660,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-z-modal',
     track: 'css',
+    difficulty: 'junior',
     topics: ['z-index', 'positioning'],
     scenario:
       'Modal overlays fight dropdowns across the app. Architectural CSS approach?',
@@ -640,6 +679,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-units-em-rem',
     track: 'css',
+    difficulty: 'mid',
     topics: ['units'],
     scenario:
       'Difference between `em` and `rem`?',
@@ -656,6 +696,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-units-vh-dvh',
     track: 'css',
+    difficulty: 'junior',
     topics: ['units', 'new-features'],
     scenario:
       'Mobile browser chrome makes `100vh` sections jump. Newer units?',
@@ -672,6 +713,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-units-ch',
     track: 'css',
+    difficulty: 'junior',
     topics: ['units'],
     scenario:
       'A readable measure for paragraph `max-width` often uses which unit?',
@@ -688,6 +730,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-units-percent-height',
     track: 'css',
+    difficulty: 'mid',
     topics: ['units', 'auto-height'],
     scenario:
       '`height: 100%` on a child fails to fill the viewport. Common reason?',
@@ -704,6 +747,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-units-vmin',
     track: 'css',
+    difficulty: 'junior',
     topics: ['units'],
     scenario:
       '`vmin` is?',
@@ -720,6 +764,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-units-cq',
     track: 'css',
+    difficulty: 'mid',
     topics: ['units', 'new-features'],
     scenario:
       'Container query length units like `cqi`/`cqb` relate to what?',
@@ -736,6 +781,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-units-fr',
     track: 'css',
+    difficulty: 'mid',
     topics: ['units', 'grid'],
     scenario:
       'What does `1fr` mean in CSS Grid?',
@@ -752,6 +798,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-units-calc',
     track: 'css',
+    difficulty: 'mid',
     topics: ['units'],
     scenario:
       '`width: calc(100% - 2rem)` is useful because?',
@@ -770,6 +817,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-auto-height-percent',
     track: 'css',
+    difficulty: 'mid',
     topics: ['auto-height', 'units'],
     scenario:
       'Parent height is `auto` based on content; child sets `height: 50%`. Result typically?',
@@ -786,6 +834,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-auto-height-abs',
     track: 'css',
+    difficulty: 'junior',
     topics: ['auto-height', 'positioning'],
     scenario:
       'Absolutely positioned children don’t contribute to parent height. Parent collapses. Fix patterns?',
@@ -802,6 +851,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-auto-height-aspect',
     track: 'css',
+    difficulty: 'mid',
     topics: ['auto-height', 'images'],
     scenario:
       'How do you reserve height for a responsive image before it loads (limit CLS)?',
@@ -818,6 +868,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-auto-height-flex-scroll',
     track: 'css',
+    difficulty: 'junior',
     topics: ['auto-height', 'flexbox'],
     scenario:
       'A flex column: header fixed, body should scroll. Body won’t scroll and grows forever. Fix?',
@@ -834,6 +885,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-auto-height-grid-1fr',
     track: 'css',
+    difficulty: 'junior',
     topics: ['auto-height', 'grid'],
     scenario:
       'Grid row `1fr` doesn’t fill the screen. Often missing?',
@@ -850,6 +902,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-auto-height-line-clamp',
     track: 'css',
+    difficulty: 'senior',
     topics: ['auto-height', 'overflow'],
     scenario:
       'Clamp a paragraph to 3 lines with ellipsis (common pattern)?',
@@ -866,6 +919,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-auto-height-img-parent',
     track: 'css',
+    difficulty: 'mid',
     topics: ['auto-height', 'images'],
     scenario:
       'Parent wrapped around an image collapses in some float layouts. Why historically?',
@@ -884,6 +938,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-anim-transform-opacity',
     track: 'css',
+    difficulty: 'mid',
     topics: ['animations', 'performance'],
     scenario:
       'For smooth UI motion, which properties are generally safest to animate?',
@@ -900,6 +955,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-anim-will-change',
     track: 'css',
+    difficulty: 'junior',
     topics: ['animations', 'performance'],
     scenario:
       '`will-change: transform` on hundreds of static cards — risk?',
@@ -916,6 +972,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-anim-keyframes',
     track: 'css',
+    difficulty: 'junior',
     topics: ['animations'],
     scenario:
       'A looping spinner uses `@keyframes`. Which property attaches it?',
@@ -932,6 +989,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-anim-transition-vs-animation',
     track: 'css',
+    difficulty: 'mid',
     topics: ['animations'],
     scenario:
       'Hover color fade vs continuous loader — which tools?',
@@ -948,6 +1006,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-anim-fill-mode',
     track: 'css',
+    difficulty: 'senior',
     topics: ['animations'],
     scenario:
       'After a one-shot animation, the element jumps back. Which property keeps the final keyframe?',
@@ -964,6 +1023,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-anim-prefers-reduced-motion',
     track: 'css',
+    difficulty: 'senior',
     topics: ['animations', 'accessibility'],
     scenario:
       'How should motion-heavy CSS respect users?',
@@ -980,6 +1040,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-anim-compositor',
     track: 'css',
+    difficulty: 'mid',
     topics: ['animations', 'performance'],
     scenario:
       'Animating `box-shadow` and `filter` heavily may still be costly because?',
@@ -996,6 +1057,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-anim-gpu',
     track: 'css',
+    difficulty: 'mid',
     topics: ['animations', 'performance'],
     scenario:
       'Why might `transform: translateZ(0)` historically “promote” layers (and why be careful)?',
@@ -1014,6 +1076,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-perf-contain',
     track: 'css',
+    difficulty: 'senior',
     topics: ['performance', 'new-features'],
     scenario:
       'Independent widgets cause style/layout work across the page. CSS containment helps how?',
@@ -1030,6 +1093,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-perf-content-visibility',
     track: 'css',
+    difficulty: 'junior',
     topics: ['performance', 'new-features'],
     scenario:
       'Long article with many offscreen sections — modern skip-rendering hint?',
@@ -1046,6 +1110,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-perf-selector',
     track: 'css',
+    difficulty: 'mid',
     topics: ['performance', 'cascade'],
     scenario:
       'Extremely deep selectors like `.a .b .c .d .e .f` across huge DOMs — concern?',
@@ -1062,6 +1127,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-perf-critical',
     track: 'css',
+    difficulty: 'senior',
     topics: ['performance'],
     scenario:
       'Huge CSS blocks first paint. Strategy?',
@@ -1078,6 +1144,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-perf-font-display',
     track: 'css',
+    difficulty: 'mid',
     topics: ['performance', 'fonts'],
     scenario:
       'Custom fonts cause invisible text then a jump. Helpful declaration?',
@@ -1094,6 +1161,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-perf-paint',
     track: 'css',
+    difficulty: 'junior',
     topics: ['performance'],
     scenario:
       'Changing class on a root element restyles the whole app. Architecture tip?',
@@ -1110,6 +1178,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-perf-images-css',
     track: 'css',
+    difficulty: 'junior',
     topics: ['performance', 'images'],
     scenario:
       'CSS `background-image` for a critical LCP hero — downside vs `<img>`?',
@@ -1128,6 +1197,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-img-object-fit',
     track: 'css',
+    difficulty: 'senior',
     topics: ['images'],
     scenario:
       'An image must cover a fixed box without distortion, cropping overflow. Property?',
@@ -1144,6 +1214,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-img-object-position',
     track: 'css',
+    difficulty: 'junior',
     topics: ['images'],
     scenario:
       'Covered image crops faces at the top. Adjust focal point with?',
@@ -1160,6 +1231,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-img-aspect-ratio',
     track: 'css',
+    difficulty: 'mid',
     topics: ['images', 'new-features'],
     scenario:
       'Modern property replacing many padding-hack aspect boxes?',
@@ -1176,6 +1248,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-img-responsive',
     track: 'css',
+    difficulty: 'mid',
     topics: ['images'],
     scenario:
       '`max-width: 100%; height: auto` on images helps how?',
@@ -1192,6 +1265,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-img-decoding',
     track: 'css',
+    difficulty: 'junior',
     topics: ['images', 'performance'],
     scenario:
       '`decoding="async"` on `<img>` hints what?',
@@ -1208,6 +1282,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-img-srcset-css',
     track: 'css',
+    difficulty: 'mid',
     topics: ['images'],
     scenario:
       'Can CSS alone replace `srcset` for art direction?',
@@ -1224,6 +1299,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-img-filter-cost',
     track: 'css',
+    difficulty: 'senior',
     topics: ['images', 'performance'],
     scenario:
       'Live `filter: blur(20px)` on a huge scrolling image gallery — concern?',
@@ -1242,6 +1318,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-new-container-queries',
     track: 'css',
+    difficulty: 'mid',
     topics: ['new-features', 'layout'],
     scenario:
       'A card should switch layout based on its container width, not the viewport. Feature?',
@@ -1258,6 +1335,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-new-has',
     track: 'css',
+    difficulty: 'junior',
     topics: ['new-features', 'cascade'],
     scenario:
       'Style a form label when its input is invalid without JS. Selector family?',
@@ -1274,6 +1352,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-new-color-mix',
     track: 'css',
+    difficulty: 'senior',
     topics: ['new-features'],
     scenario:
       'Create a hover color 20% toward white from a token without precomputing hex?',
@@ -1290,6 +1369,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-new-oklch',
     track: 'css',
+    difficulty: 'mid',
     topics: ['new-features'],
     scenario:
       'Why are teams moving brand tokens toward `oklch()`?',
@@ -1306,6 +1386,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-new-nesting',
     track: 'css',
+    difficulty: 'junior',
     topics: ['new-features'],
     scenario:
       'Native CSS nesting allows what?',
@@ -1322,6 +1403,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-new-scope',
     track: 'css',
+    difficulty: 'junior',
     topics: ['new-features'],
     scenario:
       '`@scope` helps with?',
@@ -1338,6 +1420,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-new-scroll-driven',
     track: 'css',
+    difficulty: 'senior',
     topics: ['new-features', 'animations'],
     scenario:
       'Animate progress tied to scroll without JS scroll listeners — emerging approach?',
@@ -1354,6 +1437,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-new-anchor',
     track: 'css',
+    difficulty: 'senior',
     topics: ['new-features', 'positioning'],
     scenario:
       'Position a tooltip relative to a trigger without JS measurement — developing feature set?',
@@ -1370,6 +1454,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-new-logical',
     track: 'css',
+    difficulty: 'senior',
     topics: ['new-features', 'units'],
     scenario:
       'For RTL-friendly spacing, prefer `margin-inline-start` over `margin-left` because?',
@@ -1386,6 +1471,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-new-popover',
     track: 'css',
+    difficulty: 'junior',
     topics: ['new-features'],
     scenario:
       'Top-layer UI like popovers gaining native HTML/CSS support relates to?',
@@ -1404,6 +1490,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-display-contents',
     track: 'css',
+    difficulty: 'mid',
     topics: ['layout'],
     scenario:
       '`display: contents` on a wrapper makes children participate in the parent’s layout as if the wrapper box disappeared. Caveat?',
@@ -1420,6 +1507,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-gap-vs-margin',
     track: 'css',
+    difficulty: 'junior',
     topics: ['layout'],
     scenario:
       'Why prefer `gap` over margins for list spacing in flex/grid?',
@@ -1436,6 +1524,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-overflow-anchor',
     track: 'css',
+    difficulty: 'junior',
     topics: ['performance', 'overflow'],
     scenario:
       'Chat inserts messages above and the scroll jumps. Related browser feature?',
@@ -1452,6 +1541,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-print',
     track: 'css',
+    difficulty: 'junior',
     topics: ['cascade'],
     scenario:
       'Hide navigation when printing?',
@@ -1468,6 +1558,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-specificity-inline',
     track: 'css',
+    difficulty: 'junior',
     topics: ['specificity'],
     scenario:
       'An inline `style=""` beats a `#id` rule (same importance). Why?',
@@ -1484,6 +1575,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-box-shadow-layout',
     track: 'css',
+    difficulty: 'mid',
     topics: ['box-model'],
     scenario:
       'Does `box-shadow` increase layout width like border?',
@@ -1500,6 +1592,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-grid-implicit',
     track: 'css',
+    difficulty: 'senior',
     topics: ['layout', 'grid'],
     scenario:
       'More items than defined tracks — grid creates what?',
@@ -1516,6 +1609,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-flex-order',
     track: 'css',
+    difficulty: 'mid',
     topics: ['layout', 'flexbox', 'accessibility'],
     scenario:
       'Using `order` to visually rearrange flex items — a11y concern?',
@@ -1532,6 +1626,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-position-sticky-table',
     track: 'css',
+    difficulty: 'mid',
     topics: ['positioning'],
     scenario:
       'Sticky table headers sometimes fail because?',
@@ -1548,6 +1643,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-z-transform-trap',
     track: 'css',
+    difficulty: 'junior',
     topics: ['z-index', 'positioning'],
     scenario:
       'A dropdown inside a `transform: translateZ(0)` card cannot escape over a neighboring card. Why?',
@@ -1564,6 +1660,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-box-padding-percent',
     track: 'css',
+    difficulty: 'mid',
     topics: ['box-model', 'units'],
     scenario:
       'Historically, percentage `padding-top` on a block resolved against which axis of the containing block?',
@@ -1580,6 +1677,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-cascade-origin',
     track: 'css',
+    difficulty: 'senior',
     topics: ['cascade'],
     scenario:
       'Author styles lose to a user `!important` style. Which cascade concept explains that?',
@@ -1596,6 +1694,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-layout-masonry',
     track: 'css',
+    difficulty: 'mid',
     topics: ['layout', 'new-features'],
     scenario:
       'Pinterest-like uneven-height columns without a JS library — CSS direction being standardized?',
@@ -1612,6 +1711,7 @@ export const cssQuestions: Question[] = [
   {
     id: 'css-anim-timeline-range',
     track: 'css',
+    difficulty: 'mid',
     topics: ['animations', 'new-features'],
     scenario:
       'With scroll-driven animations, what does tying an animation to a scroll timeline enable?',

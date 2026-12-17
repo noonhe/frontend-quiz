@@ -57,9 +57,21 @@ export const TRACK_SHORT: Record<Track, string> = {
   css: 'CSS',
 };
 
+export type Difficulty = 'junior' | 'mid' | 'senior';
+
+export type DifficultyFilter = Difficulty | 'all';
+
+export const DIFFICULTY_LABELS: Record<DifficultyFilter, string> = {
+  all: 'All levels',
+  junior: 'Junior',
+  mid: 'Mid',
+  senior: 'Senior',
+};
+
 export interface Question {
   id: string;
   track: Track;
+  difficulty: Difficulty;
   topics: string[];
   scenario: string;
   code?: string;
@@ -73,6 +85,7 @@ export type QuizLength = 20 | 40 | 60 | 'all';
 export interface QuizConfig {
   track: QuizTrack;
   length: QuizLength;
+  difficulty: DifficultyFilter;
 }
 
 export interface TopicScore {
