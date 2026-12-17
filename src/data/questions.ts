@@ -8,6 +8,7 @@ import { designTokensQuestions } from './extras/design-tokens';
 import { frontendDddQuestions } from './extras/frontend-ddd';
 import { frontendSystemDesignQuestions } from './extras/frontend-system-design';
 import { gitQuestions } from './extras/git';
+import { htmlSemanticsQuestions } from './extras/html-semantics';
 import { javascriptExtra } from './extras/javascript';
 import { networkingQuestions } from './extras/networking';
 import { ngrxExtra } from './extras/ngrx';
@@ -15,6 +16,7 @@ import { performanceQuestions } from './extras/performance';
 import { renderingQuestions } from './extras/rendering';
 import { rxjsExtra } from './extras/rxjs';
 import { securityQuestions } from './extras/security';
+import { testingQuestions } from './extras/testing';
 import { typescriptExtra } from './extras/typescript';
 
 const jsTsQuestions: Question[] = [
@@ -1520,5 +1522,7 @@ export const questions: Question[] = [
   ...securityQuestions,
   ...browserQuestions,
   ...designTokensQuestions,
+  ...testingQuestions,
+  ...htmlSemanticsQuestions,
   ...cssQuestions,
 ];

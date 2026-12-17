@@ -25,8 +25,12 @@ import {
 import {
   clearAttempts,
   clearWeakSpots,
+  formatWeakSpotDueLabel,
+  getDueWeakSpots,
+  isWeakSpotDue,
   loadAttempts,
   loadWeakSpots,
+  recordCorrectTopics,
   recordWrongTopics,
   removeWeakSpot,
   saveAttempt,
@@ -108,17 +112,27 @@ function startQuiz(root: HTMLElement): void {
   beginQuizSession(root, buildQuiz(state.config), 'standard');
 }
 
-function startWeakSpotQuiz(root: HTMLElement): void {
-  const topics = state.weakSpots.map((spot) => spot.topic);
+type WeakSpotPracticeScope = 'due' | 'all';
+
+function startWeakSpotQuiz(
+  root: HTMLElement,
+  scope: WeakSpotPracticeScope = 'due',
+): void {
+  const spots =
+    scope === 'due' ? getDueWeakSpots(state.weakSpots) : state.weakSpots;
+  const topics = spots.map((spot) => spot.topic);
   if (topics.length === 0) {
     return;
   }
-  const quiz = buildWeakSpotQuiz(topics, 'all', state.config.difficulty);
+  const quiz = buildWeakSpotQuiz(
+    topics,
+    state.config.length,
+    state.config.difficulty,
+  );
   if (quiz.length === 0) {
     return;
   }
-  // Reset tracked misses for this drill; wrong answers during the run re-add them.
-  state.weakSpots = clearWeakSpots();
+  // Keep the list; correct/wrong answers update spaced schedules in place.
   beginQuizSession(root, quiz, 'weak-spots', topics);
 }
 
@@ -164,6 +178,9 @@ function trackLabel(track: QuizTrack): string {
 function renderHome(root: HTMLElement): void {
   const attempts = state.attempts;
   const weakSpots = state.weakSpots;
+  const dueWeakSpots = getDueWeakSpots(weakSpots);
+  const dueCount = dueWeakSpots.length;
+  const scheduledCount = weakSpots.length - dueCount;
   const bankSize = availableCount(state.config.track, state.config.difficulty);
 
   root.innerHTML = `
@@ -197,6 +214,8 @@ function renderHome(root: HTMLElement): void {
                 'security',
                 'browser',
                 'design-tokens',
+                'testing',
+                'html-semantics',
                 'css',
                 'mixed',
               ] as QuizTrack[]
@@ -274,8 +293,16 @@ function renderHome(root: HTMLElement): void {
           ${
             weakSpots.length > 0
               ? `<div class="weak-spot-actions">
-                  <button type="button" class="btn primary" id="practice-weak-spots">
-                    Practice weak spots
+                  <button
+                    type="button"
+                    class="btn primary"
+                    id="practice-weak-due"
+                    ${dueCount === 0 ? 'disabled' : ''}
+                  >
+                    Practice due${dueCount > 0 ? ` (${dueCount})` : ''}
+                  </button>
+                  <button type="button" class="btn ghost" id="practice-weak-all">
+                    Practice all
                   </button>
                   <button type="button" class="btn ghost" id="clear-weak-spots">
                     Reset list
@@ -286,30 +313,40 @@ function renderHome(root: HTMLElement): void {
         </div>
         ${
           weakSpots.length === 0
-            ? '<p class="muted">Miss a question and its subjects land here. Use Practice weak spots to reset the list and drill those topics again.</p>'
+            ? '<p class="muted">Miss a question and its subjects land here with a spaced schedule. Correct reviews push them out; three successes in a row graduate the topic off the list.</p>'
             : `<p class="muted small">
-                ${availableWeakSpotCount(
-                  weakSpots.map((s) => s.topic),
+                ${dueCount} due now${
+                  scheduledCount > 0 ? ` · ${scheduledCount} scheduled later` : ''
+                }
+                · ${availableWeakSpotCount(
+                  (dueCount > 0 ? dueWeakSpots : weakSpots).map((s) => s.topic),
                   state.config.difficulty,
-                )} matching questions in the bank
+                )} matching questions
                 ${
                   state.config.difficulty === 'all'
                     ? ''
                     : ` (${DIFFICULTY_LABELS[state.config.difficulty]})`
                 }.
-                Practice clears this list and rebuilds it from what you still miss.
+                Length follows your quiz setting above.
               </p>
               <ul class="weak-spot-list">
                 ${weakSpots
-                  .map(
-                    (spot) => `
-                  <li>
+                  .map((spot) => {
+                    const due = isWeakSpotDue(spot);
+                    return `
+                  <li class="${due ? 'due' : 'scheduled'}">
                     <div>
                       <strong>${escapeHtml(formatTopicLabel(spot.topic))}</strong>
                       <span class="muted small">
-                        · missed ${spot.missCount}× · last ${new Date(
-                          spot.lastMissedAt,
-                        ).toLocaleString()}
+                        · <span class="due-label">${escapeHtml(
+                          formatWeakSpotDueLabel(spot),
+                        )}</span>
+                        · missed ${spot.missCount}×
+                        ${
+                          spot.correctStreak > 0
+                            ? ` · streak ${spot.correctStreak}`
+                            : ''
+                        }
                       </span>
                     </div>
                     <button
@@ -319,8 +356,8 @@ function renderHome(root: HTMLElement): void {
                     >
                       Remove
                     </button>
-                  </li>`,
-                  )
+                  </li>`;
+                  })
                   .join('')}
               </ul>`
         }
@@ -413,8 +450,12 @@ function renderHome(root: HTMLElement): void {
     render(root);
   });
 
-  root.querySelector('#practice-weak-spots')?.addEventListener('click', () => {
-    startWeakSpotQuiz(root);
+  root.querySelector('#practice-weak-due')?.addEventListener('click', () => {
+    startWeakSpotQuiz(root, 'due');
+  });
+
+  root.querySelector('#practice-weak-all')?.addEventListener('click', () => {
+    startWeakSpotQuiz(root, 'all');
   });
 
   root.querySelector('#clear-weak-spots')?.addEventListener('click', () => {
@@ -713,7 +754,9 @@ function renderQuiz(root: HTMLElement): void {
       const current = state.quiz[state.currentIndex];
       const picked = state.answers[state.currentIndex];
       state.revealed[state.currentIndex] = true;
-      if (picked !== null && picked !== current.correctIndex) {
+      if (picked !== null && picked === current.correctIndex) {
+        state.weakSpots = recordCorrectTopics(current.topics);
+      } else if (picked !== null) {
         state.weakSpots = recordWrongTopics(current.topics);
       }
       render(root);
@@ -980,6 +1023,7 @@ function renderResults(root: HTMLElement): void {
 
   const scorePct = formatPercent(result.correctCount / result.total);
   const remainingWeak = state.weakSpots.length;
+  const dueRemaining = getDueWeakSpots(state.weakSpots).length;
   const wasWeakSpotDrill = state.quizMode === 'weak-spots';
 
   root.innerHTML = `
@@ -991,9 +1035,11 @@ function renderResults(root: HTMLElement): void {
           ${
             wasWeakSpotDrill
               ? remainingWeak === 0
-                ? 'You cleared the drill — no subjects left on the weak-spot list. Reset is done; start a normal quiz anytime, or practice again after new misses.'
-                : `Drill finished. ${remainingWeak} subject${remainingWeak === 1 ? '' : 's'} remain on your weak-spot list from misses in this run — practice again to reset and retry them.`
-              : 'Review topic accuracy below. Focus study time on the weakest areas first.'
+                ? 'All tracked subjects graduated or cleared — nice work. New misses in any quiz will start a fresh spaced schedule.'
+                : dueRemaining > 0
+                  ? `Drill finished. ${dueRemaining} subject${dueRemaining === 1 ? '' : 's'} still due now (${remainingWeak} on the list). Practice due again, or wait for scheduled reviews.`
+                  : `Drill finished. Nothing due right now — ${remainingWeak} subject${remainingWeak === 1 ? '' : 's'} scheduled for later. Come back when they mature, or practice all anytime.`
+              : 'Review topic accuracy below. Correct answers on tracked weak spots push their next review out; misses bring them due now.'
           }
         </p>
       </header>
@@ -1073,9 +1119,11 @@ function renderResults(root: HTMLElement): void {
       <div class="quiz-nav">
         <button type="button" class="btn ghost" id="back-home">Home</button>
         ${
-          wasWeakSpotDrill && remainingWeak > 0
-            ? '<button type="button" class="btn primary" id="retry-weak">Practice weak spots again</button>'
-            : '<button type="button" class="btn primary" id="retry">Try again</button>'
+          wasWeakSpotDrill && dueRemaining > 0
+            ? '<button type="button" class="btn primary" id="retry-weak">Practice due again</button>'
+            : wasWeakSpotDrill && remainingWeak > 0
+              ? '<button type="button" class="btn primary" id="retry-weak-all">Practice all weak spots</button>'
+              : '<button type="button" class="btn primary" id="retry">Try again</button>'
         }
       </div>
     </div>
@@ -1093,7 +1141,11 @@ function renderResults(root: HTMLElement): void {
   });
 
   root.querySelector('#retry-weak')?.addEventListener('click', () => {
-    startWeakSpotQuiz(root);
+    startWeakSpotQuiz(root, 'due');
+  });
+
+  root.querySelector('#retry-weak-all')?.addEventListener('click', () => {
+    startWeakSpotQuiz(root, 'all');
   });
 }
 

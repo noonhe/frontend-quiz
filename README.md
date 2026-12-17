@@ -8,7 +8,7 @@ Installable as a **PWA** for offline use.
 
 - **Track quizzes** — pick a topic (or Mixed), difficulty (Junior / Mid / Senior / All), and length (20 / 40 / 60 / all); keyboard-friendly (`1`–`4` / `A`–`D`, `Enter`, `←`, `Esc`) with focus and live feedback for accessibility. “All levels” balances junior/mid/senior when sampling.
 - **Weak-spot scoring** — per-topic accuracy after every run, with missed questions and explanations
-- **Persistent weak spots** — each incorrect answer adds that question’s subjects to a home-screen list (miss counts in `localStorage`). **Practice weak spots** clears the list and runs every matching bank question; misses during the drill refill the list. **Reset list** clears without quizzing.
+- **Spaced weak-spot practice** — misses add subjects to a home-screen list with a due schedule (`localStorage`). Correct reviews push the next due date out (1d → 3d → ease-based); three successes graduate a topic off the list. **Practice due** drills what’s ready; **Practice all** forces a full refresh. Length follows your quiz setting. **Reset list** clears without quizzing.
 - **Attempt history** — recent runs stored in `localStorage`
 - **Company prompts** — large filterable bank (company + topic + search); practice themes, not leaked confidential banks
 - **PWA** — installable app shell + cached assets, with install/update toasts via `vite-plugin-pwa`
@@ -19,7 +19,7 @@ Installable as a **PWA** for offline use.
 | --- | ---: | ---: |
 | JavaScript | Language mechanics, async, quirks | 56 |
 | TypeScript | Types, utilities, real-world TS | 56 |
-| Angular | Modern Angular patterns | 53 |
+| Angular | Modern Angular patterns | 103 |
 | RxJS | Streams, operators, composition | 50 |
 | NgRx | Store patterns, Signal Store-adjacent ideas | 50 |
 | Performance | Web Vitals, runtime cost | 53 |
@@ -32,10 +32,12 @@ Installable as a **PWA** for offline use.
 | Frontend security | XSS, CSRF, CSP, auth on the client | 56 |
 | Browser / Web Platform | Event loop, storage, workers, observers | 56 |
 | Design tokens / theming | Primitives, semantics, modes, DS delivery | 55 |
+| Testing | Unit/integration/e2e, RTL, mocks, CI | 54 |
+| HTML semantics | Landmarks, forms, media, document structure | 60 |
 | CSS | Layout, selectors, modern CSS | 100 |
 | **Mixed** | Cross-track shuffle | — |
 
-**~920+** scored quiz questions total, plus **~3,800+** company interview prompts.
+**~1,090+** scored quiz questions total, plus **~3,800+** company interview prompts.
 
 ## Quick start
 

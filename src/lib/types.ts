@@ -14,6 +14,8 @@ export type Track =
   | 'security'
   | 'browser'
   | 'design-tokens'
+  | 'testing'
+  | 'html-semantics'
   | 'css';
 
 export type QuizTrack = Track | 'mixed';
@@ -34,6 +36,8 @@ export const TRACK_LABELS: Record<QuizTrack, string> = {
   security: 'Frontend security',
   browser: 'Browser / Web Platform',
   'design-tokens': 'Design tokens / theming',
+  testing: 'Testing',
+  'html-semantics': 'HTML semantics',
   css: 'CSS',
   mixed: 'Mixed',
 };
@@ -54,6 +58,8 @@ export const TRACK_SHORT: Record<Track, string> = {
   security: 'Sec',
   browser: 'Browser',
   'design-tokens': 'Tokens',
+  testing: 'Test',
+  'html-semantics': 'HTML',
   css: 'CSS',
 };
 
@@ -120,9 +126,17 @@ export interface AttemptSummary {
   finishedAt: string;
 }
 
-/** Persistent per-topic miss tracking across quizzes. */
+/** Persistent per-topic miss tracking with spaced-repetition schedule. */
 export interface WeakSpotEntry {
   topic: string;
   missCount: number;
   lastMissedAt: string;
+  /** Days until the next review after a successful answer. */
+  intervalDays: number;
+  /** SM-2-style ease (≥ 1.3). Higher → longer gaps after correct reviews. */
+  easeFactor: number;
+  /** ISO timestamp when this topic is due for practice. */
+  dueAt: string;
+  /** Consecutive correct reviews; resets on a miss. */
+  correctStreak: number;
 }
