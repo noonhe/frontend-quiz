@@ -20,6 +20,27 @@ function shuffle<T>(items: T[]): T[] {
   return copy;
 }
 
+/**
+ * Question banks keep the correct choice at index 0 for authoring ease.
+ * Shuffle per quiz attempt so the answer letter is not predictable.
+ */
+export function shuffleQuestionChoices(question: Question): Question {
+  const indexed = question.choices.map((choice, index) => ({ choice, index }));
+  const shuffled = shuffle(indexed);
+  const correctIndex = shuffled.findIndex(
+    (item) => item.index === question.correctIndex,
+  );
+  return {
+    ...question,
+    choices: shuffled.map((item) => item.choice),
+    correctIndex: correctIndex < 0 ? 0 : correctIndex,
+  };
+}
+
+function prepareQuizQuestions(pool: Question[]): Question[] {
+  return pool.map(shuffleQuestionChoices);
+}
+
 export function filterQuestions(
   track: QuizTrack,
   difficulty: DifficultyFilter = 'all',
@@ -102,10 +123,11 @@ export function buildQuiz(config: QuizConfig): Question[] {
       ? pool.length
       : Math.min(config.length, pool.length);
 
-  if (config.difficulty === 'all') {
-    return takeBalanced(pool, length);
-  }
-  return shuffle(pool).slice(0, length);
+  const selected =
+    config.difficulty === 'all'
+      ? takeBalanced(pool, length)
+      : shuffle(pool).slice(0, length);
+  return prepareQuizQuestions(selected);
 }
 
 /** Questions that touch any of the given subject tags (weak-spot drill). */
@@ -140,10 +162,11 @@ export function buildWeakSpotQuiz(
   const pool = questionsForTopics(topics, difficulty);
   const size =
     length === 'all' ? pool.length : Math.min(length, pool.length);
-  if (difficulty === 'all') {
-    return takeBalanced(pool, size);
-  }
-  return shuffle(pool).slice(0, size);
+  const selected =
+    difficulty === 'all'
+      ? takeBalanced(pool, size)
+      : shuffle(pool).slice(0, size);
+  return prepareQuizQuestions(selected);
 }
 
 export function scoreQuiz(
