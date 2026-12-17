@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="JS/TS Interview Prep">
+  <rect width="512" height="512" rx="96" fill="#0f6b5c"/>
+  <rect x="56" y="56" width="400" height="400" rx="64" fill="#f7fffc" opacity="0.12"/>
+  <text
+    x="256"
+    y="300"
+    text-anchor="middle"
+    font-family="Segoe UI, Helvetica Neue, Arial, sans-serif"
+    font-size="220"
+    font-weight="700"
+    fill="#f7fffc"
+  >A</text>
+</svg>
