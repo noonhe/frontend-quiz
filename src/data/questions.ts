@@ -4,6 +4,7 @@ import { accessibilityQuestions } from './extras/accessibility';
 import { angularExtra } from './extras/angular';
 import { browserQuestions } from './extras/browser';
 import { cssQuestions } from './extras/css';
+import { designTokensQuestions } from './extras/design-tokens';
 import { frontendDddQuestions } from './extras/frontend-ddd';
 import { frontendSystemDesignQuestions } from './extras/frontend-system-design';
 import { gitQuestions } from './extras/git';
@@ -1436,5 +1437,6 @@ export const questions: Question[] = [
   ...renderingQuestions,
   ...securityQuestions,
   ...browserQuestions,
+  ...designTokensQuestions,
   ...cssQuestions,
 ];

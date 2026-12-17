@@ -13,6 +13,7 @@ export type Track =
   | 'rendering'
   | 'security'
   | 'browser'
+  | 'design-tokens'
   | 'css';
 
 export type QuizTrack = Track | 'mixed';
@@ -32,6 +33,7 @@ export const TRACK_LABELS: Record<QuizTrack, string> = {
   rendering: 'Rendering strategies',
   security: 'Frontend security',
   browser: 'Browser / Web Platform',
+  'design-tokens': 'Design tokens / theming',
   css: 'CSS',
   mixed: 'Mixed',
 };
@@ -51,6 +53,7 @@ export const TRACK_SHORT: Record<Track, string> = {
   rendering: 'Render',
   security: 'Sec',
   browser: 'Browser',
+  'design-tokens': 'Tokens',
   css: 'CSS',
 };
 
@@ -102,4 +105,11 @@ export interface AttemptSummary {
   total: number;
   weakTopics: string[];
   finishedAt: string;
+}
+
+/** Persistent per-topic miss tracking across quizzes. */
+export interface WeakSpotEntry {
+  topic: string;
+  missCount: number;
+  lastMissedAt: string;
 }

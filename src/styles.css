@@ -312,7 +312,8 @@ legend {
 }
 
 .attempt-list,
-.topic-scores {
+.topic-scores,
+.weak-spot-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -321,7 +322,8 @@ legend {
 }
 
 .attempt-list li,
-.topic-scores li {
+.topic-scores li,
+.weak-spot-list li {
   display: grid;
   gap: 0.2rem;
   padding: 0.95rem 0;
@@ -329,9 +331,28 @@ legend {
 }
 
 .attempt-list li:first-child,
-.topic-scores li:first-child {
+.topic-scores li:first-child,
+.weak-spot-list li:first-child {
   border-top: 0;
   padding-top: 0.15rem;
+}
+
+.weak-spot-list li {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.weak-spot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.small-btn {
+  padding: 0.4rem 0.7rem;
+  font-size: 0.85rem;
 }
 
 .small {
@@ -449,6 +470,27 @@ legend {
   transform: translateX(2px);
 }
 
+.choice:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.choices.revealed .choice:not(.correct):not(.incorrect):not(.selected) {
+  opacity: 0.55;
+}
+
+.choice.correct {
+  border-color: var(--ok);
+  background: rgba(31, 122, 69, 0.1);
+  transform: none;
+}
+
+.choice.incorrect {
+  border-color: var(--danger);
+  background: rgba(192, 57, 43, 0.08);
+  transform: none;
+}
+
 .choice-index {
   width: 1.55rem;
   height: 1.55rem;
@@ -464,6 +506,44 @@ legend {
 .choice.selected .choice-index {
   background: var(--brand);
   color: #f5f7ff;
+}
+
+.choice.correct .choice-index {
+  background: var(--ok);
+  color: #f4fff8;
+}
+
+.choice.incorrect .choice-index {
+  background: var(--danger);
+  color: #fff6f5;
+}
+
+.feedback {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  animation: rise-in 320ms var(--ease-out) both;
+}
+
+.feedback-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.feedback.ok .feedback-title {
+  color: var(--ok);
+}
+
+.feedback.bad .feedback-title {
+  color: var(--danger);
+}
+
+.feedback .explanation {
+  margin: 0;
 }
 
 .topic-scores li {

@@ -38,6 +38,29 @@ export function buildQuiz(config: QuizConfig): Question[] {
   return shuffled.slice(0, length);
 }
 
+/** Questions that touch any of the given subject tags (weak-spot drill). */
+export function questionsForTopics(topics: string[]): Question[] {
+  const topicSet = new Set(topics);
+  if (topicSet.size === 0) {
+    return [];
+  }
+  return questions.filter((q) => q.topics.some((topic) => topicSet.has(topic)));
+}
+
+export function availableWeakSpotCount(topics: string[]): number {
+  return questionsForTopics(topics).length;
+}
+
+export function buildWeakSpotQuiz(
+  topics: string[],
+  length: QuizConfig['length'] = 'all',
+): Question[] {
+  const shuffled = shuffle(questionsForTopics(topics));
+  const size =
+    length === 'all' ? shuffled.length : Math.min(length, shuffled.length);
+  return shuffled.slice(0, size);
+}
+
 export function scoreQuiz(
   quizQuestions: Question[],
   answers: Array<number | null>,

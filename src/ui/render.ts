@@ -14,12 +14,22 @@ import {
 } from '../lib/company-types';
 import {
   availableCount,
+  availableWeakSpotCount,
   buildQuiz,
+  buildWeakSpotQuiz,
   formatPercent,
   formatTopicLabel,
   scoreQuiz,
 } from '../lib/quiz-engine';
-import { clearAttempts, loadAttempts, saveAttempt } from '../lib/storage';
+import {
+  clearAttempts,
+  clearWeakSpots,
+  loadAttempts,
+  loadWeakSpots,
+  recordWrongTopics,
+  removeWeakSpot,
+  saveAttempt,
+} from '../lib/storage';
 import type {
   AttemptSummary,
   Question,
@@ -27,19 +37,25 @@ import type {
   QuizLength,
   QuizResult,
   QuizTrack,
+  WeakSpotEntry,
 } from '../lib/types';
 import { TRACK_LABELS, TRACK_SHORT } from '../lib/types';
 
 type Screen = 'home' | 'quiz' | 'results' | 'company-list';
+type QuizMode = 'standard' | 'weak-spots';
 
 interface AppState {
   screen: Screen;
   config: QuizConfig;
+  quizMode: QuizMode;
+  practiceTopics: string[];
   quiz: Question[];
   answers: Array<number | null>;
+  revealed: boolean[];
   currentIndex: number;
   result: QuizResult | null;
   attempts: AttemptSummary[];
+  weakSpots: WeakSpotEntry[];
   companyFilter: CompanyId | 'all';
   companyTopicFilter: CompanyPromptTopic | 'all';
   companySearch: string;
@@ -50,17 +66,59 @@ interface AppState {
 const state: AppState = {
   screen: 'home',
   config: { track: 'mixed', length: 40 },
+  quizMode: 'standard',
+  practiceTopics: [],
   quiz: [],
   answers: [],
+  revealed: [],
   currentIndex: 0,
   result: null,
   attempts: loadAttempts(),
+  weakSpots: loadWeakSpots(),
   companyFilter: 'all',
   companyTopicFilter: 'all',
   companySearch: '',
   companyPrompts: companyInterviewPromptsCore,
   companyPromptsLoading: false,
 };
+
+function beginQuizSession(
+  root: HTMLElement,
+  quiz: Question[],
+  mode: QuizMode,
+  practiceTopics: string[] = [],
+): void {
+  if (quiz.length === 0) {
+    return;
+  }
+  state.quizMode = mode;
+  state.practiceTopics = practiceTopics;
+  state.quiz = quiz;
+  state.answers = quiz.map(() => null);
+  state.revealed = quiz.map(() => false);
+  state.currentIndex = 0;
+  state.result = null;
+  state.screen = 'quiz';
+  render(root);
+}
+
+function startQuiz(root: HTMLElement): void {
+  beginQuizSession(root, buildQuiz(state.config), 'standard');
+}
+
+function startWeakSpotQuiz(root: HTMLElement): void {
+  const topics = state.weakSpots.map((spot) => spot.topic);
+  if (topics.length === 0) {
+    return;
+  }
+  const quiz = buildWeakSpotQuiz(topics, 'all');
+  if (quiz.length === 0) {
+    return;
+  }
+  // Reset tracked misses for this drill; wrong answers during the run re-add them.
+  state.weakSpots = clearWeakSpots();
+  beginQuizSession(root, quiz, 'weak-spots', topics);
+}
 
 function parseLength(raw: FormDataEntryValue | null): QuizLength {
   if (raw === 'all') {
@@ -87,6 +145,7 @@ function trackLabel(track: QuizTrack): string {
 
 function renderHome(root: HTMLElement): void {
   const attempts = state.attempts;
+  const weakSpots = state.weakSpots;
   const bankSize = availableCount(state.config.track);
 
   root.innerHTML = `
@@ -119,6 +178,7 @@ function renderHome(root: HTMLElement): void {
                 'rendering',
                 'security',
                 'browser',
+                'design-tokens',
                 'css',
                 'mixed',
               ] as QuizTrack[]
@@ -172,6 +232,56 @@ function renderHome(root: HTMLElement): void {
         <button type="submit" class="btn primary">Start quiz</button>
       </form>
 
+      <section class="section weak-spots">
+        <div class="section-head">
+          <h2>Weak spots</h2>
+          ${
+            weakSpots.length > 0
+              ? `<div class="weak-spot-actions">
+                  <button type="button" class="btn primary" id="practice-weak-spots">
+                    Practice weak spots
+                  </button>
+                  <button type="button" class="btn ghost" id="clear-weak-spots">
+                    Reset list
+                  </button>
+                </div>`
+              : ''
+          }
+        </div>
+        ${
+          weakSpots.length === 0
+            ? '<p class="muted">Miss a question and its subjects land here. Use Practice weak spots to reset the list and drill those topics again.</p>'
+            : `<p class="muted small">
+                ${availableWeakSpotCount(weakSpots.map((s) => s.topic))} matching questions in the bank.
+                Practice clears this list and rebuilds it from what you still miss.
+              </p>
+              <ul class="weak-spot-list">
+                ${weakSpots
+                  .map(
+                    (spot) => `
+                  <li>
+                    <div>
+                      <strong>${escapeHtml(formatTopicLabel(spot.topic))}</strong>
+                      <span class="muted small">
+                        · missed ${spot.missCount}× · last ${new Date(
+                          spot.lastMissedAt,
+                        ).toLocaleString()}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn ghost small-btn"
+                      data-remove-weak="${escapeHtml(spot.topic)}"
+                    >
+                      Remove
+                    </button>
+                  </li>`,
+                  )
+                  .join('')}
+              </ul>`
+        }
+      </section>
+
       <section class="section company-teaser">
         <div class="section-head">
           <h2>Company interview prompts</h2>
@@ -197,7 +307,7 @@ function renderHome(root: HTMLElement): void {
         </div>
         ${
           attempts.length === 0
-            ? '<p class="muted">No attempts yet. Finish a quiz to track weak spots over time.</p>'
+            ? '<p class="muted">No attempts yet. Finish a quiz to keep a run history.</p>'
             : `<ul class="attempt-list">
                 ${attempts
                   .map(
@@ -246,18 +356,33 @@ function renderHome(root: HTMLElement): void {
     const length = parseLength(data.get('length'));
 
     state.config = { track, length };
-    state.quiz = buildQuiz(state.config);
-    state.answers = state.quiz.map(() => null);
-    state.currentIndex = 0;
-    state.result = null;
-    state.screen = 'quiz';
-    render(root);
+    startQuiz(root);
   });
 
   root.querySelector('#clear-history')?.addEventListener('click', () => {
     clearAttempts();
     state.attempts = [];
     render(root);
+  });
+
+  root.querySelector('#practice-weak-spots')?.addEventListener('click', () => {
+    startWeakSpotQuiz(root);
+  });
+
+  root.querySelector('#clear-weak-spots')?.addEventListener('click', () => {
+    state.weakSpots = clearWeakSpots();
+    render(root);
+  });
+
+  root.querySelectorAll('[data-remove-weak]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const topic = (btn as HTMLElement).dataset.removeWeak;
+      if (!topic) {
+        return;
+      }
+      state.weakSpots = removeWeakSpot(topic);
+      render(root);
+    });
   });
 
   root.querySelector('#open-company-list')?.addEventListener('click', () => {
@@ -445,11 +570,40 @@ function renderCompanyList(root: HTMLElement): void {
   });
 }
 
+function choiceClass(
+  index: number,
+  selected: number | null,
+  correctIndex: number,
+  revealed: boolean,
+): string {
+  const classes = ['choice'];
+  if (selected === index) {
+    classes.push('selected');
+  }
+  if (!revealed) {
+    return classes.join(' ');
+  }
+  if (index === correctIndex) {
+    classes.push('correct');
+  } else if (selected === index) {
+    classes.push('incorrect');
+  }
+  return classes.join(' ');
+}
+
 function renderQuiz(root: HTMLElement): void {
   const question = state.quiz[state.currentIndex];
   const total = state.quiz.length;
   const progress = ((state.currentIndex + 1) / total) * 100;
   const selected = state.answers[state.currentIndex];
+  const revealed = state.revealed[state.currentIndex] === true;
+  const isCorrect =
+    revealed && selected !== null && selected === question.correctIndex;
+  const primaryLabel = !revealed
+    ? 'Check answer'
+    : state.currentIndex === total - 1
+      ? 'See results'
+      : 'Next question';
 
   root.innerHTML = `
     <div class="shell quiz-shell">
@@ -457,7 +611,11 @@ function renderQuiz(root: HTMLElement): void {
         <button type="button" class="btn ghost" id="quit-quiz">Exit</button>
         <div class="progress-meta">
           <span>Question ${state.currentIndex + 1} of ${total}</span>
-          <span class="muted">${trackLabel(state.config.track)}</span>
+          <span class="muted">${
+            state.quizMode === 'weak-spots'
+              ? 'Weak-spot drill'
+              : trackLabel(state.config.track)
+          }</span>
         </div>
       </div>
       <div class="progress-track" aria-hidden="true">
@@ -477,14 +635,20 @@ function renderQuiz(root: HTMLElement): void {
             ? `<pre class="code"><code>${escapeHtml(question.code)}</code></pre>`
             : ''
         }
-        <div class="choices" role="listbox" aria-label="Answer choices">
+        <div
+          class="choices ${revealed ? 'revealed' : ''}"
+          role="listbox"
+          aria-label="Answer choices"
+          aria-disabled="${revealed ? 'true' : 'false'}"
+        >
           ${question.choices
             .map(
               (choice, index) => `
             <button
               type="button"
-              class="choice ${selected === index ? 'selected' : ''}"
+              class="${choiceClass(index, selected, question.correctIndex, revealed)}"
               data-index="${index}"
+              ${revealed ? 'disabled' : ''}
             >
               <span class="choice-index">${String.fromCharCode(65 + index)}</span>
               <span>${escapeHtml(choice)}</span>
@@ -492,6 +656,25 @@ function renderQuiz(root: HTMLElement): void {
             )
             .join('')}
         </div>
+        ${
+          revealed
+            ? `
+        <div class="feedback ${isCorrect ? 'ok' : 'bad'}" role="status">
+          <p class="feedback-title">
+            ${isCorrect ? 'Correct' : 'Not quite'}
+          </p>
+          ${
+            !isCorrect
+              ? `<p class="muted small">
+                  Correct answer:
+                  <strong>${String.fromCharCode(65 + question.correctIndex)}</strong>
+                </p>`
+              : ''
+          }
+          <p class="explanation">${escapeHtml(question.explanation)}</p>
+        </div>`
+            : ''
+        }
       </article>
 
       <div class="quiz-nav">
@@ -506,10 +689,10 @@ function renderQuiz(root: HTMLElement): void {
         <button
           type="button"
           class="btn primary"
-          id="next-btn"
-          ${selected === null ? 'disabled' : ''}
+          id="primary-btn"
+          ${!revealed && selected === null ? 'disabled' : ''}
         >
-          ${state.currentIndex === total - 1 ? 'See results' : 'Next'}
+          ${primaryLabel}
         </button>
       </div>
     </div>
@@ -522,6 +705,9 @@ function renderQuiz(root: HTMLElement): void {
 
   root.querySelectorAll('.choice').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (state.revealed[state.currentIndex]) {
+        return;
+      }
       const index = Number((btn as HTMLElement).dataset.index);
       state.answers[state.currentIndex] = index;
       render(root);
@@ -535,18 +721,37 @@ function renderQuiz(root: HTMLElement): void {
     }
   });
 
-  root.querySelector('#next-btn')?.addEventListener('click', () => {
+  root.querySelector('#primary-btn')?.addEventListener('click', () => {
     if (state.answers[state.currentIndex] === null) {
       return;
     }
+
+    if (!state.revealed[state.currentIndex]) {
+      const question = state.quiz[state.currentIndex];
+      const selected = state.answers[state.currentIndex];
+      state.revealed[state.currentIndex] = true;
+      if (selected !== null && selected !== question.correctIndex) {
+        state.weakSpots = recordWrongTopics(question.topics);
+      }
+      render(root);
+      root.querySelector('.feedback')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+      });
+      return;
+    }
+
     if (state.currentIndex < state.quiz.length - 1) {
       state.currentIndex += 1;
       render(root);
       return;
     }
 
-    state.result = scoreQuiz(state.quiz, state.answers, state.config.track);
+    const scoreTrack =
+      state.quizMode === 'weak-spots' ? 'mixed' : state.config.track;
+    state.result = scoreQuiz(state.quiz, state.answers, scoreTrack);
     state.attempts = saveAttempt(state.result);
+    state.weakSpots = loadWeakSpots();
     state.screen = 'results';
     render(root);
   });
@@ -561,14 +766,22 @@ function renderResults(root: HTMLElement): void {
   }
 
   const scorePct = formatPercent(result.correctCount / result.total);
+  const remainingWeak = state.weakSpots.length;
+  const wasWeakSpotDrill = state.quizMode === 'weak-spots';
 
   root.innerHTML = `
     <div class="shell">
       <header class="hero compact">
-        <p class="eyebrow">Results</p>
+        <p class="eyebrow">${wasWeakSpotDrill ? 'Weak-spot drill' : 'Results'}</p>
         <h1>${result.correctCount} / ${result.total} <span class="muted">(${scorePct})</span></h1>
         <p class="lede">
-          Review topic accuracy below. Focus study time on the weakest areas first.
+          ${
+            wasWeakSpotDrill
+              ? remainingWeak === 0
+                ? 'You cleared the drill — no subjects left on the weak-spot list. Reset is done; start a normal quiz anytime, or practice again after new misses.'
+                : `Drill finished. ${remainingWeak} subject${remainingWeak === 1 ? '' : 's'} remain on your weak-spot list from misses in this run — practice again to reset and retry them.`
+              : 'Review topic accuracy below. Focus study time on the weakest areas first.'
+          }
         </p>
       </header>
 
@@ -646,23 +859,28 @@ function renderResults(root: HTMLElement): void {
 
       <div class="quiz-nav">
         <button type="button" class="btn ghost" id="back-home">Home</button>
-        <button type="button" class="btn primary" id="retry">Try again</button>
+        ${
+          wasWeakSpotDrill && remainingWeak > 0
+            ? '<button type="button" class="btn primary" id="retry-weak">Practice weak spots again</button>'
+            : '<button type="button" class="btn primary" id="retry">Try again</button>'
+        }
       </div>
     </div>
   `;
 
   root.querySelector('#back-home')?.addEventListener('click', () => {
+    state.quizMode = 'standard';
+    state.practiceTopics = [];
     state.screen = 'home';
     render(root);
   });
 
   root.querySelector('#retry')?.addEventListener('click', () => {
-    state.quiz = buildQuiz(state.config);
-    state.answers = state.quiz.map(() => null);
-    state.currentIndex = 0;
-    state.result = null;
-    state.screen = 'quiz';
-    render(root);
+    startQuiz(root);
+  });
+
+  root.querySelector('#retry-weak')?.addEventListener('click', () => {
+    startWeakSpotQuiz(root);
   });
 }
 

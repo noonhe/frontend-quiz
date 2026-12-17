@@ -8,6 +8,7 @@ Installable as a **PWA** for offline use.
 
 - **Track quizzes** — pick a topic (or Mixed) and a length (20 / 40 / 60 / all)
 - **Weak-spot scoring** — per-topic accuracy after every run, with missed questions and explanations
+- **Persistent weak spots** — each incorrect answer adds that question’s subjects to a home-screen list (miss counts in `localStorage`). **Practice weak spots** clears the list and runs every matching bank question; misses during the drill refill the list. **Reset list** clears without quizzing.
 - **Attempt history** — recent runs stored in `localStorage`
 - **Company prompts** — large filterable bank (company + topic + search); practice themes, not leaked confidential banks
 - **PWA** — installable app shell + cached assets via `vite-plugin-pwa`
@@ -30,10 +31,11 @@ Installable as a **PWA** for offline use.
 | Rendering strategies | CSR, SSR, SSG, hydration, hybrids | 55 |
 | Frontend security | XSS, CSRF, CSP, auth on the client | 56 |
 | Browser / Web Platform | Event loop, storage, workers, observers | 56 |
+| Design tokens / theming | Primitives, semantics, modes, DS delivery | 55 |
 | CSS | Layout, selectors, modern CSS | 100 |
 | **Mixed** | Cross-track shuffle | — |
 
-**~870+** scored quiz questions total, plus **~3,800+** company interview prompts.
+**~920+** scored quiz questions total, plus **~3,800+** company interview prompts.
 
 ## Quick start
 
